@@ -7,6 +7,7 @@ import { motion, useMotionValueEvent, useScroll } from "framer-motion"
 import { Menu, ShoppingCart, X } from "lucide-react"
 
 import { useHeaderIdleVisibility } from "@/components/providers/header-idle-visibility"
+import { ctaHoverClass, navLinkHoverClass } from "@/components/motion/scroll-reveal"
 import { assets } from "@/lib/assets"
 import { navLinks, siteConfig } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -36,6 +37,15 @@ export function SiteHeader() {
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = prev
+    }
   }, [open])
 
   return (
@@ -89,7 +99,10 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-soil/90 transition-colors hover:text-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className={cn(
+                navLinkHoverClass,
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              )}
             >
               {link.label}
             </Link>
@@ -99,7 +112,10 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Link
             href="#contact"
-            className="inline-flex h-9 items-center gap-2 rounded-full bg-terracotta px-4 text-xs font-semibold text-cream shadow-none transition-[transform,box-shadow] hover:-translate-y-px hover:bg-terracotta/95 hover:shadow-[0_8px_30px_-12px_rgba(175,62,37,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:h-10 sm:px-5 sm:text-sm"
+            className={cn(
+              "inline-flex h-9 items-center gap-2 rounded-full bg-terracotta px-4 text-xs font-semibold text-cream shadow-none hover:bg-terracotta/95 hover:shadow-[0_8px_30px_-12px_rgba(175,62,37,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:h-10 sm:px-5 sm:text-sm",
+              ctaHoverClass
+            )}
           >
             <span className="whitespace-nowrap">Order Now</span>
             <ShoppingCart className="size-3.5 sm:size-4" aria-hidden />
@@ -134,7 +150,7 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-soil/90 hover:bg-soil/5 hover:text-terracotta"
+              className="min-h-11 rounded-lg px-3 py-2.5 text-sm font-medium text-soil/90 transition-colors hover:bg-soil/5 hover:text-terracotta"
             >
               {link.label}
             </Link>

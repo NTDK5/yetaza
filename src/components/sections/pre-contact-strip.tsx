@@ -1,6 +1,7 @@
 "use client"
 
 import { RemoteAssetImage } from "@/components/figma-image"
+import { ScrollReveal } from "@/components/motion/scroll-reveal"
 
 import { assets } from "@/lib/assets"
 
@@ -16,7 +17,7 @@ export function PreContactStrip() {
   return (
     <section
       aria-hidden
-      className="relative z-0 snap-start overflow-x-hidden overflow-y-visible bg-cream pt-12 pb-0 sm:pt-16 md:pt-20"
+      className="relative z-0 snap-start overflow-x-hidden overflow-y-visible bg-cream pt-10 pb-0 sm:pt-16 md:pt-20"
     >
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -left-20 top-1/4 size-[min(55vw,20rem)] rotate-[18deg] opacity-[0.07]">
@@ -40,10 +41,9 @@ export function PreContactStrip() {
       </div>
 
       <div className="relative z-[1] mx-auto flex w-full max-w-4xl justify-center px-4 sm:px-6">
-        <div className="relative w-full max-w-2xl">
-          {/* Taller frame + translate-y: lower half extends below strip for contact overlap */}
+        <ScrollReveal className="relative w-full max-w-2xl">
           <div
-            className="pointer-events-none relative mx-auto w-full min-h-[min(56vw,18rem)] translate-y-[clamp(1.25rem,4.5dvh,2.75rem)] sm:min-h-[min(48vw,22rem)] sm:translate-y-[clamp(1.75rem,5.5dvh,3.5rem)] md:translate-y-[clamp(2.25rem,6dvh,4.25rem)] lg:translate-y-[clamp(2.75rem,6.5dvh,5rem)]"
+            className="pointer-events-none relative mx-auto w-full min-h-[min(52vw,16rem)] translate-y-[clamp(1.25rem,4.5dvh,2.75rem)] sm:min-h-[min(48vw,22rem)] sm:translate-y-[clamp(1.75rem,5.5dvh,3.5rem)] md:translate-y-[clamp(2.25rem,6dvh,4.25rem)] lg:translate-y-[clamp(2.75rem,6.5dvh,5rem)]"
           >
             <div className="relative aspect-[4/3] w-full sm:aspect-[16/10]">
               <RemoteAssetImage
@@ -55,7 +55,7 @@ export function PreContactStrip() {
               />
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   )

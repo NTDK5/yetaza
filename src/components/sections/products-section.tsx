@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
+import { ctaHoverClass } from "@/components/motion/scroll-reveal"
 import { productSlideAssets } from "@/lib/assets"
 import {
   type ProductSlideTheme,
@@ -18,6 +19,8 @@ const AUTO_MS = 7000
 const TRACK_MS = 1.28
 
 const THEME_SURFACE: Record<ProductSlideTheme, string> = {
+  cream:
+    "bg-[linear-gradient(123deg,#f8e5ce_0%,#f0dcc4_38%,#e8d0bc_100%)]",
   yellow:
     "bg-[linear-gradient(123deg,#f8ebd4_0%,#e8c46a_42%,#c9a03d_100%)]",
   green:
@@ -26,24 +29,28 @@ const THEME_SURFACE: Record<ProductSlideTheme, string> = {
 }
 
 const THEME_EYEBROW: Record<ProductSlideTheme, string> = {
+  cream: "text-soil/70",
   yellow: "text-soil/70",
   green: "text-cream/75",
   red: "text-cream/75",
 }
 
 const THEME_TITLE: Record<ProductSlideTheme, string> = {
+  cream: "text-soil",
   yellow: "text-soil",
   green: "text-mustard",
   red: "text-mustard",
 }
 
 const THEME_ACCENT: Record<ProductSlideTheme, string> = {
+  cream: "text-soil/80",
   yellow: "text-soil/80",
   green: "text-cream/85",
   red: "text-cream/85",
 }
 
 const THEME_BODY: Record<ProductSlideTheme, string> = {
+  cream: "text-soil/90",
   yellow: "text-soil/90",
   green: "text-white",
   red: "text-cream/95",
@@ -100,18 +107,24 @@ function ProductSlideVisual({
   const reduceMotion = useReducedMotion()
   const art = productSlideAssets[theme]
   const floaterOpacity =
-    theme === "yellow" ? "opacity-90" : "opacity-[0.92]"
+    theme === "yellow" || theme === "cream"
+      ? "opacity-90"
+      : "opacity-[0.92]"
 
-  const isYellow = theme === "yellow"
-  /** Yellow only: B ↔ bottom repeat slot (same delays swapped to match motion order). */
-  const topRightSrc = isYellow ? (art.floaterRepeat ?? art.floaterA) : art.floaterB
-  const topRightDelay = isYellow ? 0.7 : 0.55
-  const bottomRepeatSrc = isYellow ? art.floaterB : (art.floaterRepeat ?? art.floaterA)
-  const bottomRepeatDelay = isYellow ? 0.55 : 0.7
+  const usesRepeatSwap = theme === "yellow" || theme === "cream"
+  /** Yellow / cream: B ↔ bottom repeat slot (same delays swapped to match motion order). */
+  const topRightSrc = usesRepeatSwap
+    ? (art.floaterRepeat ?? art.floaterA)
+    : art.floaterB
+  const topRightDelay = usesRepeatSwap ? 0.7 : 0.55
+  const bottomRepeatSrc = usesRepeatSwap
+    ? art.floaterB
+    : (art.floaterRepeat ?? art.floaterA)
+  const bottomRepeatDelay = usesRepeatSwap ? 0.55 : 0.7
 
   /** Taller canvas than before: fixed h + abs children was clipping pack/floaters past the box; section overflow-x only avoids vertical crop. */
   const cluster = (
-    <div className="relative mx-auto h-[min(68vh,780px)] w-full max-w-[min(96vw,540px)] sm:h-[min(70vh,820px)] sm:max-w-[600px] lg:h-[min(72vh,860px)] lg:max-w-[680px]">
+    <div className="relative mx-auto h-[min(52vh,520px)] w-full max-w-[min(96vw,540px)] sm:h-[min(70vh,820px)] sm:max-w-[600px] lg:h-[min(72vh,860px)] lg:max-w-[680px]">
       <div className="absolute left-[14%] top-[6%] w-[28%] max-w-[158px] sm:left-[10%] sm:top-[5%]">
         <Floater delay={0.2}>
           <RemoteAssetImage
@@ -232,8 +245,10 @@ function OrderCta({
     <Link
       href={href}
       className={cn(
-        "inline-flex h-[3.65rem] min-w-[13.9rem] -skew-x-[11deg] items-center justify-center bg-terracotta px-10 text-center text-sm font-semibold uppercase tracking-[0.12em] text-white shadow-[0_12px_32px_rgba(0,0,0,0.25)] transition hover:bg-terracotta/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
-        theme === "yellow" && "shadow-[0_12px_32px_rgba(81,37,20,0.2)]"
+        "inline-flex h-[3.65rem] min-h-11 w-full max-w-xs min-w-0 -skew-x-[11deg] items-center justify-center bg-terracotta px-10 text-center text-sm font-semibold uppercase tracking-[0.12em] text-white shadow-[0_12px_32px_rgba(0,0,0,0.25)] hover:bg-terracotta/90 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent sm:w-auto sm:min-w-[13.9rem] sm:max-w-none",
+        ctaHoverClass,
+        (theme === "yellow" || theme === "cream") &&
+          "shadow-[0_12px_32px_rgba(81,37,20,0.2)]"
       )}
     >
       <span className="skew-x-[11deg]">{label}</span>
@@ -263,7 +278,7 @@ function ProductSlide({
       )}
       aria-hidden={!isActive}
     >
-      <div className="mx-auto flex min-h-0 w-full max-w-[1512px] flex-1 flex-col justify-center gap-10 px-5 py-10 sm:px-8 sm:py-12 lg:min-h-0 lg:flex-row lg:items-center lg:gap-6 lg:px-12 lg:py-8 xl:px-16">
+      <div className="mx-auto flex min-h-0 w-full max-w-[1512px] flex-1 flex-col justify-center gap-8 px-4 py-8 pb-24 sm:gap-10 sm:px-8 sm:py-12 sm:pb-24 lg:min-h-0 lg:flex-row lg:items-center lg:gap-6 lg:px-12 lg:py-8 lg:pb-12 xl:px-16">
         <div className="flex min-h-0 w-full flex-[1.05] items-center justify-center lg:max-w-[820px] lg:justify-start">
           <ProductSlideVisual
             theme={t}
@@ -271,11 +286,24 @@ function ProductSlide({
             animate={isActive}
             motionKey={`${slideIndex}-${active}`}
             packPriority={slideIndex === 0}
-            packAlt={`${product.title} granola packaging`}
+            packAlt={`${product.title} packaging`}
           />
         </div>
 
-        <div className="flex w-full max-w-[608px] flex-col gap-5 lg:flex-[0.95] lg:gap-6">
+        <motion.div
+          key={`slide-copy-${slideIndex}-${active}`}
+          initial={false}
+          animate={
+            isActive
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0.35, y: 8 }
+          }
+          transition={{
+            duration: 0.55,
+            ease: [0.22, 1, 0.36, 1] as const,
+          }}
+          className="flex w-full max-w-[608px] flex-col gap-5 lg:flex-[0.95] lg:gap-6"
+        >
           <p
             className={cn(
               "text-xs font-light uppercase tracking-[0.42em]",
@@ -315,7 +343,7 @@ function ProductSlide({
               theme={t}
             />
           </div>
-        </div>
+        </motion.div>
       </div>
     </article>
   )
@@ -402,7 +430,7 @@ export function ProductsSection() {
             <button
               type="button"
               onClick={prev}
-              className="touch-manipulation rounded-md p-3 text-cream/75 transition hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:opacity-80"
+              className="touch-manipulation rounded-md p-3 text-cream/75 transition hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:opacity-80 min-h-11 min-w-11 inline-flex items-center justify-center"
               aria-label="Previous product"
             >
               <ChevronLeft className="size-7 sm:size-8" strokeWidth={1.75} aria-hidden />
@@ -428,7 +456,7 @@ export function ProductsSection() {
             <button
               type="button"
               onClick={next}
-              className="touch-manipulation rounded-md p-3 text-cream/75 transition hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:opacity-80"
+              className="touch-manipulation rounded-md p-3 text-cream/75 transition hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:opacity-80 min-h-11 min-w-11 inline-flex items-center justify-center"
               aria-label="Next product"
             >
               <ChevronRight className="size-7 sm:size-8" strokeWidth={1.75} aria-hidden />

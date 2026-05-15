@@ -18,10 +18,21 @@ export const navLinks = [
   { href: "#contact", label: "Contact" },
 ] as const
 
-/** Matches Figma slide frames: yellow, green (`97:87`), red (same layout, themed surface). */
-export type ProductSlideTheme = "yellow" | "green" | "red"
+/** Matches Figma slide frames: cream (oats), yellow, green (`97:87`), red. */
+export type ProductSlideTheme = "cream" | "yellow" | "green" | "red"
 
 export const products = [
+  {
+    id: "oats",
+    theme: "cream" as const,
+    eyebrow: "OUR PRODUCTS",
+    title: "Pure Ethiopian Oats",
+    accent: "Stone-ground, naturally wholesome",
+    description:
+      "Single-origin oats from Ethiopia’s highlands — milled with care for a clean, nutty flavor and satisfying texture. The foundation of every Ye'taza bowl, honest and uncompromising.",
+    ctaLabel: "Order now",
+    ctaHref: "#contact" as const,
+  },
   {
     id: "banana-cinnamon",
     theme: "yellow" as const,

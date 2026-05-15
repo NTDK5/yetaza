@@ -14,9 +14,27 @@ export type ProductSlideArt = {
 }
 
 export const productSlideAssets: Record<
-  "yellow" | "green" | "red",
+  "cream" | "yellow" | "green" | "red",
   ProductSlideArt
 > = {
+  cream: {
+    pack: assetFile("Frame 6.png"),
+    floaterA: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 9.png"
+    ),
+    floaterB: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 8.png"
+    ),
+    floaterC: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 6.1 1.png"
+    ),
+    floaterD: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 3.2 1.png"
+    ),
+    floaterRepeat: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 8.png"
+    ),
+  },
   yellow: {
     pack: assetFile("Gemini_Generated_Image_u535lpu535lpu535 1.png"),
     floaterA: assetFile("floating-cinnamon-sticks-aromatic-spice-burst 1.png"),

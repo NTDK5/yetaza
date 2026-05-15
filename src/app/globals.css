@@ -10,8 +10,10 @@
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
-  --font-display: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-rift-soft), ui-sans-serif, system-ui, sans-serif;
   --color-cream: #f8e5ce;
+  /* Slightly darker than cream — hero headline stroke on cream bg */
+  --color-cream-stroke: color-mix(in srgb, #f8e5ce 88%, #000 12%);
   --color-soil: #512514;
   --color-terracotta: #af3e25;
   --color-forest: #4a643e;
@@ -136,8 +138,8 @@
     @apply font-sans scroll-smooth;
   }
 
-  /* Scroll snap: full-viewport steps (hero, products, …). Lenis may soften snap; disable if needed. */
-  @media (prefers-reduced-motion: no-preference) {
+  /* Scroll snap: full-viewport steps (hero, products, …). Disabled on small screens — Lenis + snap feels sticky on phones. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
     html {
       scroll-snap-type: y mandatory;
     }
@@ -146,6 +148,32 @@
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-snap-type: none;
+    }
+  }
+}
+
+@layer utilities {
+  .hero-headline-char {
+    color: transparent;
+    -webkit-text-stroke-width: 0.055em;
+    -webkit-text-stroke-color: var(--color-cream-stroke);
+    transition:
+      color 0.22s ease,
+      -webkit-text-stroke-color 0.22s ease;
+  }
+
+  @media (hover: hover) {
+    .hero-headline-char:hover {
+      color: var(--color-soil);
+      -webkit-text-stroke-color: var(--color-soil);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-headline-char {
+      color: var(--color-soil);
+      -webkit-text-stroke-width: 0;
+      -webkit-text-stroke-color: transparent;
     }
   }
 }

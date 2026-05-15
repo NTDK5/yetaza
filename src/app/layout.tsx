@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
-import { Oswald, Poppins } from "next/font/google"
+import localFont from "next/font/local"
+import { Poppins } from "next/font/google"
 import { Toaster } from "sonner"
 
+import { SiteChatWidget } from "@/components/chat/site-chat-widget"
 import { AppProviders } from "@/components/providers/app-providers"
 import { HeaderIdleVisibilityProvider } from "@/components/providers/header-idle-visibility"
 import "./globals.css"
@@ -13,10 +15,35 @@ const poppins = Poppins({
   display: "swap",
 })
 
-const oswald = Oswald({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-oswald",
+const riftSoft = localFont({
+  src: [
+    {
+      path: "../../public/fonts/rift-soft-2/Rift Soft Light.otf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/rift-soft-2/Rift Soft Regular.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/rift-soft-2/Rift Soft Medium.otf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/rift-soft-2/Rift Soft Demi.otf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/rift-soft-2/Rift Soft Bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-rift-soft",
   display: "swap",
 })
 
@@ -53,11 +80,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${oswald.variable} h-full scroll-smooth antialiased`}
+      className={`${poppins.variable} ${riftSoft.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full bg-background text-foreground">
+      <body className="min-h-full bg-background font-sans text-foreground">
         <AppProviders>
           <HeaderIdleVisibilityProvider>{children}</HeaderIdleVisibilityProvider>
+          <SiteChatWidget />
           <Toaster richColors position="top-center" closeButton />
         </AppProviders>
       </body>
