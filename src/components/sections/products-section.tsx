@@ -2,11 +2,18 @@
 
 import { RemoteAssetImage } from "@/components/figma-image"
 import Link from "next/link"
-import { useCallback, useEffect, useState, type ReactNode } from "react"
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type TouchEvent,
+} from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
-import { ctaHoverClass } from "@/components/motion/scroll-reveal"
+import { ctaHoverClass, ctaPillClass } from "@/components/motion/scroll-reveal"
 import { productSlideAssets } from "@/lib/assets"
 import {
   type ProductSlideTheme,
@@ -122,7 +129,7 @@ function ProductSlideVisual({
     : (art.floaterRepeat ?? art.floaterA)
   const bottomRepeatDelay = usesRepeatSwap ? 0.55 : 0.7
 
-  /** Taller canvas than before: fixed h + abs children was clipping pack/floaters past the box; section overflow-x only avoids vertical crop. */
+  /** Fixed-height stage; tall enough on mobile so pack + floaters fit without clipping. */
   const cluster = (
     <div className="relative mx-auto h-[min(52vh,520px)] w-full max-w-[min(96vw,540px)] sm:h-[min(70vh,820px)] sm:max-w-[600px] lg:h-[min(72vh,860px)] lg:max-w-[680px]">
       <div className="absolute left-[14%] top-[6%] w-[28%] max-w-[158px] sm:left-[10%] sm:top-[5%]">
@@ -149,13 +156,13 @@ function ProductSlideVisual({
           />
         </Floater>
       </div>
-      <div className="absolute left-1/2 top-[20%] w-[min(90%,400px)] -translate-x-1/2 sm:top-[18%] sm:w-[min(88%,460px)] lg:top-[16%] lg:w-[min(86%,520px)]">
-        <div className="relative aspect-[323/344] w-full">
+      <div className="absolute inset-x-0 top-[8%] bottom-[8%] flex items-center justify-center px-[6%] sm:top-[6%] sm:bottom-[6%]">
+        <div className="relative h-full w-full max-w-[min(100%,520px)]">
           <RemoteAssetImage
             src={art.pack}
             alt={packAlt}
             fill
-            className="object-contain drop-shadow-[0_28px_50px_rgba(0,0,0,0.35)]"
+            className="object-contain object-center drop-shadow-[0_28px_50px_rgba(0,0,0,0.35)]"
             sizes="(max-width: 768px) 92vw, 520px"
             priority={packPriority}
           />
@@ -245,13 +252,14 @@ function OrderCta({
     <Link
       href={href}
       className={cn(
-        "inline-flex h-[3.65rem] min-h-11 w-full max-w-xs min-w-0 -skew-x-[11deg] items-center justify-center bg-terracotta px-10 text-center text-sm font-semibold uppercase tracking-[0.12em] text-white shadow-[0_12px_32px_rgba(0,0,0,0.25)] hover:bg-terracotta/90 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent sm:w-auto sm:min-w-[13.9rem] sm:max-w-none",
+        ctaPillClass,
+        "h-11 w-full max-w-xs bg-terracotta text-sm uppercase tracking-[0.12em] text-white shadow-[0_12px_32px_rgba(0,0,0,0.25)] hover:bg-terracotta/90 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent sm:w-auto sm:min-w-[13.9rem] sm:max-w-none",
         ctaHoverClass,
         (theme === "yellow" || theme === "cream") &&
           "shadow-[0_12px_32px_rgba(81,37,20,0.2)]"
       )}
     >
-      <span className="skew-x-[11deg]">{label}</span>
+      {label}
     </Link>
   )
 }
@@ -273,13 +281,13 @@ function ProductSlide({
   return (
     <article
       className={cn(
-        "relative flex min-h-[min(100dvh,1020px)] w-full shrink-0 flex-col overflow-visible",
+        "relative flex min-h-[100dvh] w-full shrink-0 flex-col overflow-x-hidden",
         THEME_SURFACE[t]
       )}
       aria-hidden={!isActive}
     >
-      <div className="mx-auto flex min-h-0 w-full max-w-[1512px] flex-1 flex-col justify-center gap-8 px-4 py-8 pb-24 sm:gap-10 sm:px-8 sm:py-12 sm:pb-24 lg:min-h-0 lg:flex-row lg:items-center lg:gap-6 lg:px-12 lg:py-8 lg:pb-12 xl:px-16">
-        <div className="flex min-h-0 w-full flex-[1.05] items-center justify-center lg:max-w-[820px] lg:justify-start">
+      <div className="mx-auto flex min-h-0 w-full max-w-[1512px] flex-1 flex-col justify-center gap-6 overflow-x-hidden px-4 py-6 pb-24 sm:gap-10 sm:px-8 sm:py-12 sm:pb-24 lg:min-h-0 lg:flex-row lg:items-center lg:gap-6 lg:px-12 lg:py-8 lg:pb-12 xl:px-16">
+        <div className="flex min-h-0 w-full min-w-0 flex-[1.05] items-center justify-center overflow-visible lg:max-w-[820px] lg:justify-start">
           <ProductSlideVisual
             theme={t}
             direction={direction}
@@ -353,6 +361,7 @@ export function ProductsSection() {
   const reduceMotion = useReducedMotion()
   const [active, setActive] = useState(0)
   const [direction, setDirection] = useState(1)
+  const touchStartX = useRef<number | null>(null)
 
   const next = useCallback(() => {
     setDirection(1)
@@ -373,10 +382,25 @@ export function ProductsSection() {
     return () => clearInterval(id)
   }, [reduceMotion, active])
 
+  const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = event.touches[0]?.clientX ?? null
+  }
+
+  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return
+    const endX = event.changedTouches[0]?.clientX
+    if (endX === undefined) return
+    const delta = endX - touchStartX.current
+    touchStartX.current = null
+    if (Math.abs(delta) < 48) return
+    if (delta < 0) next()
+    else prev()
+  }
+
   return (
     <section
       id="products"
-      className="relative min-h-[100dvh] snap-start snap-always overflow-x-hidden bg-soil"
+      className="relative min-h-[100dvh] snap-start snap-always overflow-hidden bg-soil"
       aria-labelledby="products-heading"
       aria-roledescription="carousel"
       aria-live="polite"
@@ -396,9 +420,13 @@ export function ProductsSection() {
         </h2>
       </header> */}
 
-      <div className="relative">
+      <div
+        className="relative overflow-hidden overscroll-x-none touch-pan-y"
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
         <motion.div
-          className="flex"
+          className="flex w-full will-change-transform"
           animate={{ x: reduceMotion ? 0 : `${-active * 100}%` }}
           transition={{
             type: "tween",
@@ -430,7 +458,7 @@ export function ProductsSection() {
             <button
               type="button"
               onClick={prev}
-              className="touch-manipulation rounded-md p-3 text-cream/75 transition hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:opacity-80 min-h-11 min-w-11 inline-flex items-center justify-center"
+              className="touch-manipulation rounded-full p-3 text-cream/75 transition hover:bg-cream/10 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:opacity-80 min-h-11 min-w-11 inline-flex items-center justify-center"
               aria-label="Previous product"
             >
               <ChevronLeft className="size-7 sm:size-8" strokeWidth={1.75} aria-hidden />
@@ -456,7 +484,7 @@ export function ProductsSection() {
             <button
               type="button"
               onClick={next}
-              className="touch-manipulation rounded-md p-3 text-cream/75 transition hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:opacity-80 min-h-11 min-w-11 inline-flex items-center justify-center"
+              className="touch-manipulation rounded-full p-3 text-cream/75 transition hover:bg-cream/10 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:opacity-80 min-h-11 min-w-11 inline-flex items-center justify-center"
               aria-label="Next product"
             >
               <ChevronRight className="size-7 sm:size-8" strokeWidth={1.75} aria-hidden />

@@ -62,7 +62,7 @@ export function NewsletterForm() {
       <Button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="h-10 shrink-0 rounded-md bg-cream px-5 text-xs font-medium text-soil hover:bg-cream/90 sm:text-sm"
+        className="h-10 shrink-0 rounded-full bg-cream px-5 text-xs font-medium text-soil hover:bg-cream/90 sm:text-sm"
       >
         {form.formState.isSubmitting ? (
           <Loader2 className="size-4 animate-spin" aria-hidden />

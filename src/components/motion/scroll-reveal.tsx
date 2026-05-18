@@ -136,5 +136,9 @@ export function StaggerRevealItem({
 export const ctaHoverClass =
   "transition-[transform,box-shadow,background-color,border-color] duration-300 motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.98]"
 
+/** Pill CTAs — matches hero primary/outline buttons */
+export const ctaPillClass =
+  "inline-flex min-h-11 items-center justify-center rounded-full px-7 text-sm font-semibold"
+
 export const navLinkHoverClass =
   "relative text-soil/90 transition-colors hover:text-terracotta after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-terracotta after:transition-[width] after:duration-300 motion-safe:hover:after:w-full"

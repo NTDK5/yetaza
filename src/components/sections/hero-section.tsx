@@ -27,19 +27,6 @@ const item = {
 }
 
 const HERO_HEADLINE = "BEYOND BREAKFAST"
-const HERO_HEADLINE_LINES = ["BEYOND", "BREAKFAST"] as const
-
-function HeroHeadlineChars({ text }: { text: string }) {
-  return text.split("").map((char, i) => (
-    <span
-      key={`${text}-${char}-${i}`}
-      className="hero-headline-char inline-block"
-      aria-hidden
-    >
-      {char}
-    </span>
-  ))
-}
 
 /**
  * Hero overlap anchor (Figma): the top edge of the bg-soil strip must coincide with the
@@ -111,36 +98,19 @@ export function HeroSection() {
             animate="show"
             className="flex min-h-0 w-full max-w-5xl flex-col items-center justify-end md:justify-center"
           >
-            <motion.p
+            <motion.h1
               variants={item}
-              className="flex flex-col items-center font-sans font-semibold uppercase leading-[0.92] tracking-[0.12em] md:block md:text-balance md:leading-[0.86] md:tracking-[0.16em] lg:tracking-[0.18em]"
-              style={{
-                fontSize:
-                  "clamp(2.15rem, min(9.5dvh, 10.5vw), 6.75rem)",
-              }}
-              aria-label={HERO_HEADLINE}
+              className={cn(
+                "w-full max-w-full px-1 text-center font-sans font-semibold uppercase leading-none text-soil",
+                "whitespace-nowrap tracking-[0.08em]",
+                "text-[clamp(1.15rem,min(8.2vw,7dvh),3rem)]",
+                "sm:tracking-[0.1em] sm:text-[clamp(1.5rem,min(6.8vw,9dvh),4rem)]",
+                "md:tracking-[0.12em] md:text-[clamp(2rem,min(5.8vw,10dvh),5rem)]",
+                "lg:tracking-[0.14em] lg:text-[clamp(2.25rem,min(5vw,11dvh),5.5rem)]"
+              )}
             >
-              {HERO_HEADLINE_LINES.map((line, lineIndex) => (
-                <span
-                  key={line}
-                  className={cn(
-                    "block",
-                    lineIndex > 0 && "-mt-[0.06em]",
-                    "md:inline md:mt-0"
-                  )}
-                >
-                  {lineIndex > 0 && (
-                    <span
-                      className="hero-headline-char hidden md:inline"
-                      aria-hidden
-                    >
-                      {" "}
-                    </span>
-                  )}
-                  <HeroHeadlineChars text={line} />
-                </span>
-              ))}
-            </motion.p>
+              {HERO_HEADLINE}
+            </motion.h1>
           </motion.div>
         </div>
       </div>
@@ -156,7 +126,7 @@ export function HeroSection() {
               duration: 0.9,
               ease: [0.22, 1, 0.36, 1] as const,
             }}
-            className="relative flex w-full max-w-[min(100%,72rem)] flex-1 flex-col items-center justify-end overflow-visible pb-0"
+            className="relative flex w-full max-w-[min(100%,80rem)] flex-1 flex-col items-center justify-end overflow-visible pb-0"
           >
             <div className="pointer-events-none absolute bottom-[18%] left-0 z-[1] hidden sm:block sm:bottom-[16%] lg:bottom-[14%] lg:left-2">
               {reduceMotion ? (
@@ -192,15 +162,15 @@ export function HeroSection() {
 
             <div
               ref={productWrapRef}
-              className="relative mx-auto h-full min-h-[9rem] w-full max-w-[min(100%,34rem)] flex-1 max-h-[min(52dvh,40rem)] md:min-h-[12rem] md:max-w-6xl md:max-h-[min(72dvh,56rem)]"
+              className="relative mx-auto h-full min-h-[10rem] w-full max-w-[min(100%,40rem)] flex-1 max-h-[min(58dvh,44rem)] sm:max-w-[min(100%,48rem)] md:min-h-[12rem] md:max-w-[min(98vw,76rem)] md:max-h-[min(78dvh,62rem)] lg:max-h-[min(82dvh,68rem)]"
             >
               <RemoteAssetImage
                 src={assets.heroProducts}
                 alt="Ye'taza granola boxes arranged with oats, honey, and cinnamon"
                 fill
                 priority
-                className="object-contain object-center drop-shadow-[0_18px_50px_rgba(0,0,0,0.38)] [transform:translateZ(0)_scale(0.9)] md:[transform:translateZ(0)_scale(1.03)]"
-                sizes="(max-width: 768px) 100vw, min(90vw, 1200px)"
+                className="object-contain object-center drop-shadow-[0_18px_50px_rgba(0,0,0,0.38)] [transform:translateZ(0)_scale(1)] md:[transform:translateZ(0)_scale(1.1)] lg:[transform:translateZ(0)_scale(1.16)]"
+                sizes="(max-width: 768px) 100vw, min(96vw, 1400px)"
               />
             </div>
           </motion.div>

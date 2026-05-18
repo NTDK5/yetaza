@@ -177,7 +177,7 @@ export function ContactForm() {
         <Button
           type="submit"
           disabled={form.formState.isSubmitting}
-          className="inline-flex h-11 min-w-[9.5rem] items-center justify-center gap-2 rounded-md bg-terracotta px-8 text-sm font-medium text-cream shadow-[0_10px_40px_-18px_rgba(175,62,37,0.55)] hover:bg-terracotta/95"
+          className="inline-flex h-11 min-w-[9.5rem] items-center justify-center gap-2 rounded-full bg-terracotta px-8 text-sm font-medium text-cream shadow-[0_10px_40px_-18px_rgba(175,62,37,0.55)] hover:bg-terracotta/95"
         >
           {form.formState.isSubmitting ? (
             <>

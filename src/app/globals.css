@@ -153,27 +153,12 @@
 }
 
 @layer utilities {
-  .hero-headline-char {
-    color: transparent;
-    -webkit-text-stroke-width: 0.055em;
-    -webkit-text-stroke-color: var(--color-cream-stroke);
-    transition:
-      color 0.22s ease,
-      -webkit-text-stroke-color 0.22s ease;
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
-  @media (hover: hover) {
-    .hero-headline-char:hover {
-      color: var(--color-soil);
-      -webkit-text-stroke-color: var(--color-soil);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-headline-char {
-      color: var(--color-soil);
-      -webkit-text-stroke-width: 0;
-      -webkit-text-stroke-color: transparent;
-    }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 }

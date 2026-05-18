@@ -4,6 +4,7 @@ import { RemoteAssetImage } from "@/components/figma-image"
 import { ctaHoverClass, ScrollReveal } from "@/components/motion/scroll-reveal"
 import Link from "next/link"
 
+import { WheatBackdrop } from "@/components/decorative/wheat-backdrop"
 import { assets } from "@/lib/assets"
 import { cn } from "@/lib/utils"
 
