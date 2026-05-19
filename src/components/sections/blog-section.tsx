@@ -9,7 +9,7 @@ import {
 import Link from "next/link"
 import { motion } from "framer-motion"
 
-import { assets } from "@/lib/assets"
+import { WheatDecorLayer } from "@/components/decorative/wheat-decor-layer"
 import { blogPosts } from "@/lib/site"
 
 const cardMotion = {
@@ -25,35 +25,16 @@ export function BlogSection() {
   return (
     <section
       id="blog"
-      className="relative scroll-mt-24 snap-start overflow-hidden bg-cream pb-20 pt-16 sm:scroll-mt-28 sm:pb-32 sm:pt-24"
+      className="relative scroll-mt-24 snap-start overflow-x-hidden bg-cream pb-20 pt-16 sm:scroll-mt-28 sm:pb-32 sm:pt-24"
     >
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-16 top-32 size-72 rotate-[61deg] opacity-10">
-          <RemoteAssetImage
-            src={assets.wheat}
-            alt=""
-            fill
-            className="object-contain"
-            sizes="280px"
-          />
-        </div>
-        <div className="absolute bottom-24 right-0 size-80 rotate-[30deg] opacity-10">
-          <RemoteAssetImage
-            src={assets.wheat}
-            alt=""
-            fill
-            className="object-contain"
-            sizes="300px"
-          />
-        </div>
-      </div>
+      <WheatDecorLayer zone="blog" className="z-0" />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
           <p className="text-xs font-medium uppercase tracking-[0.35em] text-terracotta">
             Our latest blogs
           </p>
-          <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.2rem)] tracking-[0.06em] text-soil">
+          <h2 className="mt-3 font-display text-[clamp(2.25rem,4.6vw,3.65rem)] font-bold tracking-[0.06em] text-soil">
             Latest blogs
           </h2>
           <div className="mx-auto mt-4 h-px w-24 bg-terracotta/40" />
@@ -86,7 +67,7 @@ export function BlogSection() {
                     <span className="inline-flex w-fit rounded-md bg-cream px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta">
                       {post.category}
                     </span>
-                    <h3 className="text-lg font-semibold leading-snug text-soil group-hover:text-terracotta sm:text-[1.05rem]">
+                    <h3 className="font-display text-lg font-bold leading-snug text-soil group-hover:text-terracotta sm:text-[1.05rem]">
                       {post.title}
                     </h3>
                     <p className="text-xs font-medium uppercase tracking-[0.12em] text-terracotta/90">

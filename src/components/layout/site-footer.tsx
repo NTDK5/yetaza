@@ -100,7 +100,7 @@ export function SiteFooter() {
 
         <StaggerReveal className="grid gap-8 border-b border-cream/15 pb-10 sm:grid-cols-2 sm:gap-10 lg:grid-cols-5 lg:items-start lg:gap-8">
           <StaggerRevealItem>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wide text-cream">
+            <h3 className="font-display text-sm font-bold uppercase tracking-wide text-cream">
               Reach us
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-cream/85">
@@ -111,7 +111,7 @@ export function SiteFooter() {
           </StaggerRevealItem>
 
           <StaggerRevealItem>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wide text-cream">
+            <h3 className="font-display text-sm font-bold uppercase tracking-wide text-cream">
               Quick links
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-cream/85">
@@ -145,7 +145,7 @@ export function SiteFooter() {
           </StaggerRevealItem>
 
           <StaggerRevealItem>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wide text-cream">
+            <h3 className="font-display text-sm font-bold uppercase tracking-wide text-cream">
               Legal
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-cream/85">
@@ -162,7 +162,7 @@ export function SiteFooter() {
           </StaggerRevealItem>
 
           <StaggerRevealItem className="w-full rounded-xl bg-cream/10 p-5 ring-1 ring-cream/15 backdrop-blur-sm sm:col-span-2 sm:p-6 lg:col-span-2 lg:min-w-[min(100%,22rem)]">
-            <h3 className="font-display text-sm font-semibold text-cream">
+            <h3 className="font-display text-sm font-bold text-cream">
               Join our newsletter
             </h3>
             <NewsletterForm />

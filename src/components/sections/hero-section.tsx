@@ -6,6 +6,7 @@ import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
 import { useLayoutEffect, useRef, useState } from "react"
 
+import { WheatDecorLayer } from "@/components/decorative/wheat-decor-layer"
 import { assets } from "@/lib/assets"
 import { cn } from "@/lib/utils"
 
@@ -25,8 +26,6 @@ const item = {
     transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] as const },
   },
 }
-
-const HERO_HEADLINE = "BEYOND BREAKFAST"
 
 /**
  * Hero overlap anchor (Figma): the top edge of the bg-soil strip must coincide with the
@@ -66,32 +65,10 @@ export function HeroSection() {
       className="relative flex h-[100dvh] max-h-[100dvh] min-h-0 snap-none flex-col overflow-x-hidden overflow-y-visible scroll-mt-24 sm:min-h-[100svh] sm:max-h-[100svh] sm:scroll-mt-28 md:snap-start md:snap-always"
     >
       {/* Cream — headline sits above overlap; extra bottom padding keeps copy clear of product */}
-      <div className="relative z-0 flex min-h-0 flex-[0.36] flex-col justify-end bg-cream px-4 pt-[max(4.75rem,env(safe-area-inset-top,0px)+3.25rem)] pb-0 md:flex-[0.40] md:justify-center md:px-6 md:pb-[clamp(1rem,3.5dvh,2.25rem)] lg:px-8">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -left-16 top-0 size-[min(55vw,18rem)] rotate-12 opacity-[0.12] sm:size-[min(42vw,22rem)]">
-            <RemoteAssetImage
-              src={assets.wheat}
-              alt=""
-              fill
-              className="object-contain"
-              sizes="360px"
-              priority
-              fetchPriority="high"
-              loading="eager"
-            />
-          </div>
-          <div className="absolute -right-8 top-1/3 size-[min(28vw,8rem)] rotate-[-18deg] opacity-10 sm:size-[min(22vw,10rem)]">
-            <RemoteAssetImage
-              src={assets.wheat}
-              alt=""
-              fill
-              className="object-contain"
-              sizes="240px"
-            />
-          </div>
-        </div>
+      <div className="relative z-0 flex min-h-0 flex-[0.42] flex-col justify-end bg-cream px-4 pt-[max(4.75rem,env(safe-area-inset-top,0px)+3.25rem)] pb-0 sm:flex-[0.38] md:flex-[0.40] md:justify-center md:px-6 md:pb-[clamp(1rem,3.5dvh,2.25rem)] lg:px-8">
+        <WheatDecorLayer zone="hero-cream" />
 
-        <div className="relative z-[1] mx-auto flex w-full max-w-6xl min-h-0 flex-1 flex-col items-center justify-end pb-2 text-center md:justify-center md:pb-0">
+        <div className="relative z-[1] mx-auto flex w-full max-w-6xl min-h-0 flex-1 flex-col items-center justify-end pb-0 pt-2 text-center sm:pb-2 sm:pt-0 md:justify-center md:pb-0">
           <motion.div
             variants={container}
             initial="hidden"
@@ -101,15 +78,19 @@ export function HeroSection() {
             <motion.h1
               variants={item}
               className={cn(
-                "w-full max-w-full px-1 text-center font-sans font-semibold uppercase leading-none text-soil",
-                "whitespace-nowrap tracking-[0.08em]",
-                "text-[clamp(1.15rem,min(8.2vw,7dvh),3rem)]",
-                "sm:tracking-[0.1em] sm:text-[clamp(1.5rem,min(6.8vw,9dvh),4rem)]",
-                "md:tracking-[0.12em] md:text-[clamp(2rem,min(5.8vw,10dvh),5rem)]",
-                "lg:tracking-[0.14em] lg:text-[clamp(2.25rem,min(5vw,11dvh),5.5rem)]"
+                "w-full max-w-full translate-y-3 px-1 text-center font-display font-bold uppercase text-soil sm:translate-y-0",
+                "leading-[0.92] tracking-[0.08em] sm:leading-none sm:whitespace-nowrap",
+                "text-[clamp(2.35rem,14vw,5.75rem)]",
+                "sm:tracking-[0.1em] sm:text-[clamp(2.75rem,min(10vw,14dvh),6.75rem)]",
+                "md:tracking-[0.12em] md:text-[clamp(3.25rem,min(8.5vw,15dvh),7.75rem)]",
+                "lg:tracking-[0.14em] lg:text-[clamp(3.75rem,min(7.5vw,16dvh),8.75rem)]"
               )}
             >
-              {HERO_HEADLINE}
+              <span className="block sm:inline">BEYOND</span>
+              <span className="block sm:inline">
+                <span className="hidden sm:inline"> </span>
+                BREAKFAST
+              </span>
             </motion.h1>
           </motion.div>
         </div>
@@ -162,14 +143,14 @@ export function HeroSection() {
 
             <div
               ref={productWrapRef}
-              className="relative mx-auto h-full min-h-[10rem] w-full max-w-[min(100%,40rem)] flex-1 max-h-[min(58dvh,44rem)] sm:max-w-[min(100%,48rem)] md:min-h-[12rem] md:max-w-[min(98vw,76rem)] md:max-h-[min(78dvh,62rem)] lg:max-h-[min(82dvh,68rem)]"
+              className="relative mx-auto h-full min-h-[11rem] w-full max-w-[min(100%,44rem)] flex-1 max-h-[min(70dvh,52rem)] sm:min-h-[10rem] sm:max-w-[min(100%,50rem)] sm:max-h-[min(62dvh,46rem)] md:min-h-[12rem] md:max-w-[min(98vw,76rem)] md:max-h-[min(82dvh,64rem)] lg:max-h-[min(86dvh,70rem)]"
             >
               <RemoteAssetImage
                 src={assets.heroProducts}
                 alt="Ye'taza granola boxes arranged with oats, honey, and cinnamon"
                 fill
                 priority
-                className="object-contain object-center drop-shadow-[0_18px_50px_rgba(0,0,0,0.38)] [transform:translateZ(0)_scale(1)] md:[transform:translateZ(0)_scale(1.1)] lg:[transform:translateZ(0)_scale(1.16)]"
+                className="object-contain object-center drop-shadow-[0_18px_50px_rgba(0,0,0,0.38)] [transform:translateZ(0)_scale(1.16)] sm:[transform:translateZ(0)_scale(1.05)] md:[transform:translateZ(0)_scale(1.15)] lg:[transform:translateZ(0)_scale(1.2)]"
                 sizes="(max-width: 768px) 100vw, min(96vw, 1400px)"
               />
             </div>
@@ -184,26 +165,7 @@ export function HeroSection() {
             paddingTop: overlapPx ? overlapPx : undefined,
           }}
         >
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute -right-12 bottom-0 size-[min(70vw,22rem)] -rotate-6 opacity-12 sm:size-[min(55vw,26rem)]">
-              <RemoteAssetImage
-                src={assets.wheat}
-                alt=""
-                fill
-                className="object-contain"
-                sizes="400px"
-              />
-            </div>
-            <div className="absolute bottom-[15%] left-[10%] size-[min(24vw,7rem)] rotate-[26deg] opacity-10">
-              <RemoteAssetImage
-                src={assets.wheat}
-                alt=""
-                fill
-                className="object-contain"
-                sizes="200px"
-              />
-            </div>
-          </div>
+          <WheatDecorLayer zone="hero-soil" />
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -213,7 +175,7 @@ export function HeroSection() {
               duration: 0.65,
               ease: [0.22, 1, 0.36, 1] as const,
             }}
-            className="relative z-[1] flex w-full max-w-md -translate-y-6 flex-col flex-wrap items-stretch justify-center gap-2 py-1 md:max-w-none md:translate-y-0 md:flex-row md:items-center md:gap-3 md:py-3"
+            className="relative z-[1] flex w-full max-w-md -translate-y-10 flex-col flex-wrap items-stretch justify-center gap-2 py-0.5 sm:-translate-y-6 md:max-w-none md:translate-y-0 md:flex-row md:items-center md:gap-3 md:py-3"
           >
             <Link
               href="#products"

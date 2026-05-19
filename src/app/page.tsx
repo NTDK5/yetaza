@@ -22,7 +22,7 @@ export default function HomePage() {
         <AboutSection />
         <ProductsSection />
         <BlogSection />
-        <div className="relative overflow-x-hidden">
+        <div className="relative overflow-x-clip lg:-mt-12 xl:-mt-16">
           <PreContactStrip />
           <ContactSection />
         </div>

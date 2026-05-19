@@ -15,7 +15,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative z-10 -mt-[clamp(7.5rem,18dvh,13rem)] scroll-mt-24 snap-start overflow-hidden bg-forest py-16 sm:-mt-[clamp(8.5rem,20dvh,15rem)] sm:scroll-mt-28 sm:py-28 lg:-mt-[clamp(9.5rem,22dvh,16rem)]"
+      className="relative z-10 -mt-[clamp(7.5rem,18dvh,13rem)] scroll-mt-24 snap-start overflow-hidden bg-forest py-16 sm:-mt-[clamp(8.5rem,20dvh,15rem)] sm:scroll-mt-28 sm:py-28 lg:-mt-[clamp(13rem,30dvh,21rem)]"
     >
       <div className="pointer-events-none absolute inset-0 z-0">
         <div className="absolute inset-0 bg-forest/80" aria-hidden />
@@ -32,7 +32,7 @@ export function ContactSection() {
 
       <div className="relative z-[5] mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="mx-auto mb-10 max-w-2xl text-center text-cream sm:mb-12">
-          <h2 className="font-display text-[clamp(2rem,4vw,2.75rem)] tracking-[0.04em]">
+          <h2 className="font-display text-[clamp(2rem,4vw,2.75rem)] font-bold tracking-[0.04em]">
             Let&apos;s grow together
           </h2>
           <p className="mt-3 text-sm text-cream/85 sm:text-base">
@@ -53,7 +53,7 @@ export function ContactSection() {
                 />
                 <div className="relative flex h-full flex-col gap-6 p-6 sm:gap-8 sm:p-10">
                   <div>
-                    <h3 className="text-xl font-semibold text-cream/95">
+                    <h3 className="font-display text-xl font-bold text-cream/95">
                       Contact information
                     </h3>
                     <p className="mt-3 max-w-sm text-sm leading-relaxed text-cream/80">

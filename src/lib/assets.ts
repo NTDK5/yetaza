@@ -74,6 +74,8 @@ export const assets = {
   wheat: assetFile(
     "vecteezy_wheat-logo-template-vector-illustration-design_11139559-removebg-preview 2.png"
   ),
+  /** Decorative wheat (hero, about, blog). PNG has a black matte — use mix-blend-screen on cream. */
+  wheatDecor: assetFile("wheat.png"),
   heroProducts: assetFile("together 1.png"),
   aboutIllustration: assetFile(
     "photo_2026-05-05_18-48-29__2_-removebg-preview 1.png"

@@ -138,6 +138,16 @@
     @apply font-sans scroll-smooth;
   }
 
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
   /* Scroll snap: full-viewport steps (hero, products, …). Disabled on small screens — Lenis + snap feels sticky on phones. */
   @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
     html {

@@ -156,13 +156,13 @@ function ProductSlideVisual({
           />
         </Floater>
       </div>
-      <div className="absolute inset-x-0 top-[8%] bottom-[8%] flex items-center justify-center px-[6%] sm:top-[6%] sm:bottom-[6%]">
+      <div className="absolute inset-x-0 top-0 bottom-[6%] flex items-center justify-center px-[6%] max-md:bottom-[5%] sm:top-[6%] sm:bottom-[6%]">
         <div className="relative h-full w-full max-w-[min(100%,520px)]">
           <RemoteAssetImage
             src={art.pack}
             alt={packAlt}
             fill
-            className="object-contain object-center drop-shadow-[0_28px_50px_rgba(0,0,0,0.35)]"
+            className="object-contain object-center"
             sizes="(max-width: 768px) 92vw, 520px"
             priority={packPriority}
           />
@@ -281,13 +281,13 @@ function ProductSlide({
   return (
     <article
       className={cn(
-        "relative flex min-h-[100dvh] w-full shrink-0 flex-col overflow-x-hidden",
+        "relative flex h-full min-h-full w-full shrink-0 flex-col overflow-visible",
         THEME_SURFACE[t]
       )}
       aria-hidden={!isActive}
     >
-      <div className="mx-auto flex min-h-0 w-full max-w-[1512px] flex-1 flex-col justify-center gap-6 overflow-x-hidden px-4 py-6 pb-24 sm:gap-10 sm:px-8 sm:py-12 sm:pb-24 lg:min-h-0 lg:flex-row lg:items-center lg:gap-6 lg:px-12 lg:py-8 lg:pb-12 xl:px-16">
-        <div className="flex min-h-0 w-full min-w-0 flex-[1.05] items-center justify-center overflow-visible lg:max-w-[820px] lg:justify-start">
+      <div className="mx-auto flex h-full min-h-0 w-full max-w-[1512px] flex-1 flex-col justify-center gap-6 px-4 py-6 pb-24 max-md:justify-start max-md:gap-3 max-md:py-3 max-md:pb-[4.5rem] sm:gap-10 sm:px-8 sm:py-12 sm:pb-24 lg:min-h-0 lg:flex-row lg:items-center lg:gap-6 lg:px-12 lg:py-8 lg:pb-12 xl:px-16">
+        <div className="flex w-full min-w-0 shrink-0 items-center justify-center overflow-visible max-md:flex-none max-md:pt-1 lg:min-h-0 lg:flex-[1.05] lg:max-w-[820px] lg:justify-start">
           <ProductSlideVisual
             theme={t}
             direction={direction}
@@ -310,7 +310,7 @@ function ProductSlide({
             duration: 0.55,
             ease: [0.22, 1, 0.36, 1] as const,
           }}
-          className="flex w-full max-w-[608px] flex-col gap-5 lg:flex-[0.95] lg:gap-6"
+          className="flex min-h-0 w-full max-w-[608px] shrink flex-col gap-5 max-md:gap-3 lg:flex-[0.95] lg:gap-6"
         >
           <p
             className={cn(
@@ -322,7 +322,7 @@ function ProductSlide({
           </p>
           <h3
             className={cn(
-              "font-display text-[clamp(1.85rem,4.8vw,3rem)] uppercase leading-[1.15] tracking-[0.06em] sm:leading-[1.2]",
+              "font-display text-[clamp(1.85rem,4.8vw,3rem)] font-bold uppercase leading-[1.15] tracking-[0.06em] sm:leading-[1.2]",
               THEME_TITLE[t]
             )}
           >
@@ -357,21 +357,26 @@ function ProductSlide({
   )
 }
 
+const SWIPE_THRESHOLD_PX = 48
+
 export function ProductsSection() {
   const reduceMotion = useReducedMotion()
   const [active, setActive] = useState(0)
   const [direction, setDirection] = useState(1)
-  const touchStartX = useRef<number | null>(null)
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
+
+  const goToSlide = useCallback((index: number, dir: number) => {
+    setDirection(dir)
+    setActive(index)
+  }, [])
 
   const next = useCallback(() => {
-    setDirection(1)
-    setActive((i) => (i + 1) % SLIDE_COUNT)
-  }, [])
+    goToSlide((active + 1) % SLIDE_COUNT, 1)
+  }, [active, goToSlide])
 
   const prev = useCallback(() => {
-    setDirection(-1)
-    setActive((i) => (i - 1 + SLIDE_COUNT) % SLIDE_COUNT)
-  }, [])
+    goToSlide((active - 1 + SLIDE_COUNT) % SLIDE_COUNT, -1)
+  }, [active, goToSlide])
 
   useEffect(() => {
     if (reduceMotion) return
@@ -380,30 +385,39 @@ export function ProductsSection() {
       setActive((i) => (i + 1) % SLIDE_COUNT)
     }, AUTO_MS)
     return () => clearInterval(id)
-  }, [reduceMotion, active])
+  }, [reduceMotion])
 
-  const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = event.touches[0]?.clientX ?? null
+  const onTouchStart = (event: TouchEvent<HTMLElement>) => {
+    const t = event.touches[0]
+    if (!t) return
+    touchStart.current = { x: t.clientX, y: t.clientY }
   }
 
-  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
-    if (touchStartX.current === null) return
-    const endX = event.changedTouches[0]?.clientX
-    if (endX === undefined) return
-    const delta = endX - touchStartX.current
-    touchStartX.current = null
-    if (Math.abs(delta) < 48) return
-    if (delta < 0) next()
+  const onTouchEnd = (event: TouchEvent<HTMLElement>) => {
+    if (!touchStart.current) return
+    const t = event.changedTouches[0]
+    if (!t) return
+
+    const deltaX = t.clientX - touchStart.current.x
+    const deltaY = t.clientY - touchStart.current.y
+    touchStart.current = null
+
+    if (Math.abs(deltaX) < SWIPE_THRESHOLD_PX) return
+    if (Math.abs(deltaX) < Math.abs(deltaY) * 1.15) return
+
+    if (deltaX < 0) next()
     else prev()
   }
 
   return (
     <section
       id="products"
-      className="relative min-h-[100dvh] snap-start snap-always overflow-hidden bg-soil"
+      className="relative h-screen min-h-screen max-h-screen touch-pan-y overflow-hidden bg-soil max-md:snap-none md:snap-start md:snap-always"
       aria-labelledby="products-heading"
       aria-roledescription="carousel"
       aria-live="polite"
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       <h2 id="products-heading" className="sr-only">
         Our products
@@ -420,14 +434,12 @@ export function ProductsSection() {
         </h2>
       </header> */}
 
-      <div
-        className="relative overflow-hidden overscroll-x-none touch-pan-y"
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
-      >
+      <div className="absolute inset-0 overflow-hidden">
         <motion.div
-          className="flex w-full will-change-transform"
-          animate={{ x: reduceMotion ? 0 : `${-active * 100}%` }}
+          className="flex h-full min-h-full w-full will-change-transform"
+          animate={{
+            x: reduceMotion ? 0 : `${-active * 100}%`,
+          }}
           transition={{
             type: "tween",
             duration: reduceMotion ? 0 : TRACK_MS,
@@ -437,7 +449,7 @@ export function ProductsSection() {
           {products.map((product, slideIndex) => (
             <div
               key={product.id}
-              className="min-h-0 w-full shrink-0 basis-full"
+              className="h-full min-h-full w-full min-w-full shrink-0 basis-full"
               role="group"
               aria-roledescription="slide"
               aria-label={`${product.title}, slide ${slideIndex + 1} of ${SLIDE_COUNT}`}
@@ -452,8 +464,8 @@ export function ProductsSection() {
           ))}
         </motion.div>
 
-        {/* Carousel chrome: chevrons + dots share bottom-6; vertical centers aligned (Figma arrow-only). */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-6 z-[3] h-11 sm:h-12">
+        {/* Carousel chrome: chevrons + dots on md+ only; mobile uses swipe. */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-6 z-[3] hidden h-11 md:block sm:h-12">
           <div className="pointer-events-auto absolute left-2 top-1/2 -translate-y-1/2 sm:left-4">
             <button
               type="button"
@@ -465,7 +477,7 @@ export function ProductsSection() {
             </button>
           </div>
           <div
-            className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 gap-2"
+            className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 gap-2 md:flex"
             aria-hidden
           >
             {products.map((p, i) => (

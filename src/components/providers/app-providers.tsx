@@ -26,7 +26,8 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         smoothWheel: true,
         wheelMultiplier: 0.85,
         touchMultiplier: 1.05,
-        syncTouch: true,
+        syncTouch: false,
+        allowNestedScroll: true,
         anchors: true,
       }}
     >
