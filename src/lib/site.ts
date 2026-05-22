@@ -1,3 +1,5 @@
+import { assets } from "@/lib/assets"
+
 export const siteConfig = {
   name: "Ye'taza",
   description:
@@ -76,7 +78,7 @@ export const blogPosts = [
       "A gentle approach to texture, timing, and toppings that honors the grain.",
     author: "Meron T.",
     date: "12 Feb 2026",
-    image: "https://www.figma.com/api/mcp/asset/c652b0e2-3abd-4be4-8b87-a388d4fffa99",
+    image: assets.blog1,
     href: "#blog",
   },
   {
@@ -86,7 +88,7 @@ export const blogPosts = [
       "How small sensory cues — warmth, aroma, sound — turn habit into ceremony.",
     author: "Elias K.",
     date: "3 Feb 2026",
-    image: "https://www.figma.com/api/mcp/asset/22b2a5f0-4142-4af1-a085-490e0a07915a",
+    image: assets.blog2,
     href: "#blog",
   },
   {
@@ -96,7 +98,7 @@ export const blogPosts = [
       "Partnerships with growers, careful milling, and the patience of slow roasting.",
     author: "Sara A.",
     date: "21 Jan 2026",
-    image: "https://www.figma.com/api/mcp/asset/feec7122-bd9c-4e5a-9557-96eff9ccdd79",
+    image: assets.blog3,
     href: "#blog",
   },
 ] as const

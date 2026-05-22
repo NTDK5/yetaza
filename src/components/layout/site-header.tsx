@@ -7,7 +7,8 @@ import { motion, useMotionValueEvent, useScroll } from "framer-motion"
 import { Menu, ShoppingCart, X } from "lucide-react"
 
 import { useHeaderIdleVisibility } from "@/components/providers/header-idle-visibility"
-import { ctaHoverClass, navLinkHoverClass } from "@/components/motion/scroll-reveal"
+import { navLinkHoverClass } from "@/components/motion/scroll-reveal"
+import { SiteCtaLink } from "@/components/ui/site-cta"
 import { assets } from "@/lib/assets"
 import { navLinks, siteConfig } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -110,16 +111,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="#contact"
-            className={cn(
-              "inline-flex h-9 items-center gap-2 rounded-full bg-terracotta px-4 text-xs font-semibold text-cream shadow-none hover:bg-terracotta/95 hover:shadow-[0_8px_30px_-12px_rgba(175,62,37,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:h-10 sm:px-5 sm:text-sm",
-              ctaHoverClass
-            )}
-          >
-            <span className="whitespace-nowrap">Order Now</span>
-            <ShoppingCart className="size-3.5 sm:size-4" aria-hidden />
-          </Link>
+          <SiteCtaLink
+            kind="order"
+            surface="cream"
+            className="min-h-9 min-w-0 px-4 shadow-none hover:bg-terracotta/95 hover:shadow-[0_8px_30px_-12px_rgba(175,62,37,0.55)] sm:min-h-10 sm:min-w-0 sm:px-5"
+            icon={<ShoppingCart className="size-3.5 sm:size-4" aria-hidden />}
+          />
 
           <button
             type="button"

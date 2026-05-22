@@ -1,8 +1,7 @@
 "use client"
 
 import { RemoteAssetImage } from "@/components/figma-image"
-import { ctaHoverClass } from "@/components/motion/scroll-reveal"
-import Link from "next/link"
+import { SiteCtaPair } from "@/components/ui/site-cta"
 import { motion, useReducedMotion } from "framer-motion"
 import { useLayoutEffect, useRef, useState } from "react"
 
@@ -78,10 +77,11 @@ export function HeroSection() {
             <motion.h1
               variants={item}
               className={cn(
-                "w-full max-w-full translate-y-3 px-1 text-center font-display font-bold uppercase text-soil sm:translate-y-0",
-                "leading-[0.92] tracking-[0.08em] sm:leading-none sm:whitespace-nowrap",
-                "text-[clamp(2.35rem,14vw,5.75rem)]",
-                "sm:tracking-[0.1em] sm:text-[clamp(2.75rem,min(10vw,14dvh),6.75rem)]",
+                "w-full max-w-full px-1 text-center font-display font-bold uppercase text-soil",
+                "max-sm:flex max-sm:flex-col max-sm:items-center max-sm:gap-1.5 max-sm:leading-none max-sm:tracking-[0.05em]",
+                "text-[clamp(3.05rem,17.5vw,5.75rem)]",
+                "sm:block sm:leading-none sm:whitespace-nowrap sm:tracking-[0.1em]",
+                "sm:text-[clamp(2.75rem,min(10vw,14dvh),6.75rem)]",
                 "md:tracking-[0.12em] md:text-[clamp(3.25rem,min(8.5vw,15dvh),7.75rem)]",
                 "lg:tracking-[0.14em] lg:text-[clamp(3.75rem,min(7.5vw,16dvh),8.75rem)]"
               )}
@@ -143,14 +143,14 @@ export function HeroSection() {
 
             <div
               ref={productWrapRef}
-              className="relative mx-auto h-full min-h-[11rem] w-full max-w-[min(100%,44rem)] flex-1 max-h-[min(70dvh,52rem)] sm:min-h-[10rem] sm:max-w-[min(100%,50rem)] sm:max-h-[min(62dvh,46rem)] md:min-h-[12rem] md:max-w-[min(98vw,76rem)] md:max-h-[min(82dvh,64rem)] lg:max-h-[min(86dvh,70rem)]"
+              className="relative mx-auto h-full min-h-[11rem] w-full max-w-[min(100%,44rem)] flex-1 max-h-[min(70dvh,52rem)] sm:min-h-[10rem] sm:max-w-[min(100%,50rem)] sm:max-h-[min(62dvh,46rem)] md:min-h-[10rem] md:max-w-[min(92vw,58rem)] md:max-h-[min(52dvh,46rem)] lg:max-w-[min(88vw,62rem)] lg:max-h-[min(54dvh,50rem)]"
             >
               <RemoteAssetImage
                 src={assets.heroProducts}
                 alt="Ye'taza granola boxes arranged with oats, honey, and cinnamon"
                 fill
                 priority
-                className="object-contain object-center drop-shadow-[0_18px_50px_rgba(0,0,0,0.38)] [transform:translateZ(0)_scale(1.16)] sm:[transform:translateZ(0)_scale(1.05)] md:[transform:translateZ(0)_scale(1.15)] lg:[transform:translateZ(0)_scale(1.2)]"
+                className="object-contain object-center drop-shadow-[0_18px_50px_rgba(0,0,0,0.38)] [transform:translateZ(0)_scale(1.16)] sm:[transform:translateZ(0)_scale(1.05)] md:[transform:translateZ(0)_scale(0.98)] lg:[transform:translateZ(0)_scale(1.02)]"
                 sizes="(max-width: 768px) 100vw, min(96vw, 1400px)"
               />
             </div>
@@ -159,7 +159,7 @@ export function HeroSection() {
 
         {/* Soil: top border = image vertical center (see block comment). Wheat clipped here only; product is never inside this node. */}
         <div
-          className="relative z-[1] flex min-h-[min(20dvh,10.5rem)] shrink-0 flex-col justify-center overflow-hidden bg-soil px-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] md:min-h-[min(28dvh,15rem)] md:px-6 lg:px-8"
+          className="relative z-[1] flex min-h-[min(20dvh,10.5rem)] shrink-0 flex-col justify-end overflow-hidden bg-soil px-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] md:min-h-[min(22dvh,12.5rem)] md:justify-center md:px-6 md:pb-5 lg:min-h-[min(24dvh,13.5rem)] lg:px-8 lg:pb-6"
           style={{
             marginTop: overlapPx ? -overlapPx : 0,
             paddingTop: overlapPx ? overlapPx : undefined,
@@ -175,32 +175,12 @@ export function HeroSection() {
               duration: 0.65,
               ease: [0.22, 1, 0.36, 1] as const,
             }}
-            className="relative z-[1] flex w-full max-w-md -translate-y-10 flex-col flex-wrap items-stretch justify-center gap-2 py-0.5 sm:-translate-y-6 md:max-w-none md:translate-y-0 md:flex-row md:items-center md:gap-3 md:py-3"
+            className="relative z-[1] -translate-y-10 py-0.5 sm:-translate-y-6 md:translate-y-0 md:px-4 md:py-5 lg:px-6 lg:py-6"
           >
-            <Link
-              href="#products"
-              className={cn(
-                "inline-flex h-10 min-h-11 w-full items-center justify-center rounded-full bg-terracotta px-5 text-xs font-semibold text-cream hover:shadow-[0_12px_32px_-16px_rgba(175,62,37,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-soil sm:h-10 sm:min-w-[10rem] sm:w-auto sm:px-7 sm:text-sm",
-                ctaHoverClass
-              )}
-            >
-              Explore Products
-            </Link>
-            <Link
-              href="#about"
-              className={cn(
-                "group inline-flex h-10 min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-cream/70 bg-transparent px-5 text-xs font-semibold text-cream hover:border-cream hover:bg-cream/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-soil sm:h-10 sm:min-w-[10rem] sm:w-auto sm:gap-2 sm:px-7 sm:text-sm",
-                ctaHoverClass
-              )}
-            >
-              Our Story
-              <span
-                aria-hidden
-                className="text-base leading-none transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 sm:text-lg"
-              >
-                →
-              </span>
-            </Link>
+            <SiteCtaPair
+              surface="soil"
+              className="md:mx-auto md:max-w-2xl md:justify-center md:gap-4 lg:gap-5"
+            />
           </motion.div>
         </div>
       </div>

@@ -7,6 +7,7 @@ import { Globe, Mail, MapPin, MessageCircle, Phone, Share2 } from "lucide-react"
 
 import { ContactForm } from "@/components/forms/contact-form"
 import { assets } from "@/lib/assets"
+import { contactOverlapMarginClass } from "@/lib/pre-contact-overlap"
 import { siteConfig } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -15,7 +16,10 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative z-10 -mt-[clamp(7.5rem,18dvh,13rem)] scroll-mt-24 snap-start overflow-hidden bg-forest py-16 sm:-mt-[clamp(8.5rem,20dvh,15rem)] sm:scroll-mt-28 sm:py-28 lg:-mt-[clamp(13rem,30dvh,21rem)]"
+      className={cn(
+        "relative z-10 scroll-mt-24 snap-start overflow-hidden bg-forest py-16 sm:scroll-mt-28 sm:py-28",
+        contactOverlapMarginClass
+      )}
     >
       <div className="pointer-events-none absolute inset-0 z-0">
         <div className="absolute inset-0 bg-forest/80" aria-hidden />
@@ -43,14 +47,7 @@ export function ContactSection() {
         <ScrollReveal delay={0.08}>
           <div className="overflow-hidden rounded-2xl bg-cream/40 shadow-[0_30px_90px_-50px_rgba(0,0,0,0.45)] ring-1 ring-white/25 backdrop-blur-sm sm:rounded-3xl">
             <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-              <aside className="relative min-h-[260px] overflow-hidden bg-forest text-cream sm:min-h-[320px] lg:min-h-[480px]">
-                <RemoteAssetImage
-                  src={assets.contactPanel}
-                  alt=""
-                  fill
-                  className="object-cover opacity-60"
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                />
+              <aside className="relative min-h-[260px] overflow-hidden bg-gradient-to-br from-soil via-forest to-forest text-cream sm:min-h-[320px] lg:min-h-[480px]">
                 <div className="relative flex h-full flex-col gap-6 p-6 sm:gap-8 sm:p-10">
                   <div>
                     <h3 className="font-display text-xl font-bold text-cream/95">

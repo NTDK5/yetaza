@@ -1,8 +1,8 @@
 "use client"
 
 import { RemoteAssetImage } from "@/components/figma-image"
-import { ctaHoverClass, ScrollReveal } from "@/components/motion/scroll-reveal"
-import Link from "next/link"
+import { ScrollReveal } from "@/components/motion/scroll-reveal"
+import { SiteCtaPair } from "@/components/ui/site-cta"
 
 import { TerracottaArcRings } from "@/components/decorative/terracotta-arc-rings"
 import { WheatDecorLayer } from "@/components/decorative/wheat-decor-layer"
@@ -69,16 +69,7 @@ export function AboutSection() {
             </div>
 
             <div className="mt-6 sm:mt-8">
-              <Link
-                href="#products"
-                className={cn(
-                  "inline-flex h-10 items-center justify-center rounded-lg bg-terracotta px-7 text-xs font-semibold uppercase tracking-[0.14em] text-cream shadow-md hover:bg-terracotta/90 sm:h-11 sm:px-8 sm:text-sm",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-cream",
-                  ctaHoverClass
-                )}
-              >
-                Explore more
-              </Link>
+              <SiteCtaPair surface="cream" />
             </div>
           </ScrollReveal>
         </div>

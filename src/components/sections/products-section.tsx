@@ -1,7 +1,6 @@
 "use client"
 
 import { RemoteAssetImage } from "@/components/figma-image"
-import Link from "next/link"
 import {
   useCallback,
   useEffect,
@@ -13,7 +12,7 @@ import {
 import { motion, useReducedMotion } from "framer-motion"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
-import { ctaHoverClass, ctaPillClass } from "@/components/motion/scroll-reveal"
+import { SiteCtaLink } from "@/components/ui/site-cta"
 import { productSlideAssets } from "@/lib/assets"
 import {
   type ProductSlideTheme,
@@ -23,7 +22,15 @@ import { cn } from "@/lib/utils"
 
 const SLIDE_COUNT = products.length
 const AUTO_MS = 7000
-const TRACK_MS = 1.28
+const TRACK_MS = 0.72
+const AUTO_PAUSE_MS = AUTO_MS * 1.5
+
+/** Clone last + first for seamless wrap (no scrolling through every slide). */
+const CAROUSEL_SLIDES = [
+  products[SLIDE_COUNT - 1]!,
+  ...products,
+  products[0]!,
+]
 
 const THEME_SURFACE: Record<ProductSlideTheme, string> = {
   cream:
@@ -239,31 +246,6 @@ function ProductSlideVisual({
   )
 }
 
-function OrderCta({
-  href,
-  label,
-  theme,
-}: {
-  href: string
-  label: string
-  theme: ProductSlideTheme
-}) {
-  return (
-    <Link
-      href={href}
-      className={cn(
-        ctaPillClass,
-        "h-11 w-full max-w-xs bg-terracotta text-sm uppercase tracking-[0.12em] text-white shadow-[0_12px_32px_rgba(0,0,0,0.25)] hover:bg-terracotta/90 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent sm:w-auto sm:min-w-[13.9rem] sm:max-w-none",
-        ctaHoverClass,
-        (theme === "yellow" || theme === "cream") &&
-          "shadow-[0_12px_32px_rgba(81,37,20,0.2)]"
-      )}
-    >
-      {label}
-    </Link>
-  )
-}
-
 function ProductSlide({
   product,
   slideIndex,
@@ -281,7 +263,7 @@ function ProductSlide({
   return (
     <article
       className={cn(
-        "relative flex h-full min-h-full w-full shrink-0 flex-col overflow-visible",
+        "relative flex h-full min-h-[100dvh] w-full shrink-0 flex-col overflow-visible sm:min-h-[100svh]",
         THEME_SURFACE[t]
       )}
       aria-hidden={!isActive}
@@ -345,10 +327,14 @@ function ProductSlide({
             {product.description}
           </p>
           <div className="pt-2">
-            <OrderCta
-              href={product.ctaHref}
-              label={product.ctaLabel}
-              theme={t}
+            <SiteCtaLink
+              kind="order"
+              surface="cream"
+              className={cn(
+                "w-full max-w-xs uppercase tracking-[0.12em] shadow-[0_12px_32px_rgba(0,0,0,0.25)] sm:max-w-none",
+                (t === "yellow" || t === "cream") &&
+                  "shadow-[0_12px_32px_rgba(81,37,20,0.2)]"
+              )}
             />
           </div>
         </motion.div>
@@ -359,28 +345,82 @@ function ProductSlide({
 
 const SWIPE_THRESHOLD_PX = 48
 
+function trackIndexToActive(trackIndex: number) {
+  if (trackIndex === 0) return SLIDE_COUNT - 1
+  if (trackIndex === SLIDE_COUNT + 1) return 0
+  return trackIndex - 1
+}
+
 export function ProductsSection() {
   const reduceMotion = useReducedMotion()
   const [active, setActive] = useState(0)
+  const [trackIndex, setTrackIndex] = useState(1)
   const [direction, setDirection] = useState(1)
+  const [instant, setInstant] = useState(false)
+  const pauseUntil = useRef(0)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
 
-  const goToSlide = useCallback((index: number, dir: number) => {
-    setDirection(dir)
-    setActive(index)
+  const motionIndex = reduceMotion ? active : trackIndex
+
+  useEffect(() => {
+    if (reduceMotion) return
+    setActive(trackIndexToActive(trackIndex))
+  }, [trackIndex, reduceMotion])
+
+  const pauseAutoplay = useCallback(() => {
+    pauseUntil.current = Date.now() + AUTO_PAUSE_MS
   }, [])
 
-  const next = useCallback(() => {
-    goToSlide((active + 1) % SLIDE_COUNT, 1)
-  }, [active, goToSlide])
+  const step = useCallback(
+    (dir: 1 | -1) => {
+      pauseAutoplay()
+      setDirection(dir)
+      setInstant(false)
+      if (reduceMotion) {
+        setActive((i) => (i + dir + SLIDE_COUNT) % SLIDE_COUNT)
+      } else {
+        setTrackIndex((i) => i + dir)
+      }
+    },
+    [pauseAutoplay, reduceMotion]
+  )
 
-  const prev = useCallback(() => {
-    goToSlide((active - 1 + SLIDE_COUNT) % SLIDE_COUNT, -1)
-  }, [active, goToSlide])
+  const next = useCallback(() => step(1), [step])
+  const prev = useCallback(() => step(-1), [step])
+
+  const onTrackComplete = useCallback(() => {
+    if (trackIndex === 0) {
+      setInstant(true)
+      setTrackIndex(SLIDE_COUNT)
+    } else if (trackIndex === SLIDE_COUNT + 1) {
+      setInstant(true)
+      setTrackIndex(1)
+    }
+  }, [trackIndex])
+
+  useEffect(() => {
+    if (!instant) return
+    const id = requestAnimationFrame(() => {
+      requestAnimationFrame(() => setInstant(false))
+    })
+    return () => cancelAnimationFrame(id)
+  }, [instant])
 
   useEffect(() => {
     if (reduceMotion) return
     const id = setInterval(() => {
+      if (Date.now() < pauseUntil.current) return
+      setDirection(1)
+      setInstant(false)
+      setTrackIndex((i) => i + 1)
+    }, AUTO_MS)
+    return () => clearInterval(id)
+  }, [reduceMotion])
+
+  useEffect(() => {
+    if (!reduceMotion) return
+    const id = setInterval(() => {
+      if (Date.now() < pauseUntil.current) return
       setDirection(1)
       setActive((i) => (i + 1) % SLIDE_COUNT)
     }, AUTO_MS)
@@ -412,7 +452,7 @@ export function ProductsSection() {
   return (
     <section
       id="products"
-      className="relative h-screen min-h-screen max-h-screen touch-pan-y overflow-hidden bg-soil max-md:snap-none md:snap-start md:snap-always"
+      className="relative h-[100dvh] min-h-[100dvh] max-h-[100dvh] touch-pan-y overflow-hidden bg-soil max-md:snap-none sm:min-h-[100svh] sm:h-[100svh] sm:max-h-[100svh] md:snap-start md:snap-always"
       aria-labelledby="products-heading"
       aria-roledescription="carousel"
       aria-live="polite"
@@ -434,50 +474,56 @@ export function ProductsSection() {
         </h2>
       </header> */}
 
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 min-h-[100dvh] overflow-hidden sm:min-h-[100svh]">
         <motion.div
           className="flex h-full min-h-full w-full will-change-transform"
           animate={{
-            x: reduceMotion ? 0 : `${-active * 100}%`,
+            x: `${-motionIndex * 100}%`,
           }}
           transition={{
             type: "tween",
-            duration: reduceMotion ? 0 : TRACK_MS,
+            duration: reduceMotion || instant ? 0 : TRACK_MS,
             ease: [0.22, 1, 0.36, 1] as const,
           }}
+          onAnimationComplete={reduceMotion ? undefined : onTrackComplete}
         >
-          {products.map((product, slideIndex) => (
-            <div
-              key={product.id}
-              className="h-full min-h-full w-full min-w-full shrink-0 basis-full"
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${product.title}, slide ${slideIndex + 1} of ${SLIDE_COUNT}`}
-            >
-              <ProductSlide
-                product={product}
-                slideIndex={slideIndex}
-                active={active}
-                direction={direction}
-              />
-            </div>
-          ))}
+          {(reduceMotion ? products : CAROUSEL_SLIDES).map((product, trackIdx) => {
+            const slideIndex = products.findIndex((p) => p.id === product.id)
+            const isCurrent = trackIdx === motionIndex
+            return (
+              <div
+                key={`${product.id}-${trackIdx}`}
+                className="h-full min-h-full w-full min-w-full shrink-0 basis-full"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${product.title}, slide ${slideIndex + 1} of ${SLIDE_COUNT}`}
+                aria-hidden={!isCurrent}
+              >
+                <ProductSlide
+                  product={product}
+                  slideIndex={slideIndex}
+                  active={active}
+                  direction={direction}
+                />
+              </div>
+            )
+          })}
         </motion.div>
 
-        {/* Carousel chrome: chevrons + dots on md+ only; mobile uses swipe. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-6 z-[3] hidden h-11 md:block sm:h-12">
-          <div className="pointer-events-auto absolute left-2 top-1/2 -translate-y-1/2 sm:left-4">
+        {/* Desktop: vertically centered circular chevrons; dots at bottom. */}
+        <div className="pointer-events-none absolute inset-0 z-[3] hidden md:block">
+          <div className="pointer-events-auto absolute left-4 top-1/2 z-10 -translate-y-1/2 sm:left-6 lg:left-8">
             <button
               type="button"
               onClick={prev}
-              className="touch-manipulation rounded-full p-3 text-cream/75 transition hover:bg-cream/10 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:opacity-80 min-h-11 min-w-11 inline-flex items-center justify-center"
+              className="inline-flex size-14 touch-manipulation items-center justify-center rounded-full border border-cream/30 bg-soil/55 text-cream shadow-[0_8px_28px_rgba(0,0,0,0.35)] backdrop-blur-sm transition hover:border-cream/50 hover:bg-soil/70 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:scale-95"
               aria-label="Previous product"
             >
-              <ChevronLeft className="size-7 sm:size-8" strokeWidth={1.75} aria-hidden />
+              <ChevronLeft className="size-8" strokeWidth={2} aria-hidden />
             </button>
           </div>
           <div
-            className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 gap-2 md:flex"
+            className="pointer-events-none absolute bottom-8 left-1/2 flex -translate-x-1/2 gap-2"
             aria-hidden
           >
             {products.map((p, i) => (
@@ -492,14 +538,14 @@ export function ProductsSection() {
               />
             ))}
           </div>
-          <div className="pointer-events-auto absolute right-2 top-1/2 -translate-y-1/2 sm:right-4">
+          <div className="pointer-events-auto absolute right-4 top-1/2 z-10 -translate-y-1/2 sm:right-6 lg:right-8">
             <button
               type="button"
               onClick={next}
-              className="touch-manipulation rounded-full p-3 text-cream/75 transition hover:bg-cream/10 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:opacity-80 min-h-11 min-w-11 inline-flex items-center justify-center"
+              className="inline-flex size-14 touch-manipulation items-center justify-center rounded-full border border-cream/30 bg-soil/55 text-cream shadow-[0_8px_28px_rgba(0,0,0,0.35)] backdrop-blur-sm transition hover:border-cream/50 hover:bg-soil/70 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:scale-95"
               aria-label="Next product"
             >
-              <ChevronRight className="size-7 sm:size-8" strokeWidth={1.75} aria-hidden />
+              <ChevronRight className="size-8" strokeWidth={2} aria-hidden />
             </button>
           </div>
         </div>

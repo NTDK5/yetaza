@@ -84,14 +84,11 @@ export const assets = {
   preContactIllustration: assetFile(
     "e7fd81fa-5470-4461-a84f-65266c4f8f59-removebg-preview 1.png"
   ),
-  blog1: "https://www.figma.com/api/mcp/asset/40fe6168-04d2-45d8-93e5-0dfe5acec65b",
-  blog2: "https://www.figma.com/api/mcp/asset/7086940d-0518-444e-b408-e86bc2ff690d",
-  blog3: "https://www.figma.com/api/mcp/asset/13f67378-c87a-435a-bca0-3c4762a5964f",
-  contactLeaves:
-    "https://www.figma.com/api/mcp/asset/b3cc48a5-a08a-40c2-a046-4c86ae17e227",
-  contactPanel:
-    "https://www.figma.com/api/mcp/asset/3df6c13f-1be7-4df1-8f14-00f1e5c79a5c",
-  footerBg:
-    "https://www.figma.com/api/mcp/asset/01f04378-3995-4f01-a3ef-17a8447c5e80",
+  blog1: assetFile("Rectangle 2.png"),
+  blog2: assetFile("Rectangle 4.png"),
+  blog3: assetFile("Rectangle 6.png"),
+  /** Contact section full-bleed backdrop */
+  contactLeaves: assetFile("Frame 5.png"),
+  footerBg: assetFile("Group 1000001775.png"),
   footerLogo: assetFile("image 548.png"),
 } as const
