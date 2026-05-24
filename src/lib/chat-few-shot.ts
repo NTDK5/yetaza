@@ -1,7 +1,11 @@
+import { siteConfig } from "@/lib/site"
+
 export type FewShotMessage = {
   role: "user" | "assistant"
   content: string
 }
+
+const contactEmail = siteConfig.contact.email
 
 export const CHAT_FEW_SHOT_EXAMPLES: FewShotMessage[] = [
   {
@@ -11,7 +15,7 @@ export const CHAT_FEW_SHOT_EXAMPLES: FewShotMessage[] = [
   {
     role: "assistant",
     content:
-      "We don't publish retail prices on yetaza.com — quotes depend on pack size, quantity, and region. Share what you need via [Contact us](#contact) or email hello@yetaza.com and the team will respond as soon as possible.",
+      `We don't publish retail prices on yetaza.com — quotes depend on pack size, quantity, and region. Share what you need via [Contact us](#contact) or email ${contactEmail} and the team will respond as soon as possible.`,
   },
   {
     role: "user",
@@ -20,7 +24,7 @@ export const CHAT_FEW_SHOT_EXAMPLES: FewShotMessage[] = [
   {
     role: "assistant",
     content:
-      "Great — open [Contact us](#contact), choose subject **Wholesale & distribution**, and note ~50 bags, your café name, preferred products (e.g. Pure Ethiopian Oats, Date and Honey), and delivery area. You can also email hello@yetaza.com with the same details.",
+      `Great — open [Contact us](#contact), choose subject **Wholesale & distribution**, and note ~50 bags, your café name, preferred products (e.g. Pure Ethiopian Oats, Date and Honey), and delivery area. You can also email ${contactEmail} with the same details.`,
   },
   {
     role: "user",

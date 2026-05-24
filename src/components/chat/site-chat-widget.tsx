@@ -16,11 +16,11 @@ import { DefaultChatTransport, type UIMessage } from "ai"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { QUICK_PROMPTS } from "@/lib/chat-knowledge"
+import { siteConfig } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const MAX_MESSAGES = 20
-const ASSISTANT_UNAVAILABLE =
-  "Assistant unavailable right now. Use the contact form or email hello@yetaza.com."
+const ASSISTANT_UNAVAILABLE = `Assistant unavailable right now. Use the contact form or email ${siteConfig.contact.email}.`
 const QUOTA_ERROR_MESSAGE =
   "The AI service is at capacity right now. Please wait a minute and try again, or use the contact form."
 
@@ -323,7 +323,7 @@ export function SiteChatWidget() {
             >
               Contact
             </a>{" "}
-            or email hello@yetaza.com.
+            or email {siteConfig.contact.email}.
           </p>
         </div>
       </dialog>

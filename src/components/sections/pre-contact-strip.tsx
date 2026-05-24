@@ -4,6 +4,7 @@ import { RemoteAssetImage } from "@/components/figma-image"
 
 import { TerracottaArcRings } from "@/components/decorative/terracotta-arc-rings"
 import { assets } from "@/lib/assets"
+import { cn } from "@/lib/utils"
 
 /**
  * Bowl art in normal document flow; contact pulls up by ~half its height so the
@@ -33,24 +34,32 @@ export function PreContactStrip() {
         </div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-5xl px-4 sm:max-w-6xl sm:px-6">
-        <div className="relative mx-auto w-full max-w-[min(100%,32rem)] sm:max-w-[min(100%,36rem)]">
+      <div className="relative mx-auto w-full max-w-5xl overflow-visible px-4 sm:max-w-6xl sm:px-6">
+        <div className="relative mx-auto w-full max-w-[min(100%,40rem)] overflow-visible sm:max-w-[min(100%,44rem)] lg:max-w-[min(100%,50rem)]">
           <div
-            className="pointer-events-none absolute left-1/2 top-[50%] z-0 aspect-square w-[min(118%,34rem)] -translate-x-1/2 -translate-y-1/2 text-terracotta"
-            aria-hidden
+            className={cn(
+              "relative mx-auto w-full overflow-visible",
+              "max-w-[min(155%,34rem)] sm:max-w-[min(162%,40rem)] lg:max-w-[min(168%,46rem)]",
+              "translate-y-10 sm:translate-y-12 lg:translate-y-14"
+            )}
           >
-            <TerracottaArcRings />
-          </div>
+            <div
+              className="pointer-events-none absolute -inset-[16%] z-0 text-terracotta sm:-inset-[17%] lg:-inset-[18%]"
+              aria-hidden
+            >
+              <TerracottaArcRings />
+            </div>
 
-          <RemoteAssetImage
-            src={assets.preContactIllustration}
-            alt=""
-            width={560}
-            height={420}
-            className="relative z-[1] mx-auto mt-4 h-auto w-full max-w-[min(132%,28rem)] translate-y-6 object-contain sm:mt-6 sm:max-w-[min(138%,32rem)] sm:translate-y-8 lg:max-w-[min(142%,36rem)] lg:translate-y-10"
-            sizes="(max-width: 768px) 92vw, 560px"
-            priority
-          />
+            <RemoteAssetImage
+              src={assets.preContactIllustration}
+              alt=""
+              width={720}
+              height={540}
+              className="relative z-[1] mx-auto block h-auto w-full object-contain"
+              sizes="(max-width: 768px) 96vw, 720px"
+              priority
+            />
+          </div>
         </div>
       </div>
     </section>

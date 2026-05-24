@@ -6,9 +6,13 @@ export const siteConfig = {
     "Premium Ethiopian oats and granola — rooted in heritage, crafted with care.",
   url: "https://yetaza.com",
   contact: {
-    phone: "+1 012 3456 789",
-    email: "hello@yetaza.com",
-    address: "Addis Ababa, Ethiopia",
+    companyName: "Taza Foods Plc",
+    phones: ["+251911606138", "+251956911111"] as const,
+    phone: "+251911606138",
+    email: "tazafoodsethiopia@gmail.com",
+    address: "Lemi Kura Subcity, Ayat Tafo Street",
+    instagram:
+      "https://www.instagram.com/tazafoodsethiopia?igsh=MWFyY2c2cnV0NHFydg==",
   },
 } as const
 
@@ -28,10 +32,10 @@ export const products = [
     id: "oats",
     theme: "cream" as const,
     eyebrow: "OUR PRODUCTS",
-    title: "Pure Ethiopian Oats",
+    title: "Quick Cooking Oats",
     accent: "Stone-ground, naturally wholesome",
     description:
-      "Single-origin oats from Ethiopia’s highlands — milled with care for a clean, nutty flavor and satisfying texture. The foundation of every Ye'taza bowl, honest and uncompromising.",
+      "Quick Cooking Oats are designed for those who need a fast, nutritious breakfast option. These oats cook up effortlessly to a creamy texture, making them versatile for a range of recipes from classic oatmeal to innovative breakfast bowls. Convenient and wholesome, they are perfect for busy mornings.",
     ctaLabel: "Order now",
     ctaHref: "#contact" as const,
   },
@@ -39,10 +43,10 @@ export const products = [
     id: "banana-cinnamon",
     theme: "yellow" as const,
     eyebrow: "OUR PRODUCTS",
-    title: "Banana and Cinnamon",
+    title: "Banana & Cinnamon Granola",
     accent: "Warm mornings, slow rituals",
     description:
-      "Ripe banana meets gentle spice in a blend designed for comfort without compromise. Stone-ground oats, real fruit, and cinnamon in a balance that feels like home — elevated.",
+      "This granola combines the rich, comforting taste of ripe bananas with a warm, fragrant touch of cinnamon. It’s crafted to deliver a cozy and indulgent experience, with each bite offering a perfect fusion of fruity and spiced goodness.",
     ctaLabel: "Order now",
     ctaHref: "#contact" as const,
   },
@@ -50,10 +54,10 @@ export const products = [
     id: "date-honey",
     theme: "green" as const,
     eyebrow: "OUR PRODUCTS",
-    title: "Date and Honey",
+    title: "Coconut & Raisins Granola",
     accent: "Silky sweetness, honest ingredients",
     description:
-      "Ethiopian dates and golden honey fold into toasted oats for a naturally rich finish. A tribute to the highlands — floral, mellow, and deeply satisfying.",
+    "Enjoy a tropical escape with Coconut & Raisins Granola, featuring the chewy texture of plump raisins paired with the rich, nutty flavour of toasted coconut. This granola is a deliciously sweet and crunchy treat that brings a taste of paradise to your breakfast.",
     ctaLabel: "Order now",
     ctaHref: "#contact" as const,
   },
@@ -61,10 +65,10 @@ export const products = [
     id: "coconut-raisin",
     theme: "red" as const,
     eyebrow: "OUR PRODUCTS",
-    title: "Coconut and Raisin",
+    title: " Oats & Honey Granola",
     accent: "Tropical calm, grounded crunch",
     description:
-      "Toasted coconut ribbons and plump raisins bring a soft, sun-warmed character to every spoonful. Light, layered, and made to linger.",
+      " A delightful blend of wholesome oats and sweet honey, enhanced with aromatic spices and a subtle hint of vanilla. This granola offers a perfect balance of natural sweetness and rich flavour, making it a delicious and satisfying choice for any time of day.",
     ctaLabel: "Order now",
     ctaHref: "#contact" as const,
   },

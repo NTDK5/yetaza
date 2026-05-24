@@ -104,7 +104,10 @@ export function SiteFooter() {
               Reach us
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-cream/85">
-              <li>{siteConfig.contact.phone}</li>
+              <li>{siteConfig.contact.companyName}</li>
+              {siteConfig.contact.phones.map((phone) => (
+                <li key={phone}>Tel {phone}</li>
+              ))}
               <li>{siteConfig.contact.email}</li>
               <li>{siteConfig.contact.address}</li>
             </ul>

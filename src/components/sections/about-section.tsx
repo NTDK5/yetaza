@@ -13,7 +13,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-24 snap-start overflow-x-clip bg-cream py-14 sm:scroll-mt-28 sm:py-20 md:min-h-[100dvh] md:overflow-hidden lg:flex lg:items-center lg:py-24"
+      className="relative scroll-mt-24 snap-start overflow-x-clip overflow-y-visible bg-cream py-14 sm:scroll-mt-28 sm:py-20 md:min-h-[100dvh] lg:flex lg:items-center lg:py-24"
     >
       <WheatDecorLayer zone="about" className="z-0" />
 
@@ -30,16 +30,16 @@ export function AboutSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-16">
-          <ScrollReveal direction="left" className="relative order-1">
-            <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-[46rem] xl:max-w-[48rem]">
+        <div className="grid items-start gap-5 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-5 xl:gap-10">
+          <ScrollReveal direction="left" className="relative order-1 overflow-visible">
+            <div className="relative mx-auto w-full max-w-2xl translate-y-[30px] overflow-visible sm:max-w-3xl lg:mx-0 lg:max-w-none lg:w-full">
               <RemoteAssetImage
                 src={assets.aboutIllustration}
                 alt="Illustration of someone enjoying a warm bowl of oats"
-                width={560}
-                height={700}
-                className="h-auto w-full object-contain"
-                sizes="(max-width: 1023px) 88vw, 52vw"
+                width={880}
+                height={1010}
+                className="h-auto w-full max-h-none object-contain"
+                sizes="(max-width: 1023px) 92vw, 58vw"
               />
             </div>
           </ScrollReveal>
@@ -57,19 +57,17 @@ export function AboutSection() {
             </h2>
 
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-soil/85 sm:mt-5 sm:text-base sm:leading-[1.65]">
-              <p className="max-w-md">
-                Ye&apos;taza was born from a desire to bring wholesome, nourishing
-                food to every home.
-              </p>
-              <p className="max-w-md">
-                Sourced from the fertile highlands of Ethiopia, our oats are crafted
-                with care to deliver warmth, quality, and natural goodness in every
-                bowl.
+
+              <p className="max-w-lg">
+              Established in 2016 by two visionary shareholders, Taza Foods PLC has successfully evolved from a startup into a prominent agrifood company specializing in high-quality granola and quick oats. Originally branded as TAZA before transitioning to the more personal "YETAZA" to foster a homely appeal, the company has expanded its product line from two initial flavors—Banana Bread and Cinnamon Raisin—to a diverse range including Banana & Cinnamon, Coconut & Raisin, and Oats & Honey. These products are available in 350g and 500g sizes and are distributed through major outlets like Fresh Corner and Bambis, reaching over 100 locations across Addis Ababa and regional cities such as Bahir Dar and Awassa.
               </p>
             </div>
 
             <div className="mt-6 sm:mt-8">
-              <SiteCtaPair surface="cream" />
+              <SiteCtaPair
+                surface="cream"
+                className="items-stretch justify-start sm:flex-row sm:justify-start"
+              />
             </div>
           </ScrollReveal>
         </div>

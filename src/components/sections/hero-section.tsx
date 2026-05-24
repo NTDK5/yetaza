@@ -67,23 +67,23 @@ export function HeroSection() {
       <div className="relative z-0 flex min-h-0 flex-[0.42] flex-col justify-end bg-cream px-4 pt-[max(4.75rem,env(safe-area-inset-top,0px)+3.25rem)] pb-0 sm:flex-[0.38] md:flex-[0.40] md:justify-center md:px-6 md:pb-[clamp(1rem,3.5dvh,2.25rem)] lg:px-8">
         <WheatDecorLayer zone="hero-cream" />
 
-        <div className="relative z-[1] mx-auto flex w-full max-w-6xl min-h-0 flex-1 flex-col items-center justify-end pb-0 pt-2 text-center sm:pb-2 sm:pt-0 md:justify-center md:pb-0">
+        <div className="relative z-[1] flex min-h-0 w-full flex-1 flex-col items-center justify-end pb-0 pt-2 text-center sm:pb-2 sm:pt-0 md:justify-center md:pb-0">
           <motion.div
             variants={container}
             initial="hidden"
             animate="show"
-            className="flex min-h-0 w-full max-w-5xl flex-col items-center justify-end md:justify-center"
+            className="flex min-h-0 w-full flex-col items-center justify-end md:justify-center"
           >
             <motion.h1
               variants={item}
               className={cn(
-                "w-full max-w-full px-1 text-center font-display font-bold uppercase text-soil",
-                "max-sm:flex max-sm:flex-col max-sm:items-center max-sm:gap-1.5 max-sm:leading-none max-sm:tracking-[0.05em]",
+                "mx-auto text-center font-display font-bold uppercase text-soil",
+                "max-sm:flex max-sm:w-full max-sm:flex-col max-sm:items-center max-sm:gap-1.5 max-sm:leading-none max-sm:tracking-[0.05em]",
                 "text-[clamp(3.05rem,17.5vw,5.75rem)]",
-                "sm:block sm:leading-none sm:whitespace-nowrap sm:tracking-[0.1em]",
+                "sm:inline-block sm:leading-none sm:whitespace-nowrap sm:tracking-[0.1em] sm:pr-[0.1em]",
                 "sm:text-[clamp(2.75rem,min(10vw,14dvh),6.75rem)]",
-                "md:tracking-[0.12em] md:text-[clamp(3.25rem,min(8.5vw,15dvh),7.75rem)]",
-                "lg:tracking-[0.14em] lg:text-[clamp(3.75rem,min(7.5vw,16dvh),8.75rem)]"
+                "md:tracking-[0.12em] md:pr-[0.12em] md:text-[clamp(3.25rem,min(8.5vw,15dvh),7.75rem)]",
+                "lg:tracking-[0.14em] lg:pr-[0.14em] lg:text-[clamp(3.75rem,min(7.5vw,16dvh),8.75rem)]"
               )}
             >
               <span className="block sm:inline">BEYOND</span>

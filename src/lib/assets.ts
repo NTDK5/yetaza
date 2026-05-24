@@ -38,34 +38,40 @@ export const productSlideAssets: Record<
   yellow: {
     pack: assetFile("Gemini_Generated_Image_u535lpu535lpu535 1.png"),
     floaterA: assetFile("floating-cinnamon-sticks-aromatic-spice-burst 1.png"),
-    floaterB: assetFile("golden-honey-dripping-from-wooden-dipper 1.png"),
-    floaterC: assetFile("golden-liquid-splash-burst-amber-hues 1.png"),
+    floaterB: assetFile("floating-cinnamon-sticks-aromatic-spice-burst 1.png"),
+    floaterC: assetFile(
+      "group-pairs-two-slices-banana-isolated copy 2 1.png"
+    ),
     floaterD: assetFile(
       "group-pairs-two-slices-banana-isolated copy 2 1.png"
     ),
-    floaterRepeat: assetFile(
-      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 3.2 1.png"
-    ),
+    floaterRepeat: assetFile("floating-cinnamon-sticks-aromatic-spice-burst 1.png"),
   },
   green: {
     pack: assetFile("Gemini_Generated_Image_44uc1o44uc1o44uc 1.png"),
-    floaterA: assetFile("Layer 5 copy 6.png"),
-    floaterB: assetFile("Layer 5 copy 5 1.png"),
-    floaterC: assetFile("Layer 5 copy 2 1.png"),
-    floaterD: assetFile("Layer 5 copy 4 1.png"),
+    floaterA: assetFile("date.png"),
+    floaterB: assetFile(
+      "halfopened-coconut-shell-showcasing-its-creamy-white-interior-small-bite-taken-out-it-its-delectable-treat-image-portrays-freshness-tropical-vibes copy 2 1.png"
+    ),
+    floaterC: assetFile("dates1.png"),
+    floaterD: assetFile(
+      "halfopened-coconut-shell-showcasing-its-creamy-white-interior-small-bite-taken-out-it-its-delectable-treat-image-portrays-freshness-tropical-vibes copy 3 1.png"
+    ),
+    floaterRepeat: assetFile("dates.png"),
   },
   red: {
     pack: assetFile("Gemini_Generated_Image_kaq5k9kaq5k9kaq5 1.png"),
-    floaterA: assetFile(
-      "halfopened-coconut-shell-showcasing-its-creamy-white-interior-small-bite-taken-out-it-its-delectable-treat-image-portrays-freshness-tropical-vibes copy 2 1.png"
-    ),
-    floaterB: assetFile(
-      "halfopened-coconut-shell-showcasing-its-creamy-white-interior-small-bite-taken-out-it-its-delectable-treat-image-portrays-freshness-tropical-vibes copy 2 2.png"
-    ),
+    floaterA: assetFile("golden-honey-dripping-from-wooden-dipper 1.png"),
+    floaterB: assetFile("golden-liquid-splash-burst-amber-hues 1.png"),
     floaterC: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 6.1 1.png"
+    ),
+    floaterD: assetFile(
       "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 7 1.png"
     ),
-    floaterD: assetFile("Layer 5 copy 7.png"),
+    floaterRepeat: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 8.png"
+    ),
   },
 }
 

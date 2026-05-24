@@ -34,7 +34,7 @@ export const pricingPolicy = [
   "Retail prices are not published on the website.",
   "Quotes depend on product, pack size, quantity, region, and whether the request is wholesale or retail.",
   "The assistant must never invent ETB, USD, or other currency amounts.",
-  "Direct shoppers and partners to the contact form or hello@yetaza.com for pricing.",
+  `Direct shoppers and partners to the contact form or ${siteConfig.contact.email} for pricing.`,
 ].join(" ")
 
 export const productFacts = products.map((p) => ({
@@ -46,9 +46,12 @@ export const productFacts = products.map((p) => ({
 }))
 
 export const contactFacts = {
+  companyName: siteConfig.contact.companyName,
   email: siteConfig.contact.email,
   phone: siteConfig.contact.phone,
+  phones: siteConfig.contact.phones,
   address: siteConfig.contact.address,
+  instagram: siteConfig.contact.instagram,
   contactAnchor: "#contact",
   mailto: `mailto:${siteConfig.contact.email}`,
 }
@@ -67,7 +70,7 @@ export const faqEntries: FaqEntry[] = [
     category: "wholesale",
     question: "How do I request wholesale or distribution?",
     answer:
-      "Use the contact form and select subject \"Wholesale & distribution\". Include business name, products, estimated monthly volume, pack sizes, and delivery city or country. Email hello@yetaza.com if you prefer.",
+      `Use the contact form and select subject \"Wholesale & distribution\". Include business name, products, estimated monthly volume, pack sizes, and delivery city or country. Email ${siteConfig.contact.email} if you prefer.`,
     keywords: ["wholesale", "bulk", "distributor", "retail"],
   },
   {
@@ -119,7 +122,7 @@ export const faqEntries: FaqEntry[] = [
     category: "general",
     question: "Do you have allergen or ingredient lists?",
     answer:
-      "Detailed allergen and nutrition documentation is not published on this marketing site. For ingredient, allergen, or dietary questions, contact hello@yetaza.com with the product name.",
+      `Detailed allergen and nutrition documentation is not published on this marketing site. For ingredient, allergen, or dietary questions, contact ${siteConfig.contact.email} with the product name.`,
     keywords: ["allergen", "gluten", "vegan", "ingredients", "nutrition"],
   },
   {
@@ -149,11 +152,13 @@ export const QUICK_PROMPTS = [
 
 export const siteFactsBlock = [
   `Brand: ${siteConfig.name}`,
+  `Company: ${siteConfig.contact.companyName}`,
   `Tagline: ${siteConfig.description}`,
   `Site URL: ${siteConfig.url}`,
   `Email: ${siteConfig.contact.email}`,
-  `Phone: ${siteConfig.contact.phone}`,
+  `Phone: ${siteConfig.contact.phones.join(", ")}`,
   `Address: ${siteConfig.contact.address}`,
+  `Instagram: ${siteConfig.contact.instagram}`,
   `Navigation: ${navLinks.map((l) => `${l.label} (${l.href})`).join(", ")}`,
   `Blog topics (titles only): ${blogPosts.map((b) => b.title).join("; ")}`,
   `Products:\n${productFacts

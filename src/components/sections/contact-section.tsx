@@ -53,6 +53,9 @@ export function ContactSection() {
                     <h3 className="font-display text-xl font-bold text-cream/95">
                       Contact information
                     </h3>
+                    <p className="mt-2 text-sm font-medium text-cream/95">
+                      {siteConfig.contact.companyName}
+                    </p>
                     <p className="mt-3 max-w-sm text-sm leading-relaxed text-cream/80">
                       Whether you&apos;re a retailer, distributor, or partner,
                       we&apos;d love to hear from you and explore how we can bring
@@ -61,15 +64,17 @@ export function ContactSection() {
                   </div>
 
                   <ul className="flex flex-col gap-4 text-sm sm:gap-5">
-                    <li className="flex items-start gap-3">
-                      <Phone className="mt-0.5 size-5 shrink-0 text-cream/90" />
-                      <a
-                        href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
-                        className="text-cream/90 underline-offset-4 hover:underline"
-                      >
-                        {siteConfig.contact.phone}
-                      </a>
-                    </li>
+                    {siteConfig.contact.phones.map((phone) => (
+                      <li key={phone} className="flex items-start gap-3">
+                        <Phone className="mt-0.5 size-5 shrink-0 text-cream/90" />
+                        <a
+                          href={`tel:${phone.replace(/\s/g, "")}`}
+                          className="text-cream/90 underline-offset-4 hover:underline"
+                        >
+                          Tel {phone}
+                        </a>
+                      </li>
+                    ))}
                     <li className="flex items-start gap-3">
                       <Mail className="mt-0.5 size-5 shrink-0 text-cream/90" />
                       <a
@@ -89,7 +94,9 @@ export function ContactSection() {
 
                   <div className="mt-auto flex gap-3 pt-2 sm:gap-4 sm:pt-4">
                     <Link
-                      href="https://instagram.com"
+                      href={siteConfig.contact.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={cn(
                         "rounded-full border border-cream/30 p-2.5 text-cream/90 transition hover:bg-cream/10",
                         "motion-safe:hover:scale-105"
