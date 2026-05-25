@@ -1,6 +1,9 @@
-/** Local static file under `public/assets/` (spaces etc. encoded for URL path). */
+/**
+ * Local static file under `public/assets/`. Returns the raw path with spaces — do NOT
+ * pre-encode here, or next/image will double-encode it (works in dev, 404s in production).
+ */
 export function assetFile(filename: string): string {
-  return `/assets/${encodeURIComponent(filename)}`
+  return `/assets/${filename}`
 }
 
 export type ProductSlideArt = {
