@@ -144,9 +144,9 @@ function ProductSlideVisual({
           <RemoteAssetImage
             src={art.floaterD}
             alt=""
-            width={158}
-            height={116}
-            className={cn("h-auto w-full object-cover drop-shadow-lg", floaterOpacity)}
+            width={200}
+            height={200}
+            className={cn("h-auto w-full object-contain drop-shadow-lg", floaterOpacity)}
             sizes="160px"
           />
         </Floater>
@@ -156,9 +156,9 @@ function ProductSlideVisual({
           <RemoteAssetImage
             src={topRightSrc}
             alt=""
-            width={91}
-            height={75}
-            className={cn("h-auto w-full object-cover drop-shadow-md", floaterOpacity)}
+            width={200}
+            height={200}
+            className={cn("h-auto w-full object-contain drop-shadow-md", floaterOpacity)}
             sizes="120px"
           />
         </Floater>
@@ -180,9 +180,9 @@ function ProductSlideVisual({
           <RemoteAssetImage
             src={art.floaterA}
             alt=""
-            width={48}
-            height={56}
-            className={cn("h-auto w-full object-cover drop-shadow", floaterOpacity)}
+            width={120}
+            height={120}
+            className={cn("h-auto w-full object-contain drop-shadow", floaterOpacity)}
             sizes="56px"
           />
         </Floater>
@@ -192,9 +192,9 @@ function ProductSlideVisual({
           <RemoteAssetImage
             src={art.floaterC}
             alt=""
-            width={162}
-            height={203}
-            className={cn("h-auto w-full object-cover drop-shadow-lg", floaterOpacity)}
+            width={220}
+            height={220}
+            className={cn("h-auto w-full object-contain drop-shadow-lg", floaterOpacity)}
             sizes="180px"
           />
         </Floater>
@@ -204,9 +204,9 @@ function ProductSlideVisual({
           <RemoteAssetImage
             src={bottomRepeatSrc}
             alt=""
-            width={72}
-            height={86}
-            className={cn("h-auto w-full object-cover drop-shadow", floaterOpacity)}
+            width={150}
+            height={150}
+            className={cn("h-auto w-full object-contain drop-shadow", floaterOpacity)}
             sizes="100px"
           />
         </Floater>

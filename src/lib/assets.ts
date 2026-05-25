@@ -58,7 +58,7 @@ export const productSlideAssets: Record<
     ),
     floaterC: assetFile("dates1.png"),
     floaterD: assetFile(
-      "halfopened-coconut-shell-showcasing-its-creamy-white-interior-small-bite-taken-out-it-its-delectable-treat-image-portrays-freshness-tropical-vibes copy 3 1.png"
+      "halfopened-coconut-shell-showcasing-its-creamy-white-interior-small-bite-taken-out-it-its-delectable-treat-image-portrays-freshness-tropical-vibes copy 4.png"
     ),
     floaterRepeat: assetFile("dates.png"),
   },
@@ -67,7 +67,7 @@ export const productSlideAssets: Record<
     floaterA: assetFile("golden-honey-dripping-from-wooden-dipper 1.png"),
     floaterB: assetFile("golden-liquid-splash-burst-amber-hues 1.png"),
     floaterC: assetFile(
-      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 6.1 1.png"
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 3.2 3.png"
     ),
     floaterD: assetFile(
       "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 7 1.png"

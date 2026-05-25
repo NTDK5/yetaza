@@ -32,14 +32,14 @@ export function AboutSection() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-5 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-5 xl:gap-10">
           <ScrollReveal direction="left" className="relative order-1 overflow-visible">
-            <div className="relative mx-auto w-full max-w-2xl translate-y-[30px] overflow-visible sm:max-w-3xl lg:mx-0 lg:max-w-none lg:w-full">
+            <div className="relative mx-auto w-full max-w-[18rem] overflow-visible sm:max-w-md md:max-w-lg lg:mx-0 lg:max-w-none lg:w-full lg:translate-y-[30px]">
               <RemoteAssetImage
                 src={assets.aboutIllustration}
                 alt="Illustration of someone enjoying a warm bowl of oats"
-                width={880}
-                height={1010}
-                className="h-auto w-full max-h-none object-contain"
-                sizes="(max-width: 1023px) 92vw, 58vw"
+                width={934}
+                height={876}
+                className="h-auto w-full object-contain"
+                sizes="(max-width: 1023px) 70vw, 58vw"
               />
             </div>
           </ScrollReveal>
