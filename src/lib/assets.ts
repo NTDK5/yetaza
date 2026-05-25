@@ -89,7 +89,7 @@ export const assets = {
   aboutIllustration: assetFile(
     "photo_2026-05-05_18-48-29__2_-removebg-preview 1.png"
   ),
-  decorativeLeaf: assetFile("Layer 5 copy 4 1.png"),
+  decorativeLeaf: assetFile("dates_blur.png"),
   preContactIllustration: assetFile(
     "e7fd81fa-5470-4461-a84f-65266c4f8f59-removebg-preview 1.png"
   ),
