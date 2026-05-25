@@ -138,7 +138,7 @@ function ProductSlideVisual({
 
   /** Fixed-height stage; tall enough on mobile so pack + floaters fit without clipping. */
   const cluster = (
-    <div className="relative mx-auto h-[min(52vh,520px)] w-full max-w-[min(96vw,540px)] sm:h-[min(70vh,820px)] sm:max-w-[600px] lg:h-[min(72vh,860px)] lg:max-w-[680px]">
+    <div className="relative mx-auto h-[min(40dvh,340px)] w-full max-w-[min(88vw,460px)] sm:h-[min(70vh,820px)] sm:max-w-[600px] lg:h-[min(72vh,860px)] lg:max-w-[680px]">
       <div className="absolute left-[14%] top-[6%] w-[28%] max-w-[158px] sm:left-[10%] sm:top-[5%]">
         <Floater delay={0.2}>
           <RemoteAssetImage
@@ -268,7 +268,7 @@ function ProductSlide({
       )}
       aria-hidden={!isActive}
     >
-      <div className="mx-auto flex h-full min-h-0 w-full max-w-[1512px] flex-1 flex-col justify-center gap-6 px-4 py-6 pb-24 max-md:justify-start max-md:gap-3 max-md:py-3 max-md:pb-[4.5rem] sm:gap-10 sm:px-8 sm:py-12 sm:pb-24 lg:min-h-0 lg:flex-row lg:items-center lg:gap-6 lg:px-12 lg:py-8 lg:pb-12 xl:px-16">
+      <div className="mx-auto flex h-full min-h-0 w-full max-w-[1512px] flex-1 flex-col justify-center gap-6 px-4 py-6 pb-24 max-md:justify-start max-md:gap-3 max-md:py-3 max-md:pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] sm:gap-10 sm:px-8 sm:py-12 sm:pb-24 lg:min-h-0 lg:flex-row lg:items-center lg:gap-6 lg:px-12 lg:py-8 lg:pb-12 xl:px-16">
         <div className="flex w-full min-w-0 shrink-0 items-center justify-center overflow-visible max-md:flex-none max-md:pt-1 lg:min-h-0 lg:flex-[1.05] lg:max-w-[820px] lg:justify-start">
           <ProductSlideVisual
             theme={t}
