@@ -359,6 +359,10 @@ export function ProductsSection() {
   const [instant, setInstant] = useState(false)
   const pauseUntil = useRef(0)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
+  /** True while a transition (including the boundary snap-reset teleport) is in flight.
+   *  Prevents rapid clicks/swipes/autoplay ticks from pushing trackIndex past the clones,
+   *  which would slide the track past every slide and reveal only the section background. */
+  const isAnimatingRef = useRef(false)
 
   const motionIndex = reduceMotion ? active : trackIndex
 
@@ -373,12 +377,14 @@ export function ProductsSection() {
 
   const step = useCallback(
     (dir: 1 | -1) => {
+      if (isAnimatingRef.current) return
       pauseAutoplay()
       setDirection(dir)
       setInstant(false)
       if (reduceMotion) {
         setActive((i) => (i + dir + SLIDE_COUNT) % SLIDE_COUNT)
       } else {
+        isAnimatingRef.current = true
         setTrackIndex((i) => i + dir)
       }
     },
@@ -392,10 +398,14 @@ export function ProductsSection() {
     if (trackIndex === 0) {
       setInstant(true)
       setTrackIndex(SLIDE_COUNT)
-    } else if (trackIndex === SLIDE_COUNT + 1) {
+      return
+    }
+    if (trackIndex === SLIDE_COUNT + 1) {
       setInstant(true)
       setTrackIndex(1)
+      return
     }
+    isAnimatingRef.current = false
   }, [trackIndex])
 
   useEffect(() => {
@@ -410,8 +420,10 @@ export function ProductsSection() {
     if (reduceMotion) return
     const id = setInterval(() => {
       if (Date.now() < pauseUntil.current) return
+      if (isAnimatingRef.current) return
       setDirection(1)
       setInstant(false)
+      isAnimatingRef.current = true
       setTrackIndex((i) => i + 1)
     }, AUTO_MS)
     return () => clearInterval(id)
