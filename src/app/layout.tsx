@@ -62,12 +62,26 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Ye'taza",
+    images: [
+      {
+        url: "/assets/Logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Ye'taza logo",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Ye'taza | Beyond breakfast",
     description:
       "Premium Ethiopian oats and granola — rooted in heritage, crafted with care.",
+    images: ["/assets/Logo.png"],
+  },
+  icons: {
+    icon: "/assets/Logo.png",
+    shortcut: "/assets/Logo.png",
+    apple: "/assets/Logo.png",
   },
   robots: { index: true, follow: true },
 }
