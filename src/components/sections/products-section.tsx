@@ -13,12 +13,934 @@ import { motion, useReducedMotion } from "framer-motion"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
 import { SiteCtaLink } from "@/components/ui/site-cta"
-import { productSlideAssets } from "@/lib/assets"
+import { assets, productSlideAssets, type ProductSlideArt } from "@/lib/assets"
 import {
   type ProductSlideTheme,
   products,
 } from "@/lib/site"
 import { cn } from "@/lib/utils"
+
+type FloaterSource = keyof Pick<
+  ProductSlideArt,
+  "floaterA" | "floaterB" | "floaterC" | "floaterD" | "floaterRepeat" | "floaterExtra"
+>
+
+type ClusterFloaterSource = FloaterSource | "decorativeLeaf"
+
+type BlurLevel = "none" | "sm" | "md" | "lg" | "xl" | "xxl"
+type DepthLevel = "back" | "mid" | "front" | "over"
+
+type ClusterFloaterDef = {
+  source: ClusterFloaterSource
+  className: string
+  width: number
+  height: number
+  sizes: string
+  depth: DepthLevel
+  blur?: BlurLevel
+  delay?: number
+  /** Hide on narrow viewports to avoid clipping */
+  hideMobile?: boolean
+  /** Mobile: blurred behind copy (text column), never over CTA */
+  mobileCopyBackdrop?: boolean
+}
+
+const MOBILE_COPY_BACKDROP_IMG =
+  "max-lg:blur-[18px] max-lg:opacity-[0.28] max-lg:saturate-[0.85]"
+
+type TextBackdropDef = {
+  source: FloaterSource | "decorativeLeaf"
+  className: string
+  width: number
+  height: number
+  sizes: string
+  blurClass: string
+  opacityClass: string
+  drift?: "a" | "b" | "c" | "d"
+  delay?: number
+}
+
+const DEPTH_Z: Record<DepthLevel, string> = {
+  back: "z-[2]",
+  mid: "z-[6]",
+  front: "z-[14]",
+  over: "z-[22]",
+}
+
+const BLUR_STYLES: Record<BlurLevel, string> = {
+  none: "",
+  sm: "blur-[4px] opacity-90",
+  md: "blur-[7px] opacity-[0.78]",
+  lg: "blur-[12px] opacity-[0.55]",
+  xl: "blur-[18px] opacity-[0.42]",
+  xxl: "blur-[24px] opacity-[0.32]",
+}
+
+/** Sharp floaters — reference: drop-shadow(0 6px 14px …) */
+const THEME_SHARP_SHADOW: Record<ProductSlideTheme, string> = {
+  cream: "drop-shadow-[0_6px_14px_rgba(0,0,0,0.28)]",
+  yellow: "drop-shadow-[0_6px_14px_rgba(0,0,0,0.22)]",
+  green: "drop-shadow-[0_6px_14px_rgba(0,0,0,0.32)]",
+  red: "drop-shadow-[0_6px_14px_rgba(0,0,0,0.34)]",
+}
+
+/** Subtle edge separation only — floor shadow lives on ProductPackPedestal below the pack. */
+const THEME_PACK_LIFT: Record<ProductSlideTheme, string> = {
+  cream: "drop-shadow-[0_1px_0_rgba(0,0,0,0.06)]",
+  yellow: "drop-shadow-[0_1px_0_rgba(0,0,0,0.05)]",
+  green: "drop-shadow-[0_1px_0_rgba(0,0,0,0.08)]",
+  red: "drop-shadow-[0_1px_0_rgba(0,0,0,0.08)]",
+}
+
+const THEME_PEDESTAL: Record<
+  ProductSlideTheme,
+  { core: string; mid: string; width: string }
+> = {
+  cream: {
+    core: "rgba(0,0,0,0.38)",
+    mid: "rgba(0,0,0,0.2)",
+    width: "88%",
+  },
+  yellow: {
+    core: "rgba(0,0,0,0.22)",
+    mid: "rgba(0,0,0,0.12)",
+    width: "78%",
+  },
+  green: {
+    core: "rgba(0,0,0,0.52)",
+    mid: "rgba(0,0,0,0.28)",
+    width: "78%",
+  },
+  red: {
+    core: "rgba(0,0,0,0.55)",
+    mid: "rgba(0,0,0,0.3)",
+    width: "78%",
+  },
+}
+
+/** Studio spotlight over slide surface (reference .slide-bg::before). */
+const THEME_SPOTLIGHT: Record<ProductSlideTheme, string> = {
+  cream:
+    "bg-[radial-gradient(ellipse_70%_55%_at_32%_58%,oklch(88%_0.03_85/0.55),transparent_72%)]",
+  yellow:
+    "bg-[radial-gradient(ellipse_70%_55%_at_32%_58%,oklch(92%_0.12_95/0.5),transparent_72%)]",
+  green:
+    "bg-[radial-gradient(ellipse_70%_55%_at_32%_58%,oklch(48%_0.06_125/0.35),transparent_72%)]",
+  red:
+    "bg-[radial-gradient(ellipse_70%_55%_at_32%_58%,oklch(42%_0.08_45/0.4),transparent_72%)]",
+}
+
+/**
+ * Product-cluster floaters — positions tuned to reference HTML.
+ * Reuses only productSlideAssets URLs (+ decorativeLeaf on green).
+ */
+/** Green / yellow / cream: rendered on full slide (product + copy). Red: cluster only. */
+const SLIDE_FLOATER_THEMES = new Set<ProductSlideTheme>([
+  "green",
+  "yellow",
+  "cream",
+])
+
+const CLUSTER_FLOATERS: Record<ProductSlideTheme, ClusterFloaterDef[]> = {
+  green: [
+    {
+      source: "floaterB",
+      className:
+        "left-[5%] top-[14%] w-[11%] max-w-[68px] -rotate-[19deg] max-lg:left-[3%]",
+      width: 120,
+      height: 120,
+      sizes: "90px",
+      depth: "back",
+      blur: "lg",
+      delay: 0,
+      hideMobile: true,
+    },
+    {
+      source: "floaterA",
+      className:
+        "left-[68%] top-[18%] w-[8%] max-w-[48px] rotate-[31deg] max-lg:left-[62%] max-lg:top-[52%]",
+      width: 70,
+      height: 70,
+      sizes: "48px",
+      depth: "back",
+      blur: "md",
+      delay: 0.12,
+      mobileCopyBackdrop: true,
+    },
+    {
+      source: "floaterD",
+      className:
+        "left-[72%] top-[54%] w-[10%] max-w-[64px] -rotate-[12deg] max-lg:top-[58%] max-lg:left-[8%]",
+      width: 90,
+      height: 90,
+      sizes: "64px",
+      depth: "back",
+      blur: "xl",
+      delay: 0.28,
+    },
+    {
+      source: "decorativeLeaf",
+      className:
+        "left-[78%] top-[10%] w-[9%] max-w-[54px] rotate-[8deg] max-lg:hidden",
+      width: 75,
+      height: 75,
+      sizes: "54px",
+      depth: "back",
+      blur: "md",
+    },
+    {
+      source: "floaterRepeat",
+      className: "left-[3%] top-[44%] w-[7%] max-w-[40px] -rotate-[33deg]",
+      width: 65,
+      height: 65,
+      sizes: "40px",
+      depth: "back",
+      blur: "lg",
+      delay: 0.38,
+    },
+    {
+      source: "floaterA",
+      className:
+        "left-[64%] bottom-[30%] w-[7%] max-w-[42px] rotate-[24deg] max-lg:bottom-[38%] max-lg:left-[70%]",
+      width: 60,
+      height: 60,
+      sizes: "42px",
+      depth: "back",
+      blur: "md",
+      delay: 0.48,
+      mobileCopyBackdrop: true,
+    },
+    {
+      source: "floaterC",
+      className:
+        "left-[44%] top-[68%] w-[8%] max-w-[50px] -rotate-[18deg] max-lg:top-[72%] max-lg:left-[28%]",
+      width: 70,
+      height: 70,
+      sizes: "50px",
+      depth: "back",
+      blur: "lg",
+      delay: 0.52,
+    },
+    {
+      source: "floaterExtra",
+      className:
+        "left-[22%] top-[8%] w-[24%] max-w-[180px] -rotate-[22deg] max-lg:left-[16%] max-lg:w-[22%] max-lg:max-w-[150px]",
+      width: 200,
+      height: 200,
+      sizes: "180px",
+      depth: "front",
+      delay: 0.18,
+    },
+    {
+      source: "floaterB",
+      className:
+        "left-[48%] top-[36%] w-[11%] max-w-[76px] rotate-[14deg] max-lg:left-[52%] max-lg:top-[32%]",
+      width: 100,
+      height: 100,
+      sizes: "76px",
+      depth: "mid",
+      delay: 0.58,
+    },
+    {
+      source: "floaterB",
+      className: "left-[9%] top-[28%] w-[9%] max-w-[62px] rotate-[23deg]",
+      width: 85,
+      height: 85,
+      sizes: "62px",
+      depth: "front",
+      delay: 0.22,
+    },
+    {
+      source: "floaterA",
+      className:
+        "left-[12%] bottom-[34%] w-[8%] max-w-[54px] rotate-[9deg] max-lg:bottom-[28%]",
+      width: 80,
+      height: 80,
+      sizes: "54px",
+      depth: "front",
+      delay: 0.36,
+    },
+    {
+      source: "floaterRepeat",
+      className:
+        "left-[40%] top-[24%] w-[7%] max-w-[46px] -rotate-[36deg] max-lg:left-[36%]",
+      width: 68,
+      height: 68,
+      sizes: "46px",
+      depth: "front",
+      delay: 0.62,
+    },
+    {
+      source: "floaterC",
+      className:
+        "left-[33%] bottom-[26%] w-[6%] max-w-[36px] rotate-[41deg] max-lg:left-[48%] max-lg:bottom-[22%]",
+      width: 55,
+      height: 55,
+      sizes: "36px",
+      depth: "front",
+      delay: 0.74,
+    },
+    {
+      source: "floaterExtra",
+      className:
+        "left-[58%] top-[12%] w-[14%] max-w-[96px] rotate-[16deg] max-lg:left-[48%] max-lg:top-[16%]",
+      width: 110,
+      height: 110,
+      sizes: "96px",
+      depth: "front",
+      delay: 0.65,
+    },
+    {
+      source: "floaterD",
+      className:
+        "right-[6%] top-[32%] w-[12%] max-w-[80px] rotate-[20deg] max-lg:right-[4%] max-lg:top-[36%]",
+      width: 95,
+      height: 95,
+      sizes: "80px",
+      depth: "front",
+      delay: 0.42,
+    },
+    {
+      source: "floaterRepeat",
+      className:
+        "left-[54%] bottom-[22%] w-[7%] max-w-[44px] rotate-[7deg] max-lg:left-[58%]",
+      width: 65,
+      height: 65,
+      sizes: "44px",
+      depth: "front",
+      delay: 0.44,
+    },
+    {
+      source: "floaterC",
+      className: "left-[16%] bottom-[16%] w-[8%] max-w-[48px] -rotate-[11deg]",
+      width: 72,
+      height: 72,
+      sizes: "48px",
+      depth: "over",
+      delay: 0.88,
+    },
+    {
+      source: "floaterC",
+      className:
+        "left-[30%] top-[52%] w-[7%] max-w-[40px] -rotate-[21deg] blur-[10px] opacity-[0.5] max-lg:top-[56%]",
+      width: 60,
+      height: 60,
+      sizes: "40px",
+      depth: "back",
+      blur: "md",
+      delay: 0.8,
+    },
+  ],
+  red: [
+    {
+      source: "floaterB",
+      className:
+        "right-[-5%] bottom-[-2%] w-[13%] max-w-[88px] rotate-[15deg]",
+      width: 130,
+      height: 130,
+      sizes: "88px",
+      depth: "back",
+      blur: "xl",
+      hideMobile: true,
+    },
+    {
+      source: "floaterB",
+      className: "right-[-2%] top-[10%] w-[10%] max-w-[68px]",
+      width: 100,
+      height: 100,
+      sizes: "68px",
+      depth: "back",
+      blur: "xl",
+      hideMobile: true,
+    },
+    {
+      source: "floaterC",
+      className: "left-[3%] top-0 w-[12%] max-w-[80px]",
+      width: 110,
+      height: 110,
+      sizes: "80px",
+      depth: "back",
+      blur: "md",
+      delay: 0.2,
+    },
+    {
+      source: "floaterRepeat",
+      className: "right-[38%] bottom-[6%] w-[9%] max-w-[60px]",
+      width: 80,
+      height: 80,
+      sizes: "60px",
+      depth: "back",
+      blur: "lg",
+      delay: 0.35,
+    },
+    {
+      source: "floaterB",
+      className:
+        "left-[20%] top-[-10%] w-[46%] max-w-[280px] max-md:w-[40%] max-md:max-w-[200px]",
+      width: 320,
+      height: 280,
+      sizes: "280px",
+      depth: "mid",
+      delay: 0.1,
+    },
+    {
+      source: "floaterA",
+      className:
+        "left-[-6%] bottom-[4%] w-[23%] max-w-[150px] max-md:left-0 max-md:w-[20%]",
+      width: 180,
+      height: 180,
+      sizes: "150px",
+      depth: "mid",
+      delay: 0.4,
+    },
+    {
+      source: "floaterD",
+      className:
+        "right-[5%] top-[34%] w-[13%] max-w-[90px] rotate-[18deg] max-md:hidden",
+      width: 120,
+      height: 120,
+      sizes: "90px",
+      depth: "back",
+      blur: "md",
+    },
+    {
+      source: "floaterD",
+      className: "right-0 top-[6%] w-[14%] max-w-[96px] rotate-[18deg]",
+      width: 130,
+      height: 130,
+      sizes: "96px",
+      depth: "front",
+      delay: 0.5,
+    },
+    {
+      source: "floaterRepeat",
+      className:
+        "left-[2%] bottom-[14%] w-[10%] max-w-[72px] -rotate-[30deg]",
+      width: 100,
+      height: 100,
+      sizes: "72px",
+      depth: "front",
+      delay: 0.65,
+    },
+    {
+      source: "floaterC",
+      className: "right-[6%] bottom-[10%] w-[9%] max-w-[64px]",
+      width: 90,
+      height: 90,
+      sizes: "64px",
+      depth: "front",
+      delay: 0.8,
+    },
+    {
+      source: "floaterRepeat",
+      className: "right-[14%] bottom-[18%] w-[8%] max-w-[58px]",
+      width: 80,
+      height: 80,
+      sizes: "58px",
+      depth: "over",
+      delay: 1,
+    },
+  ],
+  yellow: [
+    {
+      source: "floaterB",
+      className:
+        "left-[70%] top-[20%] w-[11%] max-w-[72px] -rotate-[24deg] max-lg:left-[66%] max-lg:top-[54%]",
+      width: 95,
+      height: 95,
+      sizes: "72px",
+      depth: "back",
+      blur: "xl",
+      delay: 0.1,
+      mobileCopyBackdrop: true,
+    },
+    {
+      source: "floaterExtra",
+      className:
+        "left-[74%] top-[12%] w-[7%] max-w-[44px] -rotate-[14deg] max-lg:left-[72%] max-lg:top-[48%]",
+      width: 65,
+      height: 65,
+      sizes: "44px",
+      depth: "back",
+      blur: "md",
+      delay: 0.4,
+      mobileCopyBackdrop: true,
+    },
+    {
+      source: "floaterC",
+      className:
+        "left-[8%] top-[20%] w-[12%] max-w-[82px] -rotate-[31deg] max-lg:w-[9%] max-lg:max-w-[58px]",
+      width: 110,
+      height: 110,
+      sizes: "82px",
+      depth: "back",
+      blur: "lg",
+      delay: 0.22,
+    },
+    {
+      source: "floaterExtra",
+      className:
+        "left-[66%] top-[46%] w-[8%] max-w-[52px] rotate-[19deg] max-lg:left-[10%] max-lg:top-[60%]",
+      width: 75,
+      height: 75,
+      sizes: "52px",
+      depth: "back",
+      blur: "lg",
+      delay: 0.34,
+    },
+    {
+      source: "floaterA",
+      className:
+        "left-[5%] bottom-[36%] w-[8%] max-w-[50px] rotate-[27deg] max-lg:top-[58%] max-lg:bottom-auto",
+      width: 70,
+      height: 70,
+      sizes: "50px",
+      depth: "back",
+      blur: "md",
+    },
+    {
+      source: "floaterB",
+      className:
+        "left-[28%] top-[12%] w-[20%] max-w-[150px] -rotate-[38deg] max-lg:left-[22%] max-lg:w-[18%] max-lg:max-w-[120px]",
+      width: 185,
+      height: 185,
+      sizes: "150px",
+      depth: "mid",
+      delay: 0.14,
+    },
+    {
+      source: "floaterC",
+      className:
+        "left-[6%] top-[14%] w-[15%] max-w-[108px] -rotate-[22deg] max-lg:left-[6%] max-lg:w-[10%] max-lg:max-w-[68px]",
+      width: 130,
+      height: 130,
+      sizes: "108px",
+      depth: "front",
+      delay: 0.38,
+    },
+    {
+      source: "floaterD",
+      className:
+        "left-[44%] top-[24%] w-[13%] max-w-[92px] rotate-[33deg] max-lg:left-[42%] max-lg:w-[9%] max-lg:max-w-[60px]",
+      width: 118,
+      height: 118,
+      sizes: "92px",
+      depth: "front",
+      delay: 0.54,
+    },
+    {
+      source: "floaterB",
+      className:
+        "left-[14%] bottom-[28%] w-[12%] max-w-[82px] rotate-[44deg] max-lg:bottom-[24%]",
+      width: 105,
+      height: 105,
+      sizes: "82px",
+      depth: "mid",
+      delay: 0.68,
+    },
+    {
+      source: "floaterD",
+      className: "left-[20%] top-[38%] w-[8%] max-w-[50px] rotate-[11deg]",
+      width: 75,
+      height: 75,
+      sizes: "50px",
+      depth: "front",
+      delay: 0.28,
+    },
+    {
+      source: "floaterC",
+      className:
+        "left-[38%] bottom-[18%] w-[6%] max-w-[38px] rotate-[5deg] max-lg:left-[34%]",
+      width: 58,
+      height: 58,
+      sizes: "38px",
+      depth: "over",
+      delay: 0.96,
+    },
+    {
+      source: "floaterD",
+      className:
+        "left-[52%] top-[60%] w-[7%] max-w-[40px] -rotate-[9deg] max-lg:top-[66%]",
+      width: 62,
+      height: 62,
+      sizes: "40px",
+      depth: "back",
+      blur: "md",
+      delay: 0.5,
+    },
+  ],
+  cream: [
+    {
+      source: "floaterA",
+      className:
+        "left-[6%] top-[14%] w-[14%] max-w-[88px] -rotate-[17deg] max-lg:left-[4%]",
+      width: 120,
+      height: 120,
+      sizes: "88px",
+      depth: "back",
+      blur: "xxl",
+      delay: 0,
+    },
+    {
+      source: "floaterB",
+      className:
+        "left-[70%] top-[16%] w-[10%] max-w-[62px] rotate-[29deg] max-lg:left-[64%] max-lg:top-[50%]",
+      width: 85,
+      height: 85,
+      sizes: "62px",
+      depth: "back",
+      blur: "lg",
+      delay: 0.14,
+    },
+    {
+      source: "floaterRepeat",
+      className:
+        "left-[76%] top-[44%] w-[8%] max-w-[48px] -rotate-[8deg] max-lg:left-[8%] max-lg:top-[62%]",
+      width: 70,
+      height: 70,
+      sizes: "48px",
+      depth: "back",
+      blur: "md",
+      delay: 0.26,
+    },
+    {
+      source: "floaterD",
+      className:
+        "left-[42%] top-[8%] w-[8%] max-w-[46px] rotate-[35deg] max-lg:left-[38%]",
+      width: 65,
+      height: 65,
+      sizes: "46px",
+      depth: "back",
+      blur: "md",
+    },
+    {
+      source: "floaterC",
+      className:
+        "left-[2%] bottom-[32%] w-[9%] max-w-[54px] -rotate-[24deg] max-lg:bottom-[28%]",
+      width: 75,
+      height: 75,
+      sizes: "54px",
+      depth: "back",
+      blur: "md",
+      delay: 0.32,
+    },
+    {
+      source: "floaterA",
+      className:
+        "left-[68%] bottom-[28%] w-[8%] max-w-[50px] rotate-[13deg] max-lg:left-[72%] max-lg:bottom-[34%]",
+      width: 70,
+      height: 70,
+      sizes: "50px",
+      depth: "back",
+      blur: "md",
+      delay: 0.4,
+    },
+    {
+      source: "floaterD",
+      className:
+        "left-[10%] bottom-[12%] w-[18%] max-w-[120px] -rotate-[11deg] max-lg:w-[16%] max-lg:max-w-[100px]",
+      width: 150,
+      height: 150,
+      sizes: "120px",
+      depth: "mid",
+      delay: 0.2,
+    },
+    {
+      source: "floaterB",
+      className:
+        "left-[52%] top-[32%] w-[10%] max-w-[66px] rotate-[19deg] max-lg:left-[48%]",
+      width: 90,
+      height: 90,
+      sizes: "66px",
+      depth: "mid",
+      blur: "sm",
+      delay: 0.48,
+    },
+    {
+      source: "floaterC",
+      className:
+        "left-[74%] top-[8%] w-[9%] max-w-[56px] -rotate-[32deg] max-lg:top-[46%]",
+      width: 80,
+      height: 80,
+      sizes: "56px",
+      depth: "mid",
+      delay: 0.56,
+    },
+    {
+      source: "floaterRepeat",
+      className:
+        "left-[26%] bottom-[14%] w-[11%] max-w-[70px] -rotate-[27deg] max-lg:left-[22%]",
+      width: 100,
+      height: 100,
+      sizes: "70px",
+      depth: "front",
+      delay: 0.68,
+    },
+    {
+      source: "floaterA",
+      className:
+        "left-[58%] top-[22%] w-[7%] max-w-[40px] rotate-[42deg] max-lg:left-[54%]",
+      width: 60,
+      height: 60,
+      sizes: "40px",
+      depth: "front",
+      delay: 0.82,
+    },
+    {
+      source: "floaterB",
+      className: "left-[16%] top-[26%] w-[9%] max-w-[58px] rotate-[7deg]",
+      width: 80,
+      height: 80,
+      sizes: "58px",
+      depth: "front",
+      delay: 0.44,
+    },
+    {
+      source: "floaterD",
+      className:
+        "left-[64%] bottom-[18%] w-[8%] max-w-[44px] -rotate-[15deg] max-lg:left-[60%]",
+      width: 68,
+      height: 68,
+      sizes: "44px",
+      depth: "front",
+      delay: 0.58,
+    },
+    {
+      source: "floaterRepeat",
+      className: "left-[5%] top-[22%] w-[8%] max-w-[46px] rotate-[23deg]",
+      width: 65,
+      height: 65,
+      sizes: "46px",
+      depth: "front",
+      delay: 0.72,
+    },
+    {
+      source: "floaterC",
+      className:
+        "left-[36%] top-[58%] w-[7%] max-w-[38px] -rotate-[6deg] max-lg:top-[64%]",
+      width: 55,
+      height: 55,
+      sizes: "38px",
+      depth: "over",
+      delay: 0.9,
+    },
+    {
+      source: "floaterA",
+      className:
+        "left-[48%] bottom-[8%] w-[12%] max-w-[72px] rotate-[16deg] max-lg:hidden",
+      width: 95,
+      height: 95,
+      sizes: "72px",
+      depth: "back",
+      blur: "lg",
+      delay: 0.36,
+    },
+  ],
+}
+
+const TEXT_BACKDROP_LAYERS: Record<ProductSlideTheme, TextBackdropDef[]> = {
+  cream: [],
+  yellow: [],
+  green: [],
+  red: [
+    {
+      source: "floaterRepeat",
+      className: "absolute -right-[8%] top-[8%] w-[min(40vw,200px)]",
+      width: 200,
+      height: 200,
+      sizes: "200px",
+      blurClass: "blur-[18px]",
+      opacityClass: "opacity-[0.14]",
+      drift: "a",
+      delay: 0.1,
+    },
+    {
+      source: "floaterRepeat",
+      className: "absolute right-[0%] top-[42%] w-[min(38vw,175px)]",
+      width: 175,
+      height: 175,
+      sizes: "175px",
+      blurClass: "blur-[14px]",
+      opacityClass: "opacity-[0.11]",
+      drift: "c",
+      delay: 1.3,
+    },
+    {
+      source: "floaterC",
+      className: "absolute left-[6%] top-[22%] w-[min(28vw,130px)]",
+      width: 130,
+      height: 130,
+      sizes: "130px",
+      blurClass: "blur-[12px]",
+      opacityClass: "opacity-[0.1]",
+      drift: "d",
+      delay: 1.9,
+    },
+  ],
+}
+
+function floaterSrc(art: ProductSlideArt, source: FloaterSource) {
+  if (source === "floaterExtra") {
+    return art.floaterExtra ?? art.floaterA
+  }
+  return art[source] ?? art.floaterA
+}
+
+function clusterFloaterSrc(art: ProductSlideArt, source: ClusterFloaterSource) {
+  if (source === "decorativeLeaf") return assets.decorativeLeaf
+  return floaterSrc(art, source)
+}
+
+function backdropSrc(art: ProductSlideArt, source: TextBackdropDef["source"]) {
+  if (source === "decorativeLeaf") return assets.decorativeLeaf
+  return floaterSrc(art, source)
+}
+
+function ProductPackPedestal({ theme }: { theme: ProductSlideTheme }) {
+  const { core, mid, width } = THEME_PEDESTAL[theme]
+  return (
+    <div
+      className="pointer-events-none absolute bottom-[-4%] left-1/2 z-[4] h-[12%] -translate-x-1/2 translate-y-[8%] sm:bottom-[-5%] sm:translate-y-[10%]"
+      style={{ width }}
+      aria-hidden
+    >
+      <div
+        className="absolute inset-0 blur-[12px]"
+        style={{
+          background: `radial-gradient(ellipse 100% 100% at 50% 72%, ${core} 0%, ${mid} 40%, transparent 74%)`,
+          transform: "scaleY(0.5)",
+        }}
+      />
+      <div
+        className="absolute bottom-0 left-[10%] right-[10%] h-[40%] opacity-90 blur-[8px]"
+        style={{
+          background: `radial-gradient(ellipse 100% 100% at 50% 80%, ${core} 0%, transparent 70%)`,
+        }}
+      />
+    </div>
+  )
+}
+
+function ClusterFloater({
+  def,
+  art,
+  theme,
+  softenOnMobile = false,
+}: {
+  def: ClusterFloaterDef
+  art: ProductSlideArt
+  theme: ProductSlideTheme
+  /** Slide canvas: blur floaters on mobile so they never compete with copy */
+  softenOnMobile?: boolean
+}) {
+  const mobileSoft =
+    def.mobileCopyBackdrop || softenOnMobile
+  const image = (
+    <RemoteAssetImage
+      src={clusterFloaterSrc(art, def.source)}
+      alt=""
+      width={def.width}
+      height={def.height}
+      className={cn(
+        "h-auto w-full object-contain",
+        def.blur ? BLUR_STYLES[def.blur] : THEME_SHARP_SHADOW[theme],
+        mobileSoft && MOBILE_COPY_BACKDROP_IMG
+      )}
+      sizes={def.sizes}
+    />
+  )
+  const positionClass = cn(
+    def.className,
+    def.hideMobile && "max-md:hidden",
+    mobileSoft && "max-lg:z-[2]"
+  )
+  const mobileBackdropLayer =
+    mobileSoft &&
+    (def.depth === "front" || def.depth === "over")
+
+  if (def.depth === "back" || mobileBackdropLayer) {
+    return (
+      <div
+        className={cn(
+          "pointer-events-none absolute",
+          mobileBackdropLayer ? DEPTH_Z.back : DEPTH_Z.back,
+          positionClass
+        )}
+        aria-hidden
+      >
+        {image}
+      </div>
+    )
+  }
+
+  if (def.depth === "mid") {
+    return (
+      <Floater
+        delay={def.delay ?? 0}
+        className={cn(DEPTH_Z.mid, positionClass)}
+      >
+        {image}
+      </Floater>
+    )
+  }
+
+  return (
+    <Floater
+      delay={def.delay}
+      className={cn(DEPTH_Z[def.depth], positionClass)}
+    >
+      {image}
+    </Floater>
+  )
+}
+
+/** Full-slide float canvas (product + copy zones) for green, yellow, cream. */
+function ProductSlideFloatCanvas({
+  theme,
+  art,
+}: {
+  theme: ProductSlideTheme
+  art: ProductSlideArt
+}) {
+  const floaters = CLUSTER_FLOATERS[theme]
+  const backAndMid = floaters.filter(
+    (f) => f.depth === "back" || f.depth === "mid"
+  )
+  const frontAndOver = floaters.filter(
+    (f) => f.depth === "front" || f.depth === "over"
+  )
+  return (
+    <>
+      <div
+        className="pointer-events-none absolute inset-0 z-[2] overflow-hidden max-lg:z-0"
+        aria-hidden
+      >
+        {backAndMid.map((def, index) => (
+          <ClusterFloater
+            key={`slide-bg-${def.source}-${def.depth}-${index}`}
+            def={def}
+            art={art}
+            theme={theme}
+            softenOnMobile
+          />
+        ))}
+      </div>
+      <div
+        className="pointer-events-none absolute inset-0 z-[14] overflow-hidden max-lg:hidden"
+        aria-hidden
+      >
+        {frontAndOver.map((def, index) => (
+          <ClusterFloater
+            key={`slide-fg-${def.source}-${def.depth}-${index}`}
+            def={def}
+            art={art}
+            theme={theme}
+          />
+        ))}
+      </div>
+    </>
+  )
+}
 
 const SLIDE_COUNT = products.length
 const AUTO_MS = 7000
@@ -103,6 +1025,110 @@ function Floater({
   )
 }
 
+const BACKDROP_DRIFT: Record<
+  NonNullable<TextBackdropDef["drift"]>,
+  { y: number[]; x: number[] }
+> = {
+  a: { y: [0, 14, 0], x: [0, 6, 0] },
+  b: { y: [0, 10, 0], x: [0, -8, 0] },
+  c: { y: [0, 18, 0], x: [0, -5, 0] },
+  d: { y: [0, 8, 0], x: [0, 10, 0] },
+}
+
+const BACKDROP_DRIFT_MS: Record<
+  NonNullable<TextBackdropDef["drift"]>,
+  number
+> = {
+  a: 9,
+  b: 10.5,
+  c: 11,
+  d: 8.5,
+}
+
+function BackgroundDrift({
+  children,
+  className,
+  variant = "a",
+  delay = 0,
+}: {
+  children: ReactNode
+  className?: string
+  variant?: NonNullable<TextBackdropDef["drift"]>
+  delay?: number
+}) {
+  const reduceMotion = useReducedMotion()
+  if (reduceMotion) {
+    return <div className={className}>{children}</div>
+  }
+  const driftAnim = BACKDROP_DRIFT[variant]
+  return (
+    <motion.div
+      className={className}
+      animate={driftAnim}
+      transition={{
+        duration: BACKDROP_DRIFT_MS[variant],
+        repeat: Infinity,
+        ease: "easeInOut",
+        delay,
+      }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+function ProductSlideTextBackdrop({
+  theme,
+  art,
+}: {
+  theme: ProductSlideTheme
+  art: ProductSlideArt
+}) {
+  const layers = TEXT_BACKDROP_LAYERS[theme]
+  return (
+    <div
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+      aria-hidden
+    >
+      {layers.map((layer, index) => {
+        const image = (
+          <RemoteAssetImage
+            src={backdropSrc(art, layer.source)}
+            alt=""
+            width={layer.width}
+            height={layer.height}
+            className="h-auto w-full object-contain"
+            sizes={layer.sizes}
+          />
+        )
+        const layerClass = cn(
+          layer.className,
+          layer.blurClass,
+          layer.opacityClass,
+          theme === "red" && "overflow-hidden rounded-[28%]"
+        )
+        if (!layer.drift) {
+          return (
+            <div key={`backdrop-${index}`} className={layerClass}>
+              {image}
+            </div>
+          )
+        }
+        return (
+          <BackgroundDrift
+            key={`backdrop-${index}`}
+            className={layerClass}
+            variant={layer.drift}
+            delay={layer.delay ?? 0}
+          >
+            {image}
+          </BackgroundDrift>
+        )
+      })}
+    </div>
+  )
+}
+
 function ProductSlideVisual({
   theme,
   direction,
@@ -120,97 +1146,58 @@ function ProductSlideVisual({
 }) {
   const reduceMotion = useReducedMotion()
   const art = productSlideAssets[theme]
-  const floaterOpacity =
-    theme === "yellow" || theme === "cream"
-      ? "opacity-90"
-      : "opacity-[0.92]"
+  const useSlideCanvas = SLIDE_FLOATER_THEMES.has(theme)
+  const floaters = useSlideCanvas ? [] : CLUSTER_FLOATERS[theme]
+  const backAndMid = floaters.filter(
+    (f) => f.depth === "back" || f.depth === "mid"
+  )
+  const frontAndOver = floaters.filter(
+    (f) => f.depth === "front" || f.depth === "over"
+  )
 
-  const usesRepeatSwap = theme === "yellow" || theme === "cream"
-  /** Yellow / cream: B ↔ bottom repeat slot (same delays swapped to match motion order). */
-  const topRightSrc = usesRepeatSwap
-    ? (art.floaterRepeat ?? art.floaterA)
-    : art.floaterB
-  const topRightDelay = usesRepeatSwap ? 0.7 : 0.55
-  const bottomRepeatSrc = usesRepeatSwap
-    ? art.floaterB
-    : (art.floaterRepeat ?? art.floaterA)
-  const bottomRepeatDelay = usesRepeatSwap ? 0.55 : 0.7
-
-  /** Fixed-height stage; tall enough on mobile so pack + floaters fit without clipping. */
   const cluster = (
-    <div className="relative mx-auto h-[min(40dvh,340px)] w-full max-w-[min(88vw,460px)] sm:h-[min(70vh,820px)] sm:max-w-[600px] lg:h-[min(72vh,860px)] lg:max-w-[680px]">
-      <div className="absolute left-[14%] top-[6%] w-[28%] max-w-[158px] sm:left-[10%] sm:top-[5%]">
-        <Floater delay={0.2}>
-          <RemoteAssetImage
-            src={art.floaterD}
-            alt=""
-            width={200}
-            height={200}
-            className={cn("h-auto w-full object-contain drop-shadow-lg", floaterOpacity)}
-            sizes="160px"
+    <div className="relative mx-auto h-[min(40dvh,340px)] w-full max-w-[min(94vw,640px)] overflow-visible sm:h-[min(74vh,560px)] sm:max-w-[680px] lg:h-[min(78vh,640px)] lg:max-w-[760px]">
+      {backAndMid.map((def, index) => (
+        <ClusterFloater
+          key={`cluster-${def.source}-${def.depth}-${index}`}
+          def={def}
+          art={art}
+          theme={theme}
+        />
+      ))}
+      <div className="absolute inset-x-0 top-0 bottom-[6%] z-[8] flex items-end justify-center px-[4%] max-md:bottom-[5%] sm:bottom-[8%]">
+        {theme === "red" ? (
+          <div
+            className="pointer-events-none absolute bottom-[-2%] left-[4%] z-[5] h-[6%] w-[22%] translate-y-[8%] max-md:left-[6%] max-md:w-[18%]"
+            aria-hidden
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 45%, transparent 70%)",
+              filter: "blur(7px)",
+              transform: "scaleY(0.7)",
+            }}
           />
-        </Floater>
-      </div>
-      <div className="absolute right-[18%] top-[4%] w-[22%] max-w-[110px] sm:top-[3%]">
-        <Floater delay={topRightDelay}>
-          <RemoteAssetImage
-            src={topRightSrc}
-            alt=""
-            width={200}
-            height={200}
-            className={cn("h-auto w-full object-contain drop-shadow-md", floaterOpacity)}
-            sizes="120px"
-          />
-        </Floater>
-      </div>
-      <div className="absolute inset-x-0 top-0 bottom-[6%] flex items-center justify-center px-[6%] max-md:bottom-[5%] sm:top-[6%] sm:bottom-[6%]">
-        <div className="relative h-full w-full max-w-[min(100%,520px)]">
+        ) : null}
+        <ProductPackPedestal theme={theme} />
+        <div className="relative h-full w-full max-w-[min(98%,640px)] max-md:h-[94%] sm:max-w-[88%] lg:max-w-[min(94%,720px)]">
           <RemoteAssetImage
             src={art.pack}
             alt={packAlt}
             fill
-            className="object-contain object-center"
-            sizes="(max-width: 768px) 92vw, 520px"
+            className={cn("object-contain object-bottom", THEME_PACK_LIFT[theme])}
+            sizes="(max-width: 768px) 92vw, 680px"
             priority={packPriority}
           />
         </div>
       </div>
-      <div className="absolute right-[8%] top-[32%] w-[14%] max-w-[56px] sm:top-[30%] lg:top-[28%]">
-        <Floater>
-          <RemoteAssetImage
-            src={art.floaterA}
-            alt=""
-            width={120}
-            height={120}
-            className={cn("h-auto w-full object-contain drop-shadow", floaterOpacity)}
-            sizes="56px"
-          />
-        </Floater>
-      </div>
-      <div className="absolute bottom-[10%] left-[6%] w-[26%] max-w-[170px] -rotate-[8deg] sm:bottom-[9%]">
-        <Floater delay={0.35}>
-          <RemoteAssetImage
-            src={art.floaterC}
-            alt=""
-            width={220}
-            height={220}
-            className={cn("h-auto w-full object-contain drop-shadow-lg", floaterOpacity)}
-            sizes="180px"
-          />
-        </Floater>
-      </div>
-      <div className="absolute bottom-[12%] left-[22%] w-[18%] max-w-[100px] -rotate-[22deg] sm:bottom-[11%]">
-        <Floater delay={bottomRepeatDelay}>
-          <RemoteAssetImage
-            src={bottomRepeatSrc}
-            alt=""
-            width={150}
-            height={150}
-            className={cn("h-auto w-full object-contain drop-shadow", floaterOpacity)}
-            sizes="100px"
-          />
-        </Floater>
-      </div>
+      {frontAndOver.map((def, index) => (
+        <ClusterFloater
+          key={`cluster-fg-${def.source}-${def.depth}-${index}`}
+          def={def}
+          art={art}
+          theme={theme}
+        />
+      ))}
     </div>
   )
 
@@ -268,8 +1255,23 @@ function ProductSlide({
       )}
       aria-hidden={!isActive}
     >
-      <div className="mx-auto flex h-full min-h-0 w-full max-w-[1512px] flex-1 flex-col justify-center gap-6 px-4 py-6 pb-24 max-md:justify-start max-md:gap-3 max-md:py-3 max-md:pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] sm:gap-10 sm:px-8 sm:py-12 sm:pb-24 lg:min-h-0 lg:flex-row lg:items-center lg:gap-6 lg:px-12 lg:py-8 lg:pb-12 xl:px-16">
-        <div className="flex w-full min-w-0 shrink-0 items-center justify-center overflow-visible max-md:flex-none max-md:pt-1 lg:min-h-0 lg:flex-[1.05] lg:max-w-[820px] lg:justify-start">
+      <div
+        className={cn(
+          "pointer-events-none absolute inset-0 z-0",
+          THEME_SPOTLIGHT[t]
+        )}
+        aria-hidden
+      />
+      {SLIDE_FLOATER_THEMES.has(t) ? (
+        <ProductSlideFloatCanvas theme={t} art={productSlideAssets[t]} />
+      ) : null}
+      <div className="relative z-[1] mx-auto flex h-full min-h-0 w-full max-w-[1512px] flex-1 flex-col justify-center gap-6 px-4 py-6 pb-24 max-md:justify-start max-md:gap-3 max-md:py-3 max-md:pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] max-lg:z-20 sm:gap-10 sm:px-8 sm:py-12 sm:pb-24 lg:min-h-0 lg:flex-row lg:items-center lg:gap-6 lg:px-12 lg:py-8 lg:pb-12 xl:px-16">
+        <div
+          className={cn(
+            "flex w-full min-w-0 shrink-0 items-center justify-center overflow-visible max-md:flex-none max-md:pt-1 lg:min-h-0 lg:flex-[1.05] lg:max-w-[820px] lg:justify-start",
+            SLIDE_FLOATER_THEMES.has(t) && "relative z-[8]"
+          )}
+        >
           <ProductSlideVisual
             theme={t}
             direction={direction}
@@ -292,50 +1294,58 @@ function ProductSlide({
             duration: 0.55,
             ease: [0.22, 1, 0.36, 1] as const,
           }}
-          className="flex min-h-0 w-full max-w-[608px] shrink flex-col gap-5 max-md:gap-3 lg:flex-[0.95] lg:gap-6"
+          className="relative z-10 flex min-h-0 w-full max-w-[608px] shrink flex-col max-md:gap-3 max-lg:z-30 lg:flex-[0.95]"
         >
-          <p
-            className={cn(
-              "text-xs font-light uppercase tracking-[0.42em]",
-              THEME_EYEBROW[t]
-            )}
-          >
-            {product.eyebrow}
-          </p>
-          <h3
-            className={cn(
-              "font-display text-[clamp(1.85rem,4.8vw,3rem)] font-bold uppercase leading-[1.15] tracking-[0.06em] sm:leading-[1.2]",
-              THEME_TITLE[t]
-            )}
-          >
-            {product.title}
-          </h3>
-          <p
-            className={cn(
-              "text-sm font-medium sm:text-base",
-              THEME_ACCENT[t]
-            )}
-          >
-            {product.accent}
-          </p>
-          <p
-            className={cn(
-              "max-w-[608px] text-base leading-relaxed sm:text-lg",
-              THEME_BODY[t]
-            )}
-          >
-            {product.description}
-          </p>
-          <div className="pt-2">
-            <SiteCtaLink
-              kind="order"
-              surface="cream"
-              className={cn(
-                "w-full max-w-xs uppercase tracking-[0.12em] shadow-[0_12px_32px_rgba(0,0,0,0.25)] sm:max-w-none",
-                (t === "yellow" || t === "cream") &&
-                  "shadow-[0_12px_32px_rgba(81,37,20,0.2)]"
-              )}
+          {TEXT_BACKDROP_LAYERS[t].length > 0 ? (
+            <ProductSlideTextBackdrop
+              theme={t}
+              art={productSlideAssets[t]}
             />
+          ) : null}
+          <div className="relative z-10 flex flex-col gap-5 max-md:gap-3 lg:gap-6">
+            <p
+              className={cn(
+                "text-xs font-light uppercase tracking-[0.42em]",
+                THEME_EYEBROW[t]
+              )}
+            >
+              {product.eyebrow}
+            </p>
+            <h3
+              className={cn(
+                "font-display text-[clamp(1.85rem,4.8vw,3rem)] font-bold uppercase leading-[1.15] tracking-[0.06em] sm:leading-[1.2]",
+                THEME_TITLE[t]
+              )}
+            >
+              {product.title}
+            </h3>
+            <p
+              className={cn(
+                "text-sm font-medium sm:text-base",
+                THEME_ACCENT[t]
+              )}
+            >
+              {product.accent}
+            </p>
+            <p
+              className={cn(
+                "max-w-[608px] text-base leading-relaxed sm:text-lg",
+                THEME_BODY[t]
+              )}
+            >
+              {product.description}
+            </p>
+            <div className="pt-2">
+              <SiteCtaLink
+                kind="order"
+                surface="cream"
+                className={cn(
+                  "w-full max-w-xs uppercase tracking-[0.12em] shadow-[0_12px_32px_rgba(0,0,0,0.25)] sm:max-w-none",
+                  (t === "yellow" || t === "cream") &&
+                    "shadow-[0_12px_32px_rgba(81,37,20,0.2)]"
+                )}
+              />
+            </div>
           </div>
         </motion.div>
       </div>

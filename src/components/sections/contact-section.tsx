@@ -2,10 +2,10 @@
 
 import { RemoteAssetImage } from "@/components/figma-image"
 import { ScrollReveal } from "@/components/motion/scroll-reveal"
-import Link from "next/link"
-import { Globe, Mail, MapPin, MessageCircle, Phone, Share2 } from "lucide-react"
+import { Mail, MapPin, Phone } from "lucide-react"
 
 import { ContactForm } from "@/components/forms/contact-form"
+import { SocialLinks } from "@/components/ui/social-links"
 import { assets } from "@/lib/assets"
 import { contactOverlapMarginClass } from "@/lib/pre-contact-overlap"
 import { siteConfig } from "@/lib/site"
@@ -92,40 +92,7 @@ export function ContactSection() {
                     </li>
                   </ul>
 
-                  <div className="mt-auto flex gap-3 pt-2 sm:gap-4 sm:pt-4">
-                    <Link
-                      href={siteConfig.contact.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={cn(
-                        "rounded-full border border-cream/30 p-2.5 text-cream/90 transition hover:bg-cream/10",
-                        "motion-safe:hover:scale-105"
-                      )}
-                      aria-label="Social — Instagram"
-                    >
-                      <Share2 className="size-5" />
-                    </Link>
-                    <Link
-                      href="https://twitter.com"
-                      className={cn(
-                        "rounded-full border border-cream/30 p-2.5 text-cream/90 transition hover:bg-cream/10",
-                        "motion-safe:hover:scale-105"
-                      )}
-                      aria-label="Social — X / Twitter"
-                    >
-                      <MessageCircle className="size-5" />
-                    </Link>
-                    <Link
-                      href="https://linkedin.com"
-                      className={cn(
-                        "rounded-full border border-cream/30 p-2.5 text-cream/90 transition hover:bg-cream/10",
-                        "motion-safe:hover:scale-105"
-                      )}
-                      aria-label="Social — LinkedIn"
-                    >
-                      <Globe className="size-5" />
-                    </Link>
-                  </div>
+                  <SocialLinks className="mt-auto pt-2 sm:pt-4" />
                 </div>
               </aside>
 

@@ -14,6 +14,8 @@ export type ProductSlideArt = {
   floaterD: string
   /** Lower duplicate floater slot; defaults to `floaterA` when omitted */
   floaterRepeat?: string
+  /** Optional extra ingredient (e.g. cinnamon quill, top-view coconut) */
+  floaterExtra?: string
 }
 
 export const productSlideAssets: Record<
@@ -49,6 +51,7 @@ export const productSlideAssets: Record<
       "group-pairs-two-slices-banana-isolated copy 2 1.png"
     ),
     floaterRepeat: assetFile("floating-cinnamon-sticks-aromatic-spice-burst 1.png"),
+    floaterExtra: assetFile("yellow-cinnamon-quill.png"),
   },
   green: {
     pack: assetFile("Gemini_Generated_Image_44uc1o44uc1o44uc 1.png"),
@@ -61,6 +64,7 @@ export const productSlideAssets: Record<
       "halfopened-coconut-shell-showcasing-its-creamy-white-interior-small-bite-taken-out-it-its-delectable-treat-image-portrays-freshness-tropical-vibes copy 4.png"
     ),
     floaterRepeat: assetFile("dates.png"),
+    floaterExtra: assetFile("green-coconut-top-view.png"),
   },
   red: {
     pack: assetFile("Gemini_Generated_Image_kaq5k9kaq5k9kaq5 1.png"),

@@ -1,5 +1,28 @@
 import { assets } from "@/lib/assets"
 
+export type SocialPlatform = "tiktok" | "instagram" | "facebook"
+
+export const socialLinks = [
+  {
+    platform: "tiktok" as const,
+    label: "TikTok",
+    handle: "@taza_foods",
+    href: "https://www.tiktok.com/@taza_foods",
+  },
+  {
+    platform: "instagram" as const,
+    label: "Instagram",
+    handle: "@tazafoodsethiopia",
+    href: "https://www.instagram.com/tazafoodsethiopia/",
+  },
+  {
+    platform: "facebook" as const,
+    label: "Facebook",
+    handle: "ታዛ / Taza",
+    href: "https://www.facebook.com/tazafoodsethiopia",
+  },
+] as const
+
 export const siteConfig = {
   name: "Ye'taza",
   description:
@@ -11,8 +34,11 @@ export const siteConfig = {
     phone: "+251911606138",
     email: "tazafoodsethiopia@gmail.com",
     address: "Lemi Kura Subcity, Ayat Tafo Street",
-    instagram:
-      "https://www.instagram.com/tazafoodsethiopia?igsh=MWFyY2c2cnV0NHFydg==",
+    /** @deprecated Use `socialLinks` — kept for chat knowledge */
+    instagram: socialLinks.find((s) => s.platform === "instagram")!.href,
+    social: Object.fromEntries(
+      socialLinks.map((s) => [s.platform, s.href])
+    ) as Record<SocialPlatform, string>,
   },
 } as const
 

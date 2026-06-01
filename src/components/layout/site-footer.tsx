@@ -14,6 +14,7 @@ import {
 } from "@/components/motion/scroll-reveal"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { SocialLinks } from "@/components/ui/social-links"
 import { assets } from "@/lib/assets"
 import { siteConfig } from "@/lib/site"
 import {
@@ -111,6 +112,7 @@ export function SiteFooter() {
               <li>{siteConfig.contact.email}</li>
               <li>{siteConfig.contact.address}</li>
             </ul>
+            <SocialLinks className="mt-5" showLabels />
           </StaggerRevealItem>
 
           <StaggerRevealItem>

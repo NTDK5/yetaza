@@ -3,6 +3,7 @@ import {
   navLinks,
   products,
   siteConfig,
+  socialLinks,
 } from "@/lib/site"
 
 export type FaqCategory =
@@ -52,6 +53,7 @@ export const contactFacts = {
   phones: siteConfig.contact.phones,
   address: siteConfig.contact.address,
   instagram: siteConfig.contact.instagram,
+  social: socialLinks,
   contactAnchor: "#contact",
   mailto: `mailto:${siteConfig.contact.email}`,
 }
@@ -158,7 +160,7 @@ export const siteFactsBlock = [
   `Email: ${siteConfig.contact.email}`,
   `Phone: ${siteConfig.contact.phones.join(", ")}`,
   `Address: ${siteConfig.contact.address}`,
-  `Instagram: ${siteConfig.contact.instagram}`,
+  `Social: ${socialLinks.map((s) => `${s.label} ${s.handle} — ${s.href}`).join("; ")}`,
   `Navigation: ${navLinks.map((l) => `${l.label} (${l.href})`).join(", ")}`,
   `Blog topics (titles only): ${blogPosts.map((b) => b.title).join("; ")}`,
   `Products:\n${productFacts
