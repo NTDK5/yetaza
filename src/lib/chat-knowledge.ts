@@ -102,7 +102,7 @@ export const faqEntries: FaqEntry[] = [
     id: "product-list",
     category: "products",
     question: "What products do you sell?",
-    answer: `Ye'taza offers four blends: ${products.map((p) => p.title).join("; ")}. Each is premium Ethiopian oats and granola crafted for breakfast rituals.`,
+    answer: `Ye'taza offers ${products.length} blends: ${products.map((p) => p.title).join("; ")}. Each is premium Ethiopian oats and granola crafted for breakfast rituals.`,
     keywords: ["products", "flavors", "range", "catalog"],
   },
   ...products.map((p) => ({

@@ -8,6 +8,10 @@ export function assetFile(filename: string): string {
 
 export type ProductSlideArt = {
   pack: string
+  /** Optional loose-ingredient pile composited in front of / below the pack (e.g. brown oats spill) */
+  packSpill?: string
+  /** Optional second product box shown beside the main pack (e.g. brown horizontal torn box) */
+  packSecondary?: string
   floaterA: string
   floaterB: string
   floaterC: string
@@ -19,7 +23,7 @@ export type ProductSlideArt = {
 }
 
 export const productSlideAssets: Record<
-  "cream" | "yellow" | "green" | "red",
+  "cream" | "yellow" | "green" | "red" | "brown" | "cocoa",
   ProductSlideArt
 > = {
   cream: {
@@ -79,6 +83,39 @@ export const productSlideAssets: Record<
     floaterRepeat: assetFile(
       "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 8.png"
     ),
+  },
+  brown: {
+    pack: assetFile("brown-oats-combined.png"),
+    floaterA: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 9.png"
+    ),
+    floaterB: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 6.1 1.png"
+    ),
+    floaterC: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 8.png"
+    ),
+    floaterD: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 3.2 1.png"
+    ),
+    floaterRepeat: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 9.png"
+    ),
+  },
+  cocoa: {
+    pack: assetFile("flaxseed-ginger-pack.png"),
+    floaterA: assetFile("ginger-root-1.png"),
+    floaterB: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 9.png"
+    ),
+    floaterC: assetFile("ginger-root-2.png"),
+    floaterD: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 6.1 1.png"
+    ),
+    floaterRepeat: assetFile(
+      "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 8.png"
+    ),
+    floaterExtra: assetFile("ginger-root-1.png"),
   },
 }
 

@@ -82,6 +82,8 @@ const THEME_SHARP_SHADOW: Record<ProductSlideTheme, string> = {
   yellow: "drop-shadow-[0_6px_14px_rgba(0,0,0,0.22)]",
   green: "drop-shadow-[0_6px_14px_rgba(0,0,0,0.32)]",
   red: "drop-shadow-[0_6px_14px_rgba(0,0,0,0.34)]",
+  brown: "drop-shadow-[0_6px_14px_rgba(0,0,0,0.34)]",
+  cocoa: "drop-shadow-[0_6px_14px_rgba(0,0,0,0.38)]",
 }
 
 /** Subtle edge separation only — floor shadow lives on ProductPackPedestal below the pack. */
@@ -90,6 +92,8 @@ const THEME_PACK_LIFT: Record<ProductSlideTheme, string> = {
   yellow: "drop-shadow-[0_1px_0_rgba(0,0,0,0.05)]",
   green: "drop-shadow-[0_1px_0_rgba(0,0,0,0.08)]",
   red: "drop-shadow-[0_1px_0_rgba(0,0,0,0.08)]",
+  brown: "drop-shadow-[0_1px_0_rgba(0,0,0,0.08)]",
+  cocoa: "drop-shadow-[0_1px_0_rgba(0,0,0,0.1)]",
 }
 
 const THEME_PEDESTAL: Record<
@@ -116,6 +120,16 @@ const THEME_PEDESTAL: Record<
     mid: "rgba(0,0,0,0.3)",
     width: "78%",
   },
+  brown: {
+    core: "rgba(0,0,0,0.5)",
+    mid: "rgba(0,0,0,0.28)",
+    width: "78%",
+  },
+  cocoa: {
+    core: "rgba(0,0,0,0.55)",
+    mid: "rgba(0,0,0,0.3)",
+    width: "78%",
+  },
 }
 
 /** Studio spotlight over slide surface (reference .slide-bg::before). */
@@ -128,6 +142,10 @@ const THEME_SPOTLIGHT: Record<ProductSlideTheme, string> = {
     "bg-[radial-gradient(ellipse_70%_55%_at_32%_58%,oklch(48%_0.06_125/0.35),transparent_72%)]",
   red:
     "bg-[radial-gradient(ellipse_70%_55%_at_32%_58%,oklch(42%_0.08_45/0.4),transparent_72%)]",
+  brown:
+    "bg-[radial-gradient(ellipse_70%_55%_at_32%_58%,oklch(68%_0.1_55/0.4),transparent_72%)]",
+  cocoa:
+    "bg-[radial-gradient(ellipse_70%_55%_at_32%_58%,oklch(52%_0.07_55/0.38),transparent_72%)]",
 }
 
 /**
@@ -139,196 +157,71 @@ const SLIDE_FLOATER_THEMES = new Set<ProductSlideTheme>([
   "green",
   "yellow",
   "cream",
+  "brown",
+  "cocoa",
 ])
 
 const CLUSTER_FLOATERS: Record<ProductSlideTheme, ClusterFloaterDef[]> = {
   green: [
     {
-      source: "floaterB",
-      className:
-        "left-[5%] top-[14%] w-[11%] max-w-[68px] -rotate-[19deg] max-lg:left-[3%]",
-      width: 120,
-      height: 120,
-      sizes: "90px",
-      depth: "back",
-      blur: "lg",
-      delay: 0,
-      hideMobile: true,
-    },
-    {
-      source: "floaterA",
-      className:
-        "left-[68%] top-[18%] w-[8%] max-w-[48px] rotate-[31deg] max-lg:left-[62%] max-lg:top-[52%]",
-      width: 70,
-      height: 70,
-      sizes: "48px",
-      depth: "back",
-      blur: "md",
-      delay: 0.12,
-      mobileCopyBackdrop: true,
-    },
-    {
-      source: "floaterD",
-      className:
-        "left-[72%] top-[54%] w-[10%] max-w-[64px] -rotate-[12deg] max-lg:top-[58%] max-lg:left-[8%]",
-      width: 90,
-      height: 90,
-      sizes: "64px",
-      depth: "back",
-      blur: "xl",
-      delay: 0.28,
-    },
-    {
-      source: "decorativeLeaf",
-      className:
-        "left-[78%] top-[10%] w-[9%] max-w-[54px] rotate-[8deg] max-lg:hidden",
-      width: 75,
-      height: 75,
-      sizes: "54px",
-      depth: "back",
-      blur: "md",
-    },
-    {
-      source: "floaterRepeat",
-      className: "left-[3%] top-[44%] w-[7%] max-w-[40px] -rotate-[33deg]",
-      width: 65,
-      height: 65,
-      sizes: "40px",
-      depth: "back",
-      blur: "lg",
-      delay: 0.38,
-    },
-    {
-      source: "floaterA",
-      className:
-        "left-[64%] bottom-[30%] w-[7%] max-w-[42px] rotate-[24deg] max-lg:bottom-[38%] max-lg:left-[70%]",
-      width: 60,
-      height: 60,
-      sizes: "42px",
-      depth: "back",
-      blur: "md",
-      delay: 0.48,
-      mobileCopyBackdrop: true,
-    },
-    {
-      source: "floaterC",
-      className:
-        "left-[44%] top-[68%] w-[8%] max-w-[50px] -rotate-[18deg] max-lg:top-[72%] max-lg:left-[28%]",
-      width: 70,
-      height: 70,
-      sizes: "50px",
-      depth: "back",
-      blur: "lg",
-      delay: 0.52,
-    },
-    {
       source: "floaterExtra",
       className:
-        "left-[22%] top-[8%] w-[24%] max-w-[180px] -rotate-[22deg] max-lg:left-[16%] max-lg:w-[22%] max-lg:max-w-[150px]",
-      width: 200,
-      height: 200,
-      sizes: "180px",
+        "left-[8%] top-[14%] w-[16%] max-w-[120px] -rotate-[6deg] max-lg:left-[6%]",
+      width: 150,
+      height: 150,
+      sizes: "120px",
       depth: "front",
       delay: 0.18,
     },
     {
       source: "floaterB",
       className:
-        "left-[48%] top-[36%] w-[11%] max-w-[76px] rotate-[14deg] max-lg:left-[52%] max-lg:top-[32%]",
-      width: 100,
-      height: 100,
-      sizes: "76px",
-      depth: "mid",
-      delay: 0.58,
-    },
-    {
-      source: "floaterB",
-      className: "left-[9%] top-[28%] w-[9%] max-w-[62px] rotate-[23deg]",
-      width: 85,
-      height: 85,
-      sizes: "62px",
-      depth: "front",
-      delay: 0.22,
-    },
-    {
-      source: "floaterA",
-      className:
-        "left-[12%] bottom-[34%] w-[8%] max-w-[54px] rotate-[9deg] max-lg:bottom-[28%]",
-      width: 80,
-      height: 80,
-      sizes: "54px",
-      depth: "front",
-      delay: 0.36,
-    },
-    {
-      source: "floaterRepeat",
-      className:
-        "left-[40%] top-[24%] w-[7%] max-w-[46px] -rotate-[36deg] max-lg:left-[36%]",
-      width: 68,
-      height: 68,
-      sizes: "46px",
-      depth: "front",
-      delay: 0.62,
-    },
-    {
-      source: "floaterC",
-      className:
-        "left-[33%] bottom-[26%] w-[6%] max-w-[36px] rotate-[41deg] max-lg:left-[48%] max-lg:bottom-[22%]",
-      width: 55,
-      height: 55,
-      sizes: "36px",
-      depth: "front",
-      delay: 0.74,
-    },
-    {
-      source: "floaterExtra",
-      className:
-        "left-[58%] top-[12%] w-[14%] max-w-[96px] rotate-[16deg] max-lg:left-[48%] max-lg:top-[16%]",
+        "left-[26%] top-[10%] w-[13%] max-w-[92px] -rotate-[14deg] max-lg:left-[22%]",
       width: 110,
       height: 110,
-      sizes: "96px",
-      depth: "front",
-      delay: 0.65,
+      sizes: "92px",
+      depth: "mid",
+      delay: 0.32,
     },
     {
       source: "floaterD",
       className:
-        "right-[6%] top-[32%] w-[12%] max-w-[80px] rotate-[20deg] max-lg:right-[4%] max-lg:top-[36%]",
-      width: 95,
-      height: 95,
-      sizes: "80px",
+        "left-[5%] bottom-[26%] w-[12%] max-w-[84px] rotate-[12deg] max-lg:bottom-[30%]",
+      width: 100,
+      height: 100,
+      sizes: "84px",
       depth: "front",
-      delay: 0.42,
+      delay: 0.46,
+    },
+    {
+      source: "floaterA",
+      className: "left-[14%] top-[30%] w-[7%] max-w-[46px] rotate-[18deg]",
+      width: 60,
+      height: 60,
+      sizes: "46px",
+      depth: "back",
+      blur: "md",
+      delay: 0.24,
+    },
+    {
+      source: "floaterC",
+      className:
+        "left-[20%] top-[42%] w-[8%] max-w-[52px] -rotate-[10deg] max-lg:top-[46%]",
+      width: 70,
+      height: 70,
+      sizes: "52px",
+      depth: "front",
+      delay: 0.5,
     },
     {
       source: "floaterRepeat",
-      className:
-        "left-[54%] bottom-[22%] w-[7%] max-w-[44px] rotate-[7deg] max-lg:left-[58%]",
+      className: "left-[40%] top-[26%] w-[7%] max-w-[44px] -rotate-[28deg]",
       width: 65,
       height: 65,
       sizes: "44px",
-      depth: "front",
-      delay: 0.44,
-    },
-    {
-      source: "floaterC",
-      className: "left-[16%] bottom-[16%] w-[8%] max-w-[48px] -rotate-[11deg]",
-      width: 72,
-      height: 72,
-      sizes: "48px",
-      depth: "over",
-      delay: 0.88,
-    },
-    {
-      source: "floaterC",
-      className:
-        "left-[30%] top-[52%] w-[7%] max-w-[40px] -rotate-[21deg] blur-[10px] opacity-[0.5] max-lg:top-[56%]",
-      width: 60,
-      height: 60,
-      sizes: "40px",
       depth: "back",
-      blur: "md",
-      delay: 0.8,
+      blur: "lg",
+      delay: 0.4,
     },
   ],
   red: [
@@ -569,7 +462,12 @@ const CLUSTER_FLOATERS: Record<ProductSlideTheme, ClusterFloaterDef[]> = {
       delay: 0.5,
     },
   ],
-  cream: [
+  cream: [],
+  brown: [],
+  cocoa: [],
+}
+
+const CREAM_FLOATERS: ClusterFloaterDef[] = [
     {
       source: "floaterA",
       className:
@@ -735,13 +633,127 @@ const CLUSTER_FLOATERS: Record<ProductSlideTheme, ClusterFloaterDef[]> = {
       blur: "lg",
       delay: 0.36,
     },
-  ],
-}
+]
+
+/** Brown (Flavored Oats): subtle oat scatter, biased to the image (left) half so it
+ *  never competes with the oat spill at the pack base. Max 2 blurred back layers. */
+const BROWN_FLOATERS: ClusterFloaterDef[] = [
+  {
+    source: "floaterB",
+    className: "left-[7%] top-[16%] w-[9%] max-w-[58px] -rotate-[16deg]",
+    width: 80,
+    height: 80,
+    sizes: "58px",
+    depth: "back",
+    blur: "lg",
+    delay: 0.1,
+  },
+  {
+    source: "floaterD",
+    className: "left-[34%] top-[12%] w-[8%] max-w-[50px] rotate-[22deg]",
+    width: 70,
+    height: 70,
+    sizes: "50px",
+    depth: "back",
+    blur: "md",
+    delay: 0.3,
+  },
+  {
+    source: "floaterA",
+    className:
+      "left-[10%] top-[30%] w-[11%] max-w-[70px] -rotate-[12deg] max-lg:left-[8%]",
+    width: 95,
+    height: 95,
+    sizes: "70px",
+    depth: "front",
+    delay: 0.2,
+  },
+  {
+    source: "floaterC",
+    className: "left-[26%] top-[22%] w-[8%] max-w-[52px] rotate-[18deg]",
+    width: 72,
+    height: 72,
+    sizes: "52px",
+    depth: "front",
+    delay: 0.42,
+  },
+  {
+    source: "floaterRepeat",
+    className:
+      "left-[40%] top-[40%] w-[7%] max-w-[44px] -rotate-[24deg] max-lg:left-[36%]",
+    width: 65,
+    height: 65,
+    sizes: "44px",
+    depth: "mid",
+    delay: 0.54,
+  },
+  {
+    source: "floaterA",
+    className:
+      "left-[5%] bottom-[34%] w-[8%] max-w-[50px] rotate-[9deg] max-lg:bottom-[30%]",
+    width: 70,
+    height: 70,
+    sizes: "50px",
+    depth: "over",
+    delay: 0.7,
+  },
+]
+
+/** Cocoa (Flaxseed & Ginger): all ginger roots on the image (left) half as sharp
+ *  foreground; only a couple of soft oat scatter back layers, also left-biased. */
+const COCOA_FLOATERS: ClusterFloaterDef[] = [
+  {
+    source: "floaterA",
+    className:
+      "left-[6%] top-[28%] w-[12%] max-w-[78px] -rotate-[10deg] max-lg:left-[6%]",
+    width: 100,
+    height: 100,
+    sizes: "78px",
+    depth: "front",
+    delay: 0.18,
+  },
+  {
+    source: "floaterC",
+    className: "left-[30%] top-[16%] w-[10%] max-w-[64px] rotate-[16deg]",
+    width: 88,
+    height: 88,
+    sizes: "64px",
+    depth: "front",
+    delay: 0.34,
+  },
+  {
+    source: "floaterB",
+    className: "left-[10%] top-[14%] w-[9%] max-w-[58px] rotate-[12deg]",
+    width: 80,
+    height: 80,
+    sizes: "58px",
+    depth: "back",
+    blur: "md",
+    delay: 0.26,
+  },
+  {
+    source: "floaterD",
+    className:
+      "left-[34%] bottom-[34%] w-[8%] max-w-[50px] -rotate-[20deg] max-lg:left-[30%]",
+    width: 70,
+    height: 70,
+    sizes: "50px",
+    depth: "back",
+    blur: "lg",
+    delay: 0.44,
+  },
+]
+
+CLUSTER_FLOATERS.cream = CREAM_FLOATERS
+CLUSTER_FLOATERS.brown = BROWN_FLOATERS
+CLUSTER_FLOATERS.cocoa = COCOA_FLOATERS
 
 const TEXT_BACKDROP_LAYERS: Record<ProductSlideTheme, TextBackdropDef[]> = {
   cream: [],
   yellow: [],
   green: [],
+  brown: [],
+  cocoa: [],
   red: [
     {
       source: "floaterRepeat",
@@ -962,6 +974,10 @@ const THEME_SURFACE: Record<ProductSlideTheme, string> = {
   green:
     "bg-[linear-gradient(123deg,#425414_0%,#2d3810_100%)]",
   red: "bg-[linear-gradient(123deg,#9c3828_0%,#4a150c_100%)]",
+  brown:
+    "bg-[linear-gradient(123deg,#c47a45_0%,#9a4f28_45%,#7e3d1d_100%)]",
+  cocoa:
+    "bg-[linear-gradient(123deg,#6b4427_0%,#4a2c17_45%,#33200f_100%)]",
 }
 
 const THEME_EYEBROW: Record<ProductSlideTheme, string> = {
@@ -969,6 +985,8 @@ const THEME_EYEBROW: Record<ProductSlideTheme, string> = {
   yellow: "text-soil/70",
   green: "text-cream/75",
   red: "text-cream/75",
+  brown: "text-cream/75",
+  cocoa: "text-cream/75",
 }
 
 const THEME_TITLE: Record<ProductSlideTheme, string> = {
@@ -976,6 +994,8 @@ const THEME_TITLE: Record<ProductSlideTheme, string> = {
   yellow: "text-soil",
   green: "text-mustard",
   red: "text-mustard",
+  brown: "text-mustard",
+  cocoa: "text-mustard",
 }
 
 const THEME_ACCENT: Record<ProductSlideTheme, string> = {
@@ -983,6 +1003,8 @@ const THEME_ACCENT: Record<ProductSlideTheme, string> = {
   yellow: "text-soil/80",
   green: "text-cream/85",
   red: "text-cream/85",
+  brown: "text-cream/85",
+  cocoa: "text-cream/85",
 }
 
 const THEME_BODY: Record<ProductSlideTheme, string> = {
@@ -990,6 +1012,8 @@ const THEME_BODY: Record<ProductSlideTheme, string> = {
   yellow: "text-soil/90",
   green: "text-white",
   red: "text-cream/95",
+  brown: "text-cream/95",
+  cocoa: "text-cream/95",
 }
 
 function Floater({
@@ -1179,17 +1203,68 @@ function ProductSlideVisual({
           />
         ) : null}
         <ProductPackPedestal theme={theme} />
-        <div className="relative h-full w-full max-w-[min(98%,640px)] max-md:h-[94%] sm:max-w-[88%] lg:max-w-[min(94%,720px)]">
+        {art.packSecondary ? (
+          <div className="relative flex h-full w-full items-end justify-center">
+            <RemoteAssetImage
+              src={art.pack}
+              alt={packAlt}
+              width={861}
+              height={627}
+              className={cn(
+                "relative z-[2] h-[92%] w-auto object-contain object-bottom",
+                THEME_PACK_LIFT[theme]
+              )}
+              sizes="(max-width: 768px) 60vw, 520px"
+              priority={packPriority}
+            />
+            <RemoteAssetImage
+              src={art.packSecondary}
+              alt=""
+              width={538}
+              height={504}
+              className={cn(
+                "relative z-[3] -ml-[22%] h-[62%] w-auto self-end object-contain object-bottom",
+                THEME_PACK_LIFT[theme]
+              )}
+              sizes="(max-width: 768px) 46vw, 360px"
+            />
+          </div>
+        ) : (
+          <div className="relative h-full w-full max-w-[min(98%,640px)] max-md:h-[94%] sm:max-w-[88%] lg:max-w-[min(94%,720px)]">
+            <RemoteAssetImage
+              src={art.pack}
+              alt={packAlt}
+              fill
+              className={cn("object-contain object-bottom", THEME_PACK_LIFT[theme])}
+              sizes="(max-width: 768px) 92vw, 680px"
+              priority={packPriority}
+            />
+          </div>
+        )}
+      </div>
+      {art.packSpill ? (
+        <div
+          className="pointer-events-none absolute bottom-[3%] left-1/2 z-[10] w-[min(92%,520px)] -translate-x-1/2 max-md:bottom-[4%] sm:bottom-[5%]"
+          aria-hidden
+        >
+          <div
+            className="absolute inset-x-[6%] bottom-[8%] h-[36%] blur-[12px]"
+            style={{
+              background:
+                "radial-gradient(ellipse 100% 100% at 50% 80%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.22) 45%, transparent 72%)",
+              transform: "scaleY(0.5)",
+            }}
+          />
           <RemoteAssetImage
-            src={art.pack}
-            alt={packAlt}
-            fill
-            className={cn("object-contain object-bottom", THEME_PACK_LIFT[theme])}
-            sizes="(max-width: 768px) 92vw, 680px"
-            priority={packPriority}
+            src={art.packSpill}
+            alt=""
+            width={520}
+            height={340}
+            className="relative h-auto w-full object-contain drop-shadow-[0_10px_22px_rgba(0,0,0,0.32)]"
+            sizes="(max-width: 768px) 88vw, 520px"
           />
         </div>
-      </div>
+      ) : null}
       {frontAndOver.map((def, index) => (
         <ClusterFloater
           key={`cluster-fg-${def.source}-${def.depth}-${index}`}

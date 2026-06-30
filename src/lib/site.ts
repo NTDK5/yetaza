@@ -50,8 +50,14 @@ export const navLinks = [
   { href: "#contact", label: "Contact" },
 ] as const
 
-/** Matches Figma slide frames: cream (oats), yellow, green (`97:87`), red. */
-export type ProductSlideTheme = "cream" | "yellow" | "green" | "red"
+/** Matches Figma slide frames: cream (oats), yellow, green (`97:87`), red. brown/cocoa = added oats lines. */
+export type ProductSlideTheme =
+  | "cream"
+  | "yellow"
+  | "green"
+  | "red"
+  | "brown"
+  | "cocoa"
 
 export const products = [
   {
@@ -95,6 +101,28 @@ export const products = [
     accent: "Tropical calm, grounded crunch",
     description:
       " A delightful blend of wholesome oats and sweet honey, enhanced with aromatic spices and a subtle hint of vanilla. This granola offers a perfect balance of natural sweetness and rich flavour, making it a delicious and satisfying choice for any time of day.",
+    ctaLabel: "Order now",
+    ctaHref: "#contact" as const,
+  },
+  {
+    id: "flavored-oats",
+    theme: "brown" as const,
+    eyebrow: "OUR PRODUCTS",
+    title: "Flavored Oats",
+    accent: "Naturally flavored, everyday comfort",
+    description:
+      "Our Flavored Oats take wholesome rolled oats and infuse them with a gentle, natural flavor for a breakfast that feels like a treat. 100% natural and quick to prepare, they bring warmth and ease to busy mornings without compromising on nourishment.",
+    ctaLabel: "Order now",
+    ctaHref: "#contact" as const,
+  },
+  {
+    id: "flaxseed-ginger",
+    theme: "cocoa" as const,
+    eyebrow: "OUR PRODUCTS",
+    title: "Flaxseed & Ginger Granola",
+    accent: "Warming ginger, nourishing flaxseed",
+    description:
+      "This granola pairs toasted oats with nutty flaxseed and the warm, gentle heat of ginger for a blend that goes beyond breakfast. Crafted to energize and comfort, every cluster delivers a satisfying crunch with a wholesome, spiced finish.",
     ctaLabel: "Order now",
     ctaHref: "#contact" as const,
   },

@@ -55,12 +55,12 @@ export const CHAT_FEW_SHOT_EXAMPLES: FewShotMessage[] = [
   },
   {
     role: "user",
-    content: "Compare all four products briefly.",
+    content: "Compare your products briefly.",
   },
   {
     role: "assistant",
     content:
-      "- **Pure Ethiopian Oats** — single-origin highland oats; clean, nutty foundation.\n- **Banana and Cinnamon** — ripe banana and gentle spice for warm mornings.\n- **Date and Honey** — Ethiopian dates and honey; floral, mellow sweetness.\n- **Coconut and Raisin** — toasted coconut and raisins; light, sun-warmed crunch.\n\nAll order through [Contact us](#contact) — no online checkout.",
+      "- **Quick Cooking Oats** — stone-ground, naturally wholesome.\n- **Banana & Cinnamon Granola** — warm mornings, gentle spice.\n- **Coconut & Raisins Granola** — toasted coconut and plump raisins.\n- **Oats & Honey Granola** — wholesome oats and golden honey.\n- **Flavored Oats** — naturally flavored rolled oats for everyday comfort.\n- **Flaxseed & Ginger Granola** — nutty flaxseed with warming ginger.\n\nAll order through [Contact us](#contact) — no online checkout.",
   },
   {
     role: "user",
