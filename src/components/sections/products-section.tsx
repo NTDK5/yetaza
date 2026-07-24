@@ -96,6 +96,44 @@ const THEME_PACK_LIFT: Record<ProductSlideTheme, string> = {
   cocoa: "drop-shadow-[0_1px_0_rgba(0,0,0,0.1)]",
 }
 
+/** New product PNGs include generous transparent margins — tuned to match brown slide proportions. */
+const THEME_PACK_CONTAINER: Record<ProductSlideTheme, string> = {
+  cream:
+    "max-w-[min(96%,660px)] max-md:h-[94%] sm:max-w-[86%] lg:max-w-[min(92%,700px)]",
+  yellow:
+    "max-w-[min(96%,660px)] max-md:h-[94%] sm:max-w-[86%] lg:max-w-[min(92%,700px)]",
+  green:
+    "max-w-[min(96%,660px)] max-md:h-[94%] sm:max-w-[86%] lg:max-w-[min(92%,700px)]",
+  red:
+    "max-w-[min(96%,660px)] max-md:h-[94%] sm:max-w-[86%] lg:max-w-[min(92%,700px)]",
+  brown:
+    "max-w-[min(98%,640px)] max-md:h-[94%] sm:max-w-[88%] lg:max-w-[min(94%,720px)]",
+  cocoa:
+    "max-w-[min(98%,640px)] max-md:h-[94%] sm:max-w-[88%] lg:max-w-[min(94%,720px)]",
+}
+
+const THEME_PACK_IMAGE: Record<ProductSlideTheme, string> = {
+  cream:
+    "object-contain object-bottom scale-[1.22] origin-[center_100%] translate-x-[8%]",
+  yellow:
+    "object-contain object-bottom scale-[1.60] origin-[center_100%] translate-y-[10%]",
+  green:
+    "object-contain object-bottom scale-[1.60] origin-[center_100%] translate-y-[10%]",
+  red:
+    "object-contain object-bottom scale-[1.54] origin-[center_100%] translate-y-[10%]",
+  brown: "object-contain object-bottom",
+  cocoa: "object-contain object-bottom",
+}
+
+const THEME_PACK_SLOT: Record<ProductSlideTheme, string> = {
+  cream: "bottom-[6%] max-md:bottom-[5%] sm:bottom-[8%]",
+  yellow: "bottom-[1%] max-md:bottom-[2%] sm:bottom-[3%]",
+  green: "bottom-[1%] max-md:bottom-[2%] sm:bottom-[3%]",
+  red: "bottom-[1%] max-md:bottom-[2%] sm:bottom-[3%]",
+  brown: "bottom-[6%] max-md:bottom-[5%] sm:bottom-[8%]",
+  cocoa: "bottom-[6%] max-md:bottom-[5%] sm:bottom-[8%]",
+}
+
 const THEME_PEDESTAL: Record<
   ProductSlideTheme,
   { core: string; mid: string; width: string }
@@ -164,34 +202,14 @@ const SLIDE_FLOATER_THEMES = new Set<ProductSlideTheme>([
 const CLUSTER_FLOATERS: Record<ProductSlideTheme, ClusterFloaterDef[]> = {
   green: [
     {
-      source: "floaterExtra",
-      className:
-        "left-[8%] top-[14%] w-[16%] max-w-[120px] -rotate-[6deg] max-lg:left-[6%]",
-      width: 150,
-      height: 150,
-      sizes: "120px",
-      depth: "front",
-      delay: 0.18,
-    },
-    {
       source: "floaterB",
       className:
-        "left-[26%] top-[10%] w-[13%] max-w-[92px] -rotate-[14deg] max-lg:left-[22%]",
-      width: 110,
-      height: 110,
-      sizes: "92px",
-      depth: "mid",
-      delay: 0.32,
-    },
-    {
-      source: "floaterD",
-      className:
-        "left-[5%] bottom-[26%] w-[12%] max-w-[84px] rotate-[12deg] max-lg:bottom-[30%]",
-      width: 100,
-      height: 100,
-      sizes: "84px",
+        "left-[6%] top-[8%] w-[38%] max-w-[315px] -rotate-[6deg] max-lg:left-[4%] max-lg:w-[34%] max-lg:max-w-[273px]",
+      width: 357,
+      height: 357,
+      sizes: "315px",
       depth: "front",
-      delay: 0.46,
+      delay: 0.18,
     },
     {
       source: "floaterA",
@@ -1189,7 +1207,12 @@ function ProductSlideVisual({
           theme={theme}
         />
       ))}
-      <div className="absolute inset-x-0 top-0 bottom-[6%] z-[8] flex items-end justify-center px-[4%] max-md:bottom-[5%] sm:bottom-[8%]">
+      <div
+        className={cn(
+          "absolute inset-x-0 top-0 z-[8] flex items-end justify-center px-[4%]",
+          THEME_PACK_SLOT[theme]
+        )}
+      >
         {theme === "red" ? (
           <div
             className="pointer-events-none absolute bottom-[-2%] left-[4%] z-[5] h-[6%] w-[22%] translate-y-[8%] max-md:left-[6%] max-md:w-[18%]"
@@ -1212,7 +1235,8 @@ function ProductSlideVisual({
               height={627}
               className={cn(
                 "relative z-[2] h-[92%] w-auto object-contain object-bottom",
-                THEME_PACK_LIFT[theme]
+                THEME_PACK_LIFT[theme],
+                THEME_PACK_IMAGE[theme]
               )}
               sizes="(max-width: 768px) 60vw, 520px"
               priority={packPriority}
@@ -1224,18 +1248,24 @@ function ProductSlideVisual({
               height={504}
               className={cn(
                 "relative z-[3] -ml-[22%] h-[62%] w-auto self-end object-contain object-bottom",
-                THEME_PACK_LIFT[theme]
+                THEME_PACK_LIFT[theme],
+                THEME_PACK_IMAGE[theme]
               )}
               sizes="(max-width: 768px) 46vw, 360px"
             />
           </div>
         ) : (
-          <div className="relative h-full w-full max-w-[min(98%,640px)] max-md:h-[94%] sm:max-w-[88%] lg:max-w-[min(94%,720px)]">
+          <div
+            className={cn(
+              "relative mx-auto h-full w-full",
+              THEME_PACK_CONTAINER[theme]
+            )}
+          >
             <RemoteAssetImage
               src={art.pack}
               alt={packAlt}
               fill
-              className={cn("object-contain object-bottom", THEME_PACK_LIFT[theme])}
+              className={cn(THEME_PACK_LIFT[theme], THEME_PACK_IMAGE[theme])}
               sizes="(max-width: 768px) 92vw, 680px"
               priority={packPriority}
             />
@@ -1414,6 +1444,8 @@ function ProductSlide({
               <SiteCtaLink
                 kind="order"
                 surface="cream"
+                href={product.ctaHref}
+                label={product.ctaLabel}
                 className={cn(
                   "w-full max-w-xs uppercase tracking-[0.12em] shadow-[0_12px_32px_rgba(0,0,0,0.25)] sm:max-w-none",
                   (t === "yellow" || t === "cream") &&

@@ -24,8 +24,9 @@ export type FaqEntry = {
 
 export const orderingPolicy = [
   "Ye'taza does not offer online checkout on this website.",
-  "Every \"Order now\" button links to the contact section (#contact).",
-  "To place an order, use the contact form with: first name, last name, email, phone, subject, and message.",
+  "Order now on Quick Cooking Oats, Banana & Cinnamon Granola, Coconut & Raisins Granola, and Oats & Honey Granola opens the Zemengebeya store in a new tab.",
+  "Order now on Flavored Oats and Flaxseed & Ginger Granola links to the contact section (#contact) until those products are listed online.",
+  "To place an order for unlisted products, use the contact form with: first name, last name, email, phone, subject, and message.",
   "Contact subjects: General inquiry, Wholesale & distribution, Press & media, Something else.",
   "For wholesale or bulk orders, choose subject \"Wholesale & distribution\" and include product names, quantities, and delivery region.",
   "The team responds as soon as possible; exact response times are not published on the site.",
@@ -64,7 +65,7 @@ export const faqEntries: FaqEntry[] = [
     category: "ordering",
     question: "How do I order Ye'taza products?",
     answer:
-      "There is no cart checkout on yetaza.com. Tap Order now on any product slide or open the Contact section. Send your name, email, phone, products, and quantities. The team will follow up as soon as possible.",
+      "Quick Cooking Oats, Banana & Cinnamon Granola, Coconut & Raisins Granola, and Oats & Honey Granola open the Zemengebeya store when you tap Order now. Flavored Oats and Flaxseed & Ginger Granola still route to Contact until they are listed online. There is no cart checkout on yetaza.com itself.",
     keywords: ["order", "buy", "purchase", "checkout"],
   },
   {

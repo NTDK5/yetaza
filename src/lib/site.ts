@@ -69,7 +69,8 @@ export const products = [
     description:
       "Quick Cooking Oats are designed for those who need a fast, nutritious breakfast option. These oats cook up effortlessly to a creamy texture, making them versatile for a range of recipes from classic oatmeal to innovative breakfast bowls. Convenient and wholesome, they are perfect for busy mornings.",
     ctaLabel: "Order now",
-    ctaHref: "#contact" as const,
+    ctaHref:
+      "https://zemengebeya.et/magno/render/0000000001D4DBARm4BN/zemengebeya/productDetail.html?offeringID=0GbP000001UHycXZL7fE&storeId=ckLY000001UHujg08OK8&linkName=CustomersFavoritesFormStore#/",
   },
   {
     id: "banana-cinnamon",
@@ -80,7 +81,8 @@ export const products = [
     description:
       "This granola combines the rich, comforting taste of ripe bananas with a warm, fragrant touch of cinnamon. It’s crafted to deliver a cozy and indulgent experience, with each bite offering a perfect fusion of fruity and spiced goodness.",
     ctaLabel: "Order now",
-    ctaHref: "#contact" as const,
+    ctaHref:
+      "https://zemengebeya.et/magno/render/0000000001D4DBARm4BN/zemengebeya/productDetail.html?offeringID=0GbP000001UI0fihqAvw&storeId=ckLY000001UHujg08OK8#/",
   },
   {
     id: "date-honey",
@@ -91,7 +93,8 @@ export const products = [
     description:
     "Enjoy a tropical escape with Coconut & Raisins Granola, featuring the chewy texture of plump raisins paired with the rich, nutty flavour of toasted coconut. This granola is a deliciously sweet and crunchy treat that brings a taste of paradise to your breakfast.",
     ctaLabel: "Order now",
-    ctaHref: "#contact" as const,
+    ctaHref:
+      "https://zemengebeya.et/magno/render/0000000001D4DBARm4BN/zemengebeya/productDetail.html?offeringID=0GbP000001UHz7LEadbE&storeId=ckLY000001UHujg08OK8&linkName=CustomersFavoritesFormStore#/",
   },
   {
     id: "coconut-raisin",
@@ -102,7 +105,8 @@ export const products = [
     description:
       " A delightful blend of wholesome oats and sweet honey, enhanced with aromatic spices and a subtle hint of vanilla. This granola offers a perfect balance of natural sweetness and rich flavour, making it a delicious and satisfying choice for any time of day.",
     ctaLabel: "Order now",
-    ctaHref: "#contact" as const,
+    ctaHref:
+      "https://zemengebeya.et/magno/render/0000000001D4DBARm4BN/zemengebeya/productDetail.html?offeringID=0GbP000001UI4ECDZtlA&storeId=ckLY000001UHujg08OK8&linkName=CustomersFavoritesFormStore#/",
   },
   {
     id: "flavored-oats",
@@ -111,7 +115,7 @@ export const products = [
     title: "Flavored Oats",
     accent: "Naturally flavored, everyday comfort",
     description:
-      "Our Flavored Oats take wholesome rolled oats and infuse them with a gentle, natural flavor for a breakfast that feels like a treat. 100% natural and quick to prepare, they bring warmth and ease to busy mornings without compromising on nourishment.",
+      "Flavored Oats are designed for those who want a warm, comforting twist on a classic nutritious breakfast. These oats cook up effortlessly to a creamy texture, infusing your morning with the fragrant, sweet aroma of real cinnamon. Delightful and wholesome, they are perfect for bringing a cozy touch to busy mornings.",
     ctaLabel: "Order now",
     ctaHref: "#contact" as const,
   },
@@ -122,7 +126,7 @@ export const products = [
     title: "Flaxseed & Ginger Granola",
     accent: "Warming ginger, nourishing flaxseed",
     description:
-      "This granola pairs toasted oats with nutty flaxseed and the warm, gentle heat of ginger for a blend that goes beyond breakfast. Crafted to energize and comfort, every cluster delivers a satisfying crunch with a wholesome, spiced finish.",
+      "This granola offers a vibrant and invigorating blend, pairing the earthy, nutty crunch of flax seeds with the sharp, warming zing of real ginger. It’s crafted to deliver a refreshing and wholesome experience, with each bite providing a perfectly balanced kick of natural spice and rustic texture.",
     ctaLabel: "Order now",
     ctaHref: "#contact" as const,
   },

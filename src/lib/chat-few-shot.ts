@@ -60,7 +60,7 @@ export const CHAT_FEW_SHOT_EXAMPLES: FewShotMessage[] = [
   {
     role: "assistant",
     content:
-      "- **Quick Cooking Oats** — stone-ground, naturally wholesome.\n- **Banana & Cinnamon Granola** — warm mornings, gentle spice.\n- **Coconut & Raisins Granola** — toasted coconut and plump raisins.\n- **Oats & Honey Granola** — wholesome oats and golden honey.\n- **Flavored Oats** — naturally flavored rolled oats for everyday comfort.\n- **Flaxseed & Ginger Granola** — nutty flaxseed with warming ginger.\n\nAll order through [Contact us](#contact) — no online checkout.",
+      "- **Quick Cooking Oats** — stone-ground, naturally wholesome.\n- **Banana & Cinnamon Granola** — warm mornings, gentle spice.\n- **Coconut & Raisins Granola** — toasted coconut and plump raisins.\n- **Oats & Honey Granola** — wholesome oats and golden honey.\n- **Flavored Oats** — naturally flavored rolled oats for everyday comfort.\n- **Flaxseed & Ginger Granola** — nutty flaxseed with warming ginger.\n\nThe first four are available on Zemengebeya via each product's **Order now** button. Flavored Oats and Flaxseed & Ginger Granola order through [Contact us](#contact) for now.",
   },
   {
     role: "user",

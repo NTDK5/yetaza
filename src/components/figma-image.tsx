@@ -6,10 +6,11 @@ const FIGMA_MCP = "figma.com/api/mcp/asset"
 export function RemoteAssetImage(props: ImageProps) {
   const src = typeof props.src === "string" ? props.src : ""
   const isFigmaMcp = src.includes(FIGMA_MCP)
+  const isLocalAsset = src.startsWith("/assets/")
   return (
     <NextImage
       {...props}
-      unoptimized={props.unoptimized ?? isFigmaMcp}
+      unoptimized={props.unoptimized ?? (isFigmaMcp || isLocalAsset)}
     />
   )
 }

@@ -27,7 +27,7 @@ export const productSlideAssets: Record<
   ProductSlideArt
 > = {
   cream: {
-    pack: assetFile("Frame 6.png"),
+    pack: assetFile("quick-cooking-oats.png"),
     floaterA: assetFile(
       "dry-multigrain-cereals-are-poured-into-pile-isolated-white-background copy 9.png"
     ),
@@ -45,7 +45,7 @@ export const productSlideAssets: Record<
     ),
   },
   yellow: {
-    pack: assetFile("Gemini_Generated_Image_u535lpu535lpu535 1.png"),
+    pack: assetFile("banana-cinnamon-granola.png"),
     floaterA: assetFile("floating-cinnamon-sticks-aromatic-spice-burst 1.png"),
     floaterB: assetFile("floating-cinnamon-sticks-aromatic-spice-burst 1.png"),
     floaterC: assetFile(
@@ -58,20 +58,15 @@ export const productSlideAssets: Record<
     floaterExtra: assetFile("yellow-cinnamon-quill.png"),
   },
   green: {
-    pack: assetFile("Gemini_Generated_Image_44uc1o44uc1o44uc 1.png"),
+    pack: assetFile("coconut-raisins-granola.png"),
     floaterA: assetFile("date.png"),
-    floaterB: assetFile(
-      "halfopened-coconut-shell-showcasing-its-creamy-white-interior-small-bite-taken-out-it-its-delectable-treat-image-portrays-freshness-tropical-vibes copy 2 1.png"
-    ),
+    floaterB: assetFile("coconut.png"),
     floaterC: assetFile("dates1.png"),
-    floaterD: assetFile(
-      "halfopened-coconut-shell-showcasing-its-creamy-white-interior-small-bite-taken-out-it-its-delectable-treat-image-portrays-freshness-tropical-vibes copy 4.png"
-    ),
+    floaterD: assetFile("dates.png"),
     floaterRepeat: assetFile("dates.png"),
-    floaterExtra: assetFile("green-coconut-top-view.png"),
   },
   red: {
-    pack: assetFile("Gemini_Generated_Image_kaq5k9kaq5k9kaq5 1.png"),
+    pack: assetFile("oats-honey-granola.png"),
     floaterA: assetFile("golden-honey-dripping-from-wooden-dipper 1.png"),
     floaterB: assetFile("golden-liquid-splash-burst-amber-hues 1.png"),
     floaterC: assetFile(
