@@ -1,6 +1,6 @@
 import { assets } from "@/lib/assets"
 
-export type SocialPlatform = "tiktok" | "instagram" | "facebook"
+export type SocialPlatform = "tiktok" | "instagram" | "facebook" | "telegram"
 
 export const socialLinks = [
   {
@@ -21,6 +21,12 @@ export const socialLinks = [
     handle: "ታዛ / Taza",
     href: "https://www.facebook.com/tazafoodsethiopia",
   },
+  {
+    platform: "telegram" as const,
+    label: "Telegram",
+    handle: "@taza_foods",
+    href: "https://t.me/taza_foods",
+  },
 ] as const
 
 export const siteConfig = {
@@ -32,7 +38,7 @@ export const siteConfig = {
     companyName: "Taza Foods Plc",
     phones: ["+251911606138", "+251956911111"] as const,
     phone: "+251911606138",
-    email: "tazafoodsethiopia@gmail.com",
+    email: "info@tazafoodsethiopia.com",
     address: "Lemi Kura Subcity, Ayat Tafo Street",
     /** @deprecated Use `socialLinks` — kept for chat knowledge */
     instagram: socialLinks.find((s) => s.platform === "instagram")!.href,
@@ -132,35 +138,107 @@ export const products = [
   },
 ] as const
 
-export const blogPosts = [
+export type BlogIngredient =
+  | string
+  | {
+      label: string
+      items: readonly string[]
+    }
+
+export type BlogPost = {
+  id: string
+  title: string
+  category: string
+  excerpt: string
+  image: string
+  intro: string
+  ingredients: readonly BlogIngredient[]
+  method: readonly string[]
+  prepTime: string
+  serves: string
+  closing: string
+}
+
+export const blogPosts: readonly BlogPost[] = [
   {
-    title: "Slow mornings with steel-cut oats",
-    category: "Cooking",
+    id: "crunchy-banana-snack",
+    title: "Crunchy Banana Snack with Granola & Sweet Toppings",
+    category: "Recipes",
     excerpt:
-      "A gentle approach to texture, timing, and toppings that honors the grain.",
-    author: "Meron T.",
-    date: "12 Feb 2026",
+      "Simple, satisfying, and packed with flavour, this crunchy banana snack is the perfect treat for any time of day.",
     image: assets.blog1,
-    href: "#blog",
+    intro:
+      "Simple, satisfying, and packed with flavour, this crunchy banana snack is the perfect treat for any time of day. Ripe bananas are topped with our signature oats & honey granola for a delicious crunch, then finished with your choice of honey, chocolate syrup, or peanut butter. Quick to prepare and naturally wholesome, it's a snack everyone will love.",
+    ingredients: [
+      "Ripe bananas",
+      "Oats & honey granola",
+      {
+        label: "Your choice of spread:",
+        items: ["Honey", "Chocolate syrup", "Peanut butter"],
+      },
+    ],
+    method: [
+      "Peel the bananas and place them on a serving plate.",
+      "Drizzle generously with your preferred topping—honey, chocolate syrup, or peanut butter.",
+      "Sprinkle the oats & honey granola over the top, ensuring each banana is evenly coated with a crunchy layer.",
+      "Serve immediately and enjoy while the granola is crisp.",
+    ],
+    prepTime: "5 minutes",
+    serves: "1–2",
+    closing:
+      "A quick and delicious snack that combines creamy banana, crunchy granola, and your favourite sweet topping for the perfect balance of texture and flavour.",
   },
   {
-    title: "Building a breakfast ritual that sticks",
-    category: "Breakfast",
+    id: "granola-parfait",
+    title: "Granola Parfait with Seasonal Fruits, Yoghurt & Honey",
+    category: "Recipes",
     excerpt:
-      "How small sensory cues — warmth, aroma, sound — turn habit into ceremony.",
-    author: "Elias K.",
-    date: "3 Feb 2026",
+      "Enjoy a beautifully layered parfait that combines creamy yoghurt, crunchy banana & cinnamon granola, and a colourful mix of seasonal fruits.",
     image: assets.blog2,
-    href: "#blog",
+    intro:
+      "Enjoy a beautifully layered parfait that combines creamy yoghurt, crunchy banana & cinnamon granola, and a colourful mix of seasonal fruits. Finished with a drizzle of honey for natural sweetness, this parfait is a refreshing breakfast, wholesome snack, or elegant dessert that's as delicious as it looks.",
+    ingredients: [
+      "Seasonal fruits",
+      "Yoghurt",
+      "Banana & cinnamon granola",
+      "Honey",
+    ],
+    method: [
+      "Spoon a layer of yoghurt into the bottom of a serving glass.",
+      "Add a layer of seasonal fruits, followed by a generous sprinkle of banana & cinnamon granola.",
+      "Repeat the layers until the glass is full.",
+      "Finish with fresh seasonal fruits on top and drizzle with honey for extra sweetness.",
+      "Serve immediately to enjoy the perfect combination of creamy, crunchy, and fruity flavours.",
+    ],
+    prepTime: "10 minutes",
+    serves: "1",
+    closing:
+      "A simple yet elegant parfait made with fresh, wholesome ingredients—perfect for breakfast, brunch, or a naturally sweet treat any time of day.",
   },
   {
-    title: "From soil to bowl: traceability at Ye'taza",
-    category: "Story",
+    id: "greek-yoghurt-granola-bowl",
+    title: "Greek Yoghurt Granola Bowl with Fresh Strawberries & Banana",
+    category: "Recipes",
     excerpt:
-      "Partnerships with growers, careful milling, and the patience of slow roasting.",
-    author: "Sara A.",
-    date: "21 Jan 2026",
+      "Start your day with a bowl that's as nourishing as it is delicious. Creamy Greek yoghurt is topped with our coconut & raisin granola.",
     image: assets.blog3,
-    href: "#blog",
+    intro:
+      "Start your day with a bowl that's as nourishing as it is delicious. Creamy Greek yoghurt is topped with our coconut & raisin granola, adding the perfect golden crunch, while sweet fresh strawberries and ripe banana bring natural flavour and vibrant colour. Whether you're looking for a wholesome breakfast, a refreshing snack, or a light dessert, this simple recipe is packed with protein, fibre, and fresh fruit goodness.",
+    ingredients: [
+      "Greek yoghurt",
+      "Coconut & raisin granola",
+      "Fresh strawberries",
+      "Banana",
+    ],
+    method: [
+      "Spoon the Greek yoghurt into a serving bowl.",
+      "Sprinkle the coconut & raisin granola over one side of the yoghurt.",
+      "Slice the banana and arrange it alongside the granola.",
+      "Add the fresh strawberries and serve immediately for the perfect balance of creamy, crunchy, and fruity flavours.",
+    ],
+    prepTime: "5 minutes",
+    serves: "1",
+    closing:
+      "A beautifully simple bowl made with quality ingredients—perfect for busy mornings or whenever you need a fresh, satisfying bite.",
   },
 ] as const

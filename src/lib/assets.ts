@@ -129,9 +129,9 @@ export const assets = {
   preContactIllustration: assetFile(
     "e7fd81fa-5470-4461-a84f-65266c4f8f59-removebg-preview 1.png"
   ),
-  blog1: assetFile("Rectangle 2.png"),
-  blog2: assetFile("Rectangle 4.png"),
-  blog3: assetFile("Rectangle 6.png"),
+  blog1: assetFile("blog-crunchy-banana-snack.png"),
+  blog2: assetFile("blog-granola-parfait.png"),
+  blog3: assetFile("blog-greek-yoghurt-bowl.png"),
   /** Contact section full-bleed backdrop */
   contactLeaves: assetFile("Frame 5.png"),
   footerBg: assetFile("Group 1000001775.png"),
