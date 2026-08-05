@@ -143,15 +143,15 @@ export function HeroSection() {
 
             <div
               ref={productWrapRef}
-              className="relative mx-auto h-full min-h-[11rem] w-full max-w-[min(100%,44rem)] flex-1 max-h-[min(70dvh,52rem)] sm:min-h-[10rem] sm:max-w-[min(100%,50rem)] sm:max-h-[min(62dvh,46rem)] md:min-h-[10rem] md:max-w-[min(92vw,58rem)] md:max-h-[min(52dvh,46rem)] lg:max-w-[min(88vw,62rem)] lg:max-h-[min(54dvh,50rem)]"
+              className="relative mx-auto h-full min-h-[17rem] w-full max-w-[min(100%,84rem)] flex-1 max-h-[min(94dvh,80rem)] -translate-y-4 sm:min-h-[16rem] sm:max-w-[min(100%,96rem)] sm:max-h-[min(90dvh,76rem)] sm:-translate-y-6 md:min-h-[16rem] md:max-w-[min(100vw,108rem)] md:max-h-[min(86dvh,82rem)] md:-translate-y-8 lg:max-w-[min(100vw,118rem)] lg:max-h-[min(90dvh,86rem)] lg:-translate-y-10"
             >
               <RemoteAssetImage
                 src={assets.heroProducts}
                 alt="Ye'taza granola boxes arranged with oats, honey, and cinnamon"
                 fill
                 priority
-                className="object-contain object-center drop-shadow-[0_18px_50px_rgba(0,0,0,0.38)] [transform:translateZ(0)_scale(1.16)] sm:[transform:translateZ(0)_scale(1.05)] md:[transform:translateZ(0)_scale(0.98)] lg:[transform:translateZ(0)_scale(1.02)]"
-                sizes="(max-width: 768px) 100vw, min(96vw, 1400px)"
+                className="object-contain object-center drop-shadow-[0_18px_50px_rgba(0,0,0,0.38)] [transform:translateZ(0)_scale(1.72)] sm:[transform:translateZ(0)_scale(1.58)] md:[transform:translateZ(0)_scale(1.52)] lg:[transform:translateZ(0)_scale(1.58)]"
+                sizes="(max-width: 768px) 100vw, min(100vw, 1600px)"
               />
             </div>
           </motion.div>
