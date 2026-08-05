@@ -62,11 +62,11 @@ export function HeroSection() {
       id="home"
       className="relative flex h-[100dvh] max-h-[100dvh] min-h-0 snap-none flex-col overflow-x-hidden overflow-y-visible scroll-mt-24 sm:min-h-[100svh] sm:max-h-[100svh] sm:scroll-mt-28 md:snap-start md:snap-always"
     >
-      {/* Cream — headline sits above overlap; extra bottom padding keeps copy clear of product */}
-      <div className="relative z-0 flex min-h-0 flex-[0.42] flex-col justify-end bg-cream px-4 pt-[max(4.75rem,env(safe-area-inset-top,0px)+3.25rem)] pb-0 sm:flex-[0.38] md:flex-[0.40] md:justify-center md:px-6 md:pb-[clamp(1rem,3.5dvh,2.25rem)] lg:px-8">
+      {/* Cream — headline sits above overlap; keep mobile cream shorter so products get room */}
+      <div className="relative z-0 flex min-h-0 flex-[0.34] flex-col justify-end bg-cream px-4 pt-[max(4.5rem,env(safe-area-inset-top,0px)+3rem)] pb-0 sm:flex-[0.38] md:flex-[0.40] md:justify-center md:px-6 md:pb-[clamp(1rem,3.5dvh,2.25rem)] lg:px-8">
         <WheatDecorLayer zone="hero-cream" />
 
-        <div className="relative z-[1] flex min-h-0 w-full flex-1 flex-col items-center justify-end pb-0 pt-2 text-center sm:pb-2 sm:pt-0 md:justify-center md:pb-0">
+        <div className="relative z-[1] flex min-h-0 w-full flex-1 flex-col items-center justify-end pb-0 pt-1 text-center sm:pb-2 sm:pt-0 md:justify-center md:pb-0">
           <motion.div
             variants={container}
             initial="hidden"
@@ -77,8 +77,8 @@ export function HeroSection() {
               variants={item}
               className={cn(
                 "mx-auto text-center font-display font-bold uppercase text-soil",
-                "max-sm:flex max-sm:w-full max-sm:flex-col max-sm:items-center max-sm:gap-1.5 max-sm:leading-none max-sm:tracking-[0.05em]",
-                "text-[clamp(3.05rem,17.5vw,5.75rem)]",
+                "max-sm:flex max-sm:w-full max-sm:flex-col max-sm:items-center max-sm:gap-1 max-sm:leading-none max-sm:tracking-[0.05em]",
+                "text-[clamp(2.6rem,14vw,4.75rem)]",
                 "sm:inline-block sm:leading-none sm:whitespace-nowrap sm:tracking-[0.1em] sm:pr-[0.1em]",
                 "sm:text-[clamp(2.75rem,min(10vw,14dvh),6.75rem)]",
                 "md:tracking-[0.12em] md:pr-[0.12em] md:text-[clamp(3.25rem,min(8.5vw,15dvh),7.75rem)]",
@@ -97,7 +97,7 @@ export function HeroSection() {
 
       {/* Lower column: flex-1 overlap region (product) + soil strip (sibling below; not wrapping image) */}
       <div className="relative isolate z-[1] flex min-h-0 flex-1 flex-col overflow-visible">
-        <div className="relative z-[2] flex min-h-0 flex-1 flex-col items-center justify-end overflow-visible">
+        <div className="relative z-[2] flex min-h-0 flex-1 flex-col items-center justify-center overflow-visible sm:justify-end">
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -106,19 +106,33 @@ export function HeroSection() {
               duration: 0.9,
               ease: [0.22, 1, 0.36, 1] as const,
             }}
-            className="relative flex w-full max-w-[min(100%,80rem)] flex-1 flex-col items-center justify-end overflow-visible pb-0"
+            className="relative flex w-full max-w-[min(100%,80rem)] flex-1 flex-col items-center justify-center overflow-visible pb-0 sm:justify-end"
           >
             <div
               ref={productWrapRef}
-              className="relative mx-auto h-full min-h-[17rem] w-full max-w-[min(100%,84rem)] flex-1 max-h-[min(94dvh,80rem)] -translate-y-4 sm:min-h-[16rem] sm:max-w-[min(100%,96rem)] sm:max-h-[min(90dvh,76rem)] sm:-translate-y-6 md:min-h-[16rem] md:max-w-[min(100vw,108rem)] md:max-h-[min(86dvh,82rem)] md:-translate-y-8 lg:max-w-[min(100vw,118rem)] lg:max-h-[min(90dvh,86rem)] lg:-translate-y-10"
+              className={cn(
+                "relative mx-auto w-full flex-1",
+                // Mobile: nearly full-bleed width, constrained height so nothing clips
+                "min-h-[12rem] max-h-[min(48dvh,26rem)] max-w-full px-1 -translate-y-3",
+                "sm:min-h-[14rem] sm:max-h-[min(90dvh,76rem)] sm:max-w-[min(100%,96rem)] sm:px-0 sm:-translate-y-6",
+                "md:min-h-[16rem] md:max-w-[min(100vw,108rem)] md:max-h-[min(86dvh,82rem)] md:-translate-y-8",
+                "lg:max-w-[min(100vw,118rem)] lg:max-h-[min(90dvh,86rem)] lg:-translate-y-10"
+              )}
             >
               <RemoteAssetImage
                 src={assets.heroProducts}
                 alt="Ye'taza granola boxes arranged with oats, honey, and cinnamon"
                 fill
                 priority
-                className="object-contain object-center drop-shadow-[0_18px_50px_rgba(0,0,0,0.38)] [transform:translateZ(0)_scale(1.72)] sm:[transform:translateZ(0)_scale(1.58)] md:[transform:translateZ(0)_scale(1.52)] lg:[transform:translateZ(0)_scale(1.58)]"
-                sizes="(max-width: 768px) 100vw, min(100vw, 1600px)"
+                className={cn(
+                  "object-contain object-center drop-shadow-[0_18px_50px_rgba(0,0,0,0.38)]",
+                  // Mobile stays near 1× so overflow-x-hidden doesn't crop the sides
+                  "[transform:translateZ(0)_scale(1.08)]",
+                  "sm:[transform:translateZ(0)_scale(1.5)]",
+                  "md:[transform:translateZ(0)_scale(1.52)]",
+                  "lg:[transform:translateZ(0)_scale(1.58)]"
+                )}
+                sizes="(max-width: 640px) 100vw, min(100vw, 1600px)"
               />
             </div>
           </motion.div>
@@ -126,7 +140,7 @@ export function HeroSection() {
 
         {/* Soil: top border = image vertical center (see block comment). Wheat clipped here only; product is never inside this node. */}
         <div
-          className="relative z-[1] flex min-h-[min(20dvh,10.5rem)] shrink-0 flex-col justify-end overflow-hidden bg-soil px-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] md:min-h-[min(22dvh,12.5rem)] md:justify-center md:px-6 md:pb-5 lg:min-h-[min(24dvh,13.5rem)] lg:px-8 lg:pb-6"
+          className="relative z-[1] flex min-h-[min(18dvh,9.5rem)] shrink-0 flex-col justify-end overflow-hidden bg-soil px-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] sm:min-h-[min(20dvh,10.5rem)] md:min-h-[min(22dvh,12.5rem)] md:justify-center md:px-6 md:pb-5 lg:min-h-[min(24dvh,13.5rem)] lg:px-8 lg:pb-6"
           style={{
             marginTop: overlapPx ? -overlapPx : 0,
             paddingTop: overlapPx ? overlapPx : undefined,
@@ -142,7 +156,7 @@ export function HeroSection() {
               duration: 0.65,
               ease: [0.22, 1, 0.36, 1] as const,
             }}
-            className="relative z-[1] -translate-y-10 py-0.5 sm:-translate-y-6 md:translate-y-0 md:px-4 md:py-5 lg:px-6 lg:py-6"
+            className="relative z-[1] -translate-y-6 py-0.5 sm:-translate-y-6 md:translate-y-0 md:px-4 md:py-5 lg:px-6 lg:py-6"
           >
             <SiteCtaPair
               surface="soil"
