@@ -2,7 +2,7 @@
 
 import { RemoteAssetImage } from "@/components/figma-image"
 import { SiteCtaPair } from "@/components/ui/site-cta"
-import { motion, useReducedMotion } from "framer-motion"
+import { motion } from "framer-motion"
 import { useLayoutEffect, useRef, useState } from "react"
 
 import { WheatDecorLayer } from "@/components/decorative/wheat-decor-layer"
@@ -37,7 +37,6 @@ const item = {
  * extreme aspect ratios, tweak if optical center must differ.
  */
 export function HeroSection() {
-  const reduceMotion = useReducedMotion()
   const productWrapRef = useRef<HTMLDivElement>(null)
   const [halfHeightPx, setHalfHeightPx] = useState(0)
 
@@ -109,38 +108,6 @@ export function HeroSection() {
             }}
             className="relative flex w-full max-w-[min(100%,80rem)] flex-1 flex-col items-center justify-end overflow-visible pb-0"
           >
-            <div className="pointer-events-none absolute bottom-[18%] left-0 z-[1] hidden sm:block sm:bottom-[16%] lg:bottom-[14%] lg:left-2">
-              {reduceMotion ? (
-                <div className="relative size-[min(18vw,5.5rem)] lg:size-[min(14vw,7rem)]">
-                  <RemoteAssetImage
-                    src={assets.decorativeLeaf}
-                    alt=""
-                    fill
-                    className="object-contain opacity-65"
-                    sizes="112px"
-                  />
-                </div>
-              ) : (
-                <motion.div
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{
-                    duration: 5.5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="relative size-[min(18vw,5.5rem)] lg:size-[min(14vw,7rem)]"
-                >
-                  <RemoteAssetImage
-                    src={assets.decorativeLeaf}
-                    alt=""
-                    fill
-                    className="object-contain opacity-65"
-                    sizes="112px"
-                  />
-                </motion.div>
-              )}
-            </div>
-
             <div
               ref={productWrapRef}
               className="relative mx-auto h-full min-h-[17rem] w-full max-w-[min(100%,84rem)] flex-1 max-h-[min(94dvh,80rem)] -translate-y-4 sm:min-h-[16rem] sm:max-w-[min(100%,96rem)] sm:max-h-[min(90dvh,76rem)] sm:-translate-y-6 md:min-h-[16rem] md:max-w-[min(100vw,108rem)] md:max-h-[min(86dvh,82rem)] md:-translate-y-8 lg:max-w-[min(100vw,118rem)] lg:max-h-[min(90dvh,86rem)] lg:-translate-y-10"
