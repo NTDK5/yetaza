@@ -52,7 +52,8 @@ export const navLinks = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About us" },
   { href: "#products", label: "Our Products" },
-  { href: "#blog", label: "Blog" },
+  { href: "#recipes", label: "Recipes" },
+  { href: "#news", label: "News" },
   { href: "#contact", label: "Contact" },
 ] as const
 
@@ -242,3 +243,99 @@ export const blogPosts: readonly BlogPost[] = [
       "A beautifully simple bowl made with quality ingredients—perfect for busy mornings or whenever you need a fresh, satisfying bite.",
   },
 ] as const
+
+export type NewsItem = {
+  id: string
+  title: string
+  kicker: string
+  excerpt: string
+  body: string
+  /** ISO date string */
+  date: string
+  location?: string
+  image: string
+  imageAlt: string
+}
+
+/** Newest first. First item is the default featured story; the rest fill the press list. */
+export const newsItems: readonly NewsItem[] = [
+  {
+    id: "sidamo-honey-date",
+    title: "Sidamo honey & date granola joins the range",
+    kicker: "Product launch",
+    excerpt:
+      "Limited batch shipping to specialty retailers across Addis — a slow-roast blend sweetened with Sidamo honey and sun-dried dates.",
+    body: "We are introducing Sidamo honey & date granola in a limited first batch for specialty retailers across Addis Ababa. The recipe pairs our signature oat crunch with Sidamo honey and sun-dried dates for a naturally sweet morning bowl. Early stock is available through select partners while we scale roasting capacity at the Bishoftu mill.",
+    date: "2026-03-12",
+    location: "Addis Ababa",
+    image: assets.newsFlavor,
+    imageAlt: "Layered granola parfait with seasonal fruit",
+  },
+  {
+    id: "bishoftu-expansion",
+    title: "Bishoftu mill expansion doubles craft capacity for East Africa",
+    kicker: "Distribution milestone",
+    excerpt:
+      "Our new milling line is live in Bishoftu — more small-batch granola for regional grocers and select export partners, without losing the handcrafted roast profile that defines Ye'taza.",
+    body: "Our new milling line is live in Bishoftu — more small-batch granola for regional grocers and select export partners, without losing the handcrafted roast profile that defines Ye'taza. The expansion also opens a visitor tasting corridor for trade buyers later this spring, so partners can walk the roast and pack process end to end.",
+    date: "2026-02-04",
+    location: "Bishoftu",
+    image: assets.newsFactory,
+    imageAlt: "Ye'taza granola and oats product lineup",
+  },
+  {
+    id: "fair-harvest",
+    title: "Highland oat partners expand fair harvest program",
+    kicker: "Community",
+    excerpt:
+      "Forty farming families join multi-year seed and pricing support across highland growing regions.",
+    body: "Forty farming families have joined our multi-year fair harvest program, with seed support, transparent pricing, and shared quality standards for highland oats. The partnership strengthens supply resilience while keeping grower livelihoods at the center of how Ye'taza sources grain.",
+    date: "2026-02-28",
+    location: "Oromia",
+    image: assets.newsFarmers,
+    imageAlt: "Fresh yoghurt bowl with granola and fruit",
+  },
+  {
+    id: "addis-food-expo",
+    title: "Ye'taza shorts at Addis Food Expo craft aisle",
+    kicker: "Press",
+    excerpt:
+      "Award nod for heritage oats in the specialty cereals category at this year's craft aisle.",
+    body: "Ye'taza received recognition at Addis Food Expo for heritage oats in the specialty cereals category. The craft aisle showcase introduced buyers to our full granola and oats range, with tasting sessions highlighting banana & cinnamon, coconut & raisin, and oats & honey.",
+    date: "2026-01-18",
+    location: "Addis Ababa",
+    image: assets.newsExpo,
+    imageAlt: "Crunchy banana snack topped with granola",
+  },
+  {
+    id: "wholesale-corridor",
+    title: "New wholesale corridor opens for café and hotel partners",
+    kicker: "Wholesale",
+    excerpt:
+      "Dedicated trade packs and delivery windows for hospitality partners across Addis and surrounding towns.",
+    body: "Hospitality partners can now order through a dedicated wholesale corridor with trade pack sizes, predictable delivery windows, and account support for cafés and hotels. Reach out via our contact form with subject Wholesale & distribution to get started.",
+    date: "2026-01-05",
+    location: "Addis Ababa",
+    image: assets.newsWholesale,
+    imageAlt: "Ye'taza brand illustration",
+  },
+  {
+    id: "school-breakfast",
+    title: "School breakfast pilot brings oats to morning tables",
+    kicker: "Community",
+    excerpt:
+      "A pilot breakfast program introduces wholesome oats to students in partnership with local schools.",
+    body: "Together with local school partners, we launched a pilot breakfast program that brings simple oat porridge and granola toppings to morning tables. The pilot focuses on nutrition education alongside reliable supply for participating classrooms.",
+    date: "2025-12-10",
+    location: "Addis Ababa",
+    image: assets.newsCommunity,
+    imageAlt: "Oats and honey granola pack",
+  },
+] as const
+
+/** Sorted newest → oldest for the news board. */
+export function getNewsSorted(): NewsItem[] {
+  return [...newsItems].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  )
+}

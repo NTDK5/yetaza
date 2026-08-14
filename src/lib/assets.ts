@@ -132,6 +132,15 @@ export const assets = {
   blog1: assetFile("blog-crunchy-banana-snack.png"),
   blog2: assetFile("blog-granola-parfait.png"),
   blog3: assetFile("blog-greek-yoghurt-bowl.png"),
+  /** News section imagery (reuses brand photography until dedicated press assets land) */
+  newsFactory: assetFile("hero-products-all-together.png"),
+  newsFlavor: assetFile("blog-granola-parfait.png"),
+  newsFarmers: assetFile("blog-greek-yoghurt-bowl.png"),
+  newsExpo: assetFile("blog-crunchy-banana-snack.png"),
+  newsWholesale: assetFile(
+    "photo_2026-05-05_18-48-29__2_-removebg-preview 1.png"
+  ),
+  newsCommunity: assetFile("oats-honey-granola.png"),
   /** Contact section full-bleed backdrop */
   contactLeaves: assetFile("Frame 5.png"),
   footerBg: assetFile("Group 1000001775.png"),

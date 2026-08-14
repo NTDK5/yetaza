@@ -1,6 +1,7 @@
 import {
   blogPosts,
   navLinks,
+  newsItems,
   products,
   siteConfig,
   socialLinks,
@@ -163,7 +164,8 @@ export const siteFactsBlock = [
   `Address: ${siteConfig.contact.address}`,
   `Social: ${socialLinks.map((s) => `${s.label} ${s.handle} — ${s.href}`).join("; ")}`,
   `Navigation: ${navLinks.map((l) => `${l.label} (${l.href})`).join(", ")}`,
-  `Blog topics (titles only): ${blogPosts.map((b) => b.title).join("; ")}`,
+  `Recipe topics (titles only): ${blogPosts.map((b) => b.title).join("; ")}`,
+  `News topics (titles only): ${newsItems.map((n) => n.title).join("; ")}`,
   `Products:\n${productFacts
     .map(
       (p) =>

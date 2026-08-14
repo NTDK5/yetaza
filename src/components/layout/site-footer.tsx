@@ -131,8 +131,13 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="#blog" className="hover:text-cream">
-                  Blogs
+                <Link href="#recipes" className="hover:text-cream">
+                  Recipes
+                </Link>
+              </li>
+              <li>
+                <Link href="#news" className="hover:text-cream">
+                  News
                 </Link>
               </li>
               <li>

@@ -130,7 +130,7 @@ export function BlogSection() {
 
   return (
     <section
-      id="blog"
+      id="recipes"
       className="relative scroll-mt-24 snap-start overflow-x-hidden bg-cream pb-20 pt-16 sm:scroll-mt-28 sm:pb-32 sm:pt-24"
     >
       <WheatDecorLayer zone="blog" className="z-0" />
@@ -138,10 +138,10 @@ export function BlogSection() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
           <p className="text-xs font-medium uppercase tracking-[0.35em] text-terracotta">
-            Our latest blogs
+            From our kitchen
           </p>
           <h2 className="mt-3 font-display text-[clamp(2.25rem,4.6vw,3.65rem)] font-bold tracking-[0.06em] text-soil">
-            Latest blogs
+            Recipes
           </h2>
           <div className="mx-auto mt-4 h-px w-24 bg-terracotta/40" />
         </ScrollReveal>
