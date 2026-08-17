@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "NODE_ENV=production node server.js",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node scripts/smoke-test.mjs",
+    "test:local": "SMOKE_LOCAL=1 SMOKE_BASE_URL=${SMOKE_BASE_URL:-http://127.0.0.1:3000} node scripts/smoke-test.mjs --local",
+    "test:typecheck": "tsc --noEmit",
+    "test:all": "npm run test && npm run test:typecheck && npm run lint"
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.73",

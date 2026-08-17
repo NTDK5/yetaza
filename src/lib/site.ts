@@ -269,7 +269,7 @@ export const newsItems: readonly NewsItem[] = [
     date: "2026-03-12",
     location: "Addis Ababa",
     image: assets.newsFlavor,
-    imageAlt: "Layered granola parfait with seasonal fruit",
+    imageAlt: "Honey being poured over a bowl of golden granola clusters",
   },
   {
     id: "bishoftu-expansion",
@@ -281,7 +281,7 @@ export const newsItems: readonly NewsItem[] = [
     date: "2026-02-04",
     location: "Bishoftu",
     image: assets.newsFactory,
-    imageAlt: "Ye'taza granola and oats product lineup",
+    imageAlt: "Oat product cartons on the packing line at the Ye'taza mill",
   },
   {
     id: "fair-harvest",
@@ -293,7 +293,7 @@ export const newsItems: readonly NewsItem[] = [
     date: "2026-02-28",
     location: "Oromia",
     image: assets.newsFarmers,
-    imageAlt: "Fresh yoghurt bowl with granola and fruit",
+    imageAlt: "Highland farmers harvesting oats in terraced fields at golden hour",
   },
   {
     id: "addis-food-expo",
@@ -305,7 +305,7 @@ export const newsItems: readonly NewsItem[] = [
     date: "2026-01-18",
     location: "Addis Ababa",
     image: assets.newsExpo,
-    imageAlt: "Crunchy banana snack topped with granola",
+    imageAlt: "Ye'taza packaging on the mill packing line",
   },
   {
     id: "wholesale-corridor",
@@ -317,7 +317,7 @@ export const newsItems: readonly NewsItem[] = [
     date: "2026-01-05",
     location: "Addis Ababa",
     image: assets.newsWholesale,
-    imageAlt: "Ye'taza brand illustration",
+    imageAlt: "Packaged oat products ready for wholesale distribution",
   },
   {
     id: "school-breakfast",
@@ -329,7 +329,7 @@ export const newsItems: readonly NewsItem[] = [
     date: "2025-12-10",
     location: "Addis Ababa",
     image: assets.newsCommunity,
-    imageAlt: "Oats and honey granola pack",
+    imageAlt: "Highland oat harvest supporting community nutrition programs",
   },
 ] as const
 
